@@ -1,0 +1,44 @@
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Node.js
+node_modules/
+dist/
+.vite/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# macOS
+.DS_Store
+
+# Raw and intermediate business data
+data/raw/
+data/interim/
+data/processed/
+
+# Private dashboard data
+dashboard/data/
+dashboard/react/data/sales_dashboard.json
+
+# Reports containing transaction details
+reports/
+
+# Temporary files
+*.log
+*.tmp
+
+# Local notebook backups
+.local-backups/
+
+# Private KALEROSE sales data
+/dashboard/react/data/sales_summary.json

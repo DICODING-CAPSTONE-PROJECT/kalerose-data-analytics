@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "baseline": "Kalerose Phase 2.3",
+  "sources": [
+    {"id":"catalog-fresh","kind":"catalog_pdf","filename":"Catalogue Fresh Flower Kalerose 2026.pdf","sha256":"5228cd15d35465f1291ae779098c3b287fb20140fe237b312d86669045e95689","pages":74,"status":"audited_baseline","distribution":"permission_pending"},
+    {"id":"catalog-artificial","kind":"catalog_pdf","filename":"Catalogue Artificial Flower Kalerose 2026.pdf","sha256":"5b7cdaaf8a6a55b6627c9312cd90c24b7efab0da4e3fd6d54d8f4483997f1aa2","pages":47,"status":"audited_baseline","distribution":"permission_pending"},
+    {"id":"catalog-special","kind":"catalog_pdf","filename":"Catalogue Special Arrangements Kalerose 2026.pdf","sha256":"1a56e2c4f93719aa35c557d3a731f628358636fcc53cf023bca159d57efb016e","pages":30,"status":"audited_baseline","distribution":"permission_pending"},
+    {"id":"catalog-money","kind":"catalog_pdf","filename":"Catalogue Money Bouquet Kalerose 2026.pdf","sha256":"e144002ead5a87a954a6fea7a0906a1c15112d303a25d082a7b79a345eb48821","pages":11,"status":"audited_baseline","distribution":"permission_pending"},
+    {"id":"staging-phase23","kind":"staging_zip","filename":"Kalerose_Fase_2_3_Persiapan_Staging.zip","sha256":"aeddb1977ca6960fa5f034512effed329dc51ed8cf30562b24c1afe6fd4c7366","status":"audited_baseline","distribution":"external_reference"},
+    {"id":"catalog-phase2","kind":"catalog_zip","filename":"Kalerose_Phase_2_Katalog.zip","sha256":"20ddf405eca26fa905642728c8a8e05144c93c8bda82d46f93dcc2e4683bfb94","status":"audited_baseline","distribution":"external_reference"},
+    {"id":"sales-anonymous","kind":"anonymous_sales","filename":null,"sha256":null,"status":"awaiting_input","distribution":"not_available"}
+  ],
+  "datasets": [
+    {"id":"product_master","filename":"product_master.csv","records":342,"status":"candidate","artifact_source_id":"catalog-phase2","provenance":["catalog-fresh","catalog-artificial","catalog-special"],"location_fields":["source_file","source_page","photo_slot"]},
+    {"id":"product_price_reference","filename":"product_price_reference.csv","records":389,"status":"audited_reference","artifact_source_id":"catalog-phase2","provenance":["catalog-fresh","catalog-artificial","catalog-special","catalog-money"],"location_fields":["source_file","source_page","price_reference_id"]},
+    {"id":"product_mapping","filename":"product_mapping.csv","records":46,"status":"pending_mapping","artifact_source_id":"catalog-phase2","provenance":["catalog-phase2"],"location_fields":["evidence","target_product_candidate_id"]},
+    {"id":"product_descriptions","filename":"product_descriptions.csv","records":46,"status":"section_content","artifact_source_id":"catalog-phase2","provenance":["catalog-fresh","catalog-artificial","catalog-special","catalog-money"],"location_fields":["source_file","source_page"]},
+    {"id":"sales_cleaned","filename":"sales_cleaned.csv","records":null,"status":"awaiting_input","artifact_source_id":null,"provenance":["sales-anonymous"],"location_fields":[]}
+  ]
+}

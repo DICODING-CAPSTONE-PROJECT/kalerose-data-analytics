@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "business": "KALEROSE",
+    "year": 2026,
+    "data_status": "SYNTHETIC_DEMO",
+    "date_quality_warning": "Demo data only. Not actual business transactions."
+  },
+  "summary": {
+    "total_revenue": 140100000,
+    "total_transactions": 467,
+    "average_order_value": 300000.0
+  },
+  "monthly_sales": [
+    {
+      "month": "Jan",
+      "transactions": 24,
+      "revenue": 7200000,
+      "flower_revenue": 6480000,
+      "shipping_revenue": 720000
+    },
+    {
+      "month": "Feb",
+      "transactions": 30,
+      "revenue": 9000000,
+      "flower_revenue": 8100000,
+      "shipping_revenue": 900000
+    },
+    {
+      "month": "Mar",
+      "transactions": 28,
+      "revenue": 8400000,
+      "flower_revenue": 7560000,
+      "shipping_revenue": 840000
+    },
+    {
+      "month": "Apr",
+      "transactions": 36,
+      "revenue": 10800000,
+      "flower_revenue": 9720000,
+      "shipping_revenue": 1080000
+    },
+    {
+      "month": "May",
+      "transactions": 42,
+      "revenue": 12600000,
+      "flower_revenue": 11340000,
+      "shipping_revenue": 1260000
+    },
+    {
+      "month": "Jun",
+      "transactions": 39,
+      "revenue": 11700000,
+      "flower_revenue": 10530000,
+      "shipping_revenue": 1170000
+    },
+    {
+      "month": "Jul",
+      "transactions": 48,
+      "revenue": 14400000,
+      "flower_revenue": 12960000,
+      "shipping_revenue": 1440000
+    },
+    {
+      "month": "Aug",
+      "transactions": 52,
+      "revenue": 15600000,
+      "flower_revenue": 14040000,
+      "shipping_revenue": 1560000
+    },
+    {
+      "month": "Sep",
+      "transactions": 47,
+      "revenue": 14100000,
+      "flower_revenue": 12690000,
+      "shipping_revenue": 1410000
+    },
+    {
+      "month": "Oct",
+      "transactions": 58,
+      "revenue": 17400000,
+      "flower_revenue": 15660000,
+      "shipping_revenue": 1740000
+    },
+    {
+      "month": "Nov",
+      "transactions": 63,
+      "revenue": 18900000,
+      "flower_revenue": 17010000,
+      "shipping_revenue": 1890000
+    }
+  ]
+}
