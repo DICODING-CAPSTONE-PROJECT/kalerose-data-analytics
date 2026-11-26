@@ -40,8 +40,9 @@ import {
 } from "recharts";
 
 import inventory from "@/data/baseline.json";
-import salesData from "@/data/sales_summary.demo.json";
+import salesData from "@/data/sales_summary.json";
 import logo from "@/assets/kalerose-logo.png";
+import { SalesReports } from "@/components/ui/sales-reports";
 
 // ========================================
 // FORMATTERS
@@ -123,6 +124,11 @@ const navigation = [
     id: "sales",
     label: "Penjualan",
     icon: ShoppingBag,
+  },
+  {
+    id: "reports",
+    label: "Sales Reports",
+    icon: FileText,
   },
   {
     id: "catalog",
@@ -917,6 +923,8 @@ export function Example() {
             {/* ================================= */}
             {/* DATA QUALITY */}
             {/* ================================= */}
+
+            {page === "reports" && <SalesReports />}
 
             {page === "quality" && (
               <>
