@@ -42,6 +42,7 @@ reports/
 
 # Private KALEROSE sales data
 /dashboard/react/data/sales_summary.json
+/dashboard/react/data/sales_summary.json.bak
 
 #dataset
 data/raw/sop/
