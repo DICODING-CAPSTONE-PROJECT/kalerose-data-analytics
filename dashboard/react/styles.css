@@ -103,3 +103,181 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   .source-row { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+
+
+/* ========================================
+   KALEROSE BURGUNDY NAVIGATION
+   ======================================== */
+
+:root {
+  --background: #FFF9F5;
+  --card: #FFFFFF;
+  --border: #E8D8DB;
+  --primary: #702C3D;
+  --accent: #F2E1E4;
+  --accent-foreground: #702C3D;
+  --muted: #68575D;
+}
+
+.dark {
+  --background: #171215;
+  --card: #241B20;
+  --border: #49343D;
+  --primary: #E5BCC4;
+  --accent: #442B35;
+  --accent-foreground: #F5DDE2;
+  --muted: #D0BCC4;
+}
+
+.sidebar {
+  --nav-background: #702C3D;
+  --nav-text: #FFF9F5;
+  --nav-muted: #E5BCC4;
+  --nav-selected: #986573;
+
+  background: var(--nav-background);
+  color: var(--nav-text);
+  border-right: 1px solid #986573;
+  z-index: 20;
+}
+
+.dark .sidebar {
+  --nav-background: #50202E;
+  --nav-selected: #875363;
+}
+
+.sidebar.expanded {
+  width: 15rem;
+}
+
+.sidebar .brand {
+  border-color: rgba(255,255,255,.16);
+  flex-shrink: 0;
+}
+
+.sidebar .brand-logo {
+  background: #FFFFFF;
+}
+
+.sidebar .brand-mark {
+  background: #986573;
+  color: #FFF9F5;
+}
+
+.sidebar .nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #986573 transparent;
+  padding-top: .6rem;
+}
+
+.sidebar .nav-group-label {
+  color: var(--nav-muted);
+  padding: .9rem .75rem .4rem;
+  font-size: .64rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+.sidebar .nav-group-divider {
+  margin: .65rem .5rem;
+  border-top: 1px solid rgba(255,255,255,.18);
+}
+
+.sidebar .nav-item {
+  color: var(--nav-text);
+  min-height: 2.65rem;
+  font-size: .83rem;
+  gap: .7rem;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.sidebar .nav-item:hover {
+  background: rgba(255,255,255,.12);
+  color: #FFFFFF;
+}
+
+.sidebar .nav-item.selected {
+  background: var(--nav-selected);
+  color: #FFFFFF;
+  box-shadow: inset 3px 0 #F0CED5;
+}
+
+.sidebar .nav-item:focus-visible {
+  outline: 2px solid #F0CED5;
+  outline-offset: -2px;
+}
+
+.sidebar .collapse {
+  flex-shrink: 0;
+  margin-top: .5rem;
+  color: var(--nav-muted);
+  border-top: 1px solid rgba(255,255,255,.16);
+}
+
+.sidebar:not(.expanded) .nav-item {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+@media (max-width: 767px) {
+  .sidebar.expanded {
+    width: min(15rem, 70vw);
+  }
+
+  .sidebar.expanded .nav-item {
+    font-size: .8rem;
+    padding-inline: .6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .nav-item {
+    transition: none;
+  }
+}
+
+.shell { --chart-tick: #72565e; }
+.dark .shell { --chart-tick: #e0c5cc; }
+
+.shell .recharts-default-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem .9rem;
+  font-size: 13px;
+}
+
+.shell .recharts-default-legend .recharts-legend-item {
+  margin: 0 !important;
+}
+
+.shell .recharts-default-legend .recharts-legend-item-text {
+  color: var(--foreground) !important;
+}
+
+@media (min-width: 768px) {
+  .shell .recharts-default-legend { font-size: 14px; }
+}
+
+.monthly-chart-scroll { overflow-x: auto; }
+.monthly-chart { min-width: 500px; height: 290px; margin-top: .75rem; }
+.shell :is(summary, select, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.product-comparison,
+.shell .product-comparison p {
+  color: #fff9f5;
+  opacity: 1;
+}
+
+.sidebar.expanded .nav-item span { white-space: normal; text-align: left; }

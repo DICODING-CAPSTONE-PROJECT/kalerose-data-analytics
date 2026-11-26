@@ -38,25 +38,25 @@ export function KaleroseLogin() {
                   KALEROSE
                 </h1>
                 <p className="text-[10px] tracking-[0.3em]">
-                  ADMIN PORTAL
+                  PORTAL ADMIN
                 </p>
               </div>
             </div>
 
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#B28781]">
-              Welcome to your workspace
+              Selamat datang di ruang kerja
             </p>
             <h2 className="font-serif text-4xl text-[#503832]">
-              Welcome Back.
+              Selamat Datang
             </h2>
             <p className="mb-9 mt-3 text-sm leading-6 text-[#927C75]">
-              Sign in to manage your flowers, sales, and upcoming events.
+              Masuk untuk mengelola produk, penjualan, dan agenda Kalerose.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label htmlFor="email" className="mb-2 block text-sm font-medium text-[#604943]">
-                  Email Address
+                  Alamat Email
                 </label>
                 <div className="flex items-center gap-3 rounded-xl border border-[#E8DAD3] bg-white px-4 focus-within:border-[#A77B78]">
                   <Mail size={18} className="text-[#B59B93]" />
@@ -65,7 +65,7 @@ export function KaleroseLogin() {
                     type="email"
                     autoComplete="email"
                     required
-                    placeholder="Enter your email"
+                    placeholder="Masukkan alamat email"
                     className="h-12 w-full bg-transparent text-sm text-[#503832] outline-none placeholder:text-[#B7A7A0]"
                   />
                 </div>
@@ -73,7 +73,7 @@ export function KaleroseLogin() {
 
               <div>
                 <label htmlFor="password" className="mb-2 block text-sm font-medium text-[#604943]">
-                  Password
+                  Kata Sandi
                 </label>
                 <div className="flex items-center gap-3 rounded-xl border border-[#E8DAD3] bg-white px-4 focus-within:border-[#A77B78]">
                   <LockKeyhole size={18} className="text-[#B59B93]" />
@@ -82,12 +82,12 @@ export function KaleroseLogin() {
                     type={showPassword ? "text" : "password"}
                     autoComplete="current-password"
                     required
-                    placeholder="Enter your password"
+                    placeholder="Masukkan kata sandi"
                     className="h-12 w-full bg-transparent text-sm text-[#503832] outline-none placeholder:text-[#B7A7A0]"
                   />
                   <button
                     type="button"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
                     onClick={() => setShowPassword(!showPassword)}
                     className="text-[#A48A83]"
                   >
@@ -100,18 +100,18 @@ export function KaleroseLogin() {
                 type="submit"
                 className="mt-3 h-12 w-full rounded-xl bg-[#805A56] text-sm font-semibold text-white transition hover:bg-[#684641]"
               >
-                Sign In
+                Masuk
               </button>
             </form>
 
             <p className="mt-8 text-center text-xs leading-5 text-[#9A8982]">
-              Authorized KALEROSE staff only.
+              Akses khusus staf Kalerose yang berwenang.
               <br />
-              Contact your superadmin for account access.
+              Hubungi pengelola akun untuk mendapatkan akses.
             </p>
 
             <p className="mt-12 text-center text-[11px] text-[#B2A29B]">
-              © 2026 KALEROSE. Crafted with care.
+              © 2026 KALEROSE. Dirangkai dengan hati.
             </p>
           </div>
         </div>

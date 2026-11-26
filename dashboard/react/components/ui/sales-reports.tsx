@@ -1,9 +1,10 @@
+import { money as currency, monthName, number as fmt } from "@/lib/format-id";
+import { useBusinessIntelligence } from "@/hooks/useBusinessIntelligence";
+import type { ReportScope } from "@/services/report-export.service";
 import { useMemo, useState } from "react";
 import { ChevronDown, Download, FileSpreadsheet, FileText, Info } from "lucide-react";
-import logo from "@/assets/kalerose-logo.png";
-import * as XLSX from "xlsx";
-import { jsPDF } from "jspdf";
-import salesData from "@/data/sales_summary.json";
+import logo from "@/assets/kalerose-logo-cropped.png";
+import type { DashboardData } from "@/types/dashboard";
 
 type Sale = {
   month: string;
@@ -11,36 +12,15 @@ type Sale = {
   transactions: number;
 };
 
-const sales: Sale[] = [...salesData.monthly_sales].sort(
-  (a, b) => a.month.localeCompare(b.month)
-);
-
-const currency = (n: number) =>
-  new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(n);
-
-const fmt = (n: number) => new Intl.NumberFormat("id-ID").format(n);
-
-const monthName = (month: string) => {
-  const [year, mm] = month.split("-").map(Number);
-  return new Intl.DateTimeFormat("id-ID", {
-    month: "long",
-    year: "numeric",
-  }).format(new Date(year, mm - 1, 1));
-};
-
-const years = [...new Set(sales.map((s) => s.month.slice(0, 4)))].sort();
-const initialYear = years.at(-1) ?? String(new Date().getFullYear());
 
 
 function ReportSelect({
+  id,
   value,
   onChange,
   children,
 }: {
+  id: string;
   value: string;
   onChange: (value: string) => void;
   children: React.ReactNode;
@@ -48,6 +28,7 @@ function ReportSelect({
   return (
     <div className="relative">
       <select
+        id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full appearance-none rounded-xl border px-4 py-3 pr-12 outline-none focus:ring-2"
@@ -67,21 +48,60 @@ function ReportSelect({
   );
 }
 
-export function SalesReports() {
-  const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
-  const [year, setYear] = useState(initialYear);
-  const [month, setMonth] = useState(
-    sales.filter((s) => s.month.startsWith(initialYear)).at(-1)?.month ?? ""
+export function SalesReports({
+  salesData,
+}: {
+  salesData: DashboardData;
+}) {
+  const { data: biData, loading: biLoading, error: biError } =
+    useBusinessIntelligence();
+
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState("");
+
+  const sales = useMemo<Sale[]>(
+    () => [...salesData.monthly_sales].sort(
+      (a, b) => a.month.localeCompare(b.month)
+    ),
+    [salesData.monthly_sales]
   );
 
-  const monthsInYear = sales.filter((s) => s.month.startsWith(year));
+  const years = [
+    ...new Set(sales.map((s) => s.month.slice(0, 4)))
+  ].sort();
+
+  const initialYear =
+    years.at(-1) ?? String(new Date().getFullYear());
+
+  const [period, setPeriod] =
+    useState<"monthly" | "yearly">("monthly");
+
+  const [selectedYear, setYear] = useState(initialYear);
+  const [selectedMonth, setMonth] = useState(
+    sales.filter((s) => s.month.startsWith(initialYear))
+      .at(-1)?.month ?? ""
+  );
+
+  const year = years.includes(selectedYear)
+    ? selectedYear
+    : initialYear;
+
+  const monthsInYear = sales.filter(
+    (s) => s.month.startsWith(year)
+  );
+
+  const month = monthsInYear.some(
+    (s) => s.month === selectedMonth
+  )
+    ? selectedMonth
+    : monthsInYear.at(-1)?.month ?? "";
 
   const rows = useMemo(
     () =>
       period === "monthly"
         ? sales.filter((s) => s.month === month)
         : sales.filter((s) => s.month.startsWith(year)),
-    [period, month, year]
+    [sales, period, month, year]
   );
 
   const revenue = rows.reduce((sum, s) => sum + s.revenue, 0);
@@ -98,155 +118,51 @@ export function SalesReports() {
     salesData.summary.total_transactions - datedTransactions;
 
   const periodLabel =
-    period === "monthly" ? monthName(month) : `Tahun ${year}`;
-  const filename =
-    `KALEROSE_Revenue_${period === "monthly" ? month : year}`;
+    period === "monthly"
+      ? (month ? monthName(month) : "Tidak ada periode")
+      : `Tahun ${year}`;
 
-  const tableRows = rows.map((s) => ({
-    Periode: monthName(s.month),
-    "Jumlah Transaksi": s.transactions,
-    "Revenue (IDR)": s.revenue,
-    "AOV (IDR)": s.transactions ? Math.round(s.revenue / s.transactions) : 0,
-  }));
+  const runExport = async (
+    format: "excel" | "pdf",
+    historical = false
+  ) => {
 
-  const downloadExcel = () => {
-    const wb = XLSX.utils.book_new();
+    if (!biData || biLoading || exporting) return;
 
-    const summary = [
-      ["KALEROSE FLORIST - SALES REVENUE REPORT"],
-      ["Periode", periodLabel],
-      ["Status", "PROVISIONAL - historical data"],
-      [],
-      ["Revenue (IDR)", revenue],
-      ["Jumlah Transaksi", transactions],
-      ["Average Order Value (IDR)", Math.round(aov)],
-      [],
-      ["Catatan Kualitas Data"],
-      ["Transaksi tanpa alokasi bulan (seluruh dataset)", unallocatedTransactions],
-      ["Revenue tanpa alokasi bulan (IDR)", unallocatedRevenue],
-      ["Transaksi tersebut tidak dimasukkan ke rekap bulanan/tahunan."],
-      ["Sebagian tanggal pada data bulanan merupakan hasil inferensi."],
-      ["Laporan bukan laporan keuangan final atau data live."],
-      [],
-      ["Prepared / Acknowledged by", "Asya Rinjani"],
-      ["Signature", "Pending signature attachment"],
-    ];
+    setExporting(true);
+    setExportError("");
 
-    const wsSummary = XLSX.utils.aoa_to_sheet(summary);
-    wsSummary["!cols"] = [{ wch: 55 }, { wch: 35 }];
-    XLSX.utils.book_append_sheet(wb, wsSummary, "Summary");
+    try {
 
-    const wsMonthly = XLSX.utils.json_to_sheet(
-      tableRows.length
-        ? tableRows
-        : [{ Periode: "Tidak ada data pada periode ini" }]
-    );
-    wsMonthly["!cols"] = [
-      { wch: 24 }, { wch: 22 }, { wch: 24 }, { wch: 22 },
-    ];
-    XLSX.utils.book_append_sheet(wb, wsMonthly, "Monthly Breakdown");
+      const scope: ReportScope = historical
+        ? { kind: "historical" }
+        : {
+            kind: "periodic",
+            period,
+            year,
+            month
+          };
 
-    XLSX.writeFile(wb, `${filename}.xlsx`);
-  };
+      const service = await import(
+        "@/services/report-export.service"
+      );
 
-  const downloadPDF = () => {
-    const pdf = new jsPDF();
-    const rose = [150, 93, 105] as const;
-    const brown = [69, 48, 43] as const;
-
-    pdf.setFillColor(...rose);
-    pdf.rect(0, 0, 210, 30, "F");
-    pdf.setTextColor(255, 255, 255);
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(19);
-    pdf.text("KALEROSE", 15, 18);
-    pdf.setFontSize(9);
-    pdf.text("SALES REVENUE REPORT", 150, 18);
-
-    pdf.setTextColor(...brown);
-    pdf.setFontSize(15);
-    pdf.text(periodLabel, 15, 44);
-    pdf.setFontSize(9);
-    pdf.setTextColor(130, 85, 85);
-    pdf.text("PROVISIONAL | Historical transaction analysis", 15, 51);
-
-    pdf.setTextColor(...brown);
-    pdf.setFontSize(11);
-    pdf.text(`Total Revenue: ${currency(revenue)}`, 15, 66);
-    pdf.text(`Total Transactions: ${fmt(transactions)}`, 15, 74);
-    pdf.text(`Average Order Value: ${currency(aov)}`, 15, 82);
-
-    pdf.setFont("helvetica", "bold");
-    pdf.text("Monthly Breakdown", 15, 99);
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(9);
-
-    let y = 109;
-    pdf.text("Period", 15, y);
-    pdf.text("Transactions", 90, y);
-    pdf.text("Revenue (IDR)", 135, y);
-    y += 4;
-    pdf.line(15, y, 195, y);
-    y += 7;
-
-    for (const row of rows) {
-      if (y > 258) {
-        pdf.addPage();
-        y = 20;
+      if (format === "excel") {
+        await service.exportExcel(biData, scope);
+      } else {
+        await service.exportPDF(biData, scope);
       }
-      pdf.text(monthName(row.month), 15, y);
-      pdf.text(fmt(row.transactions), 90, y);
-      pdf.text(currency(row.revenue), 135, y);
-      y += 9;
+
+    } catch {
+      setExportError("Laporan gagal diunduh. Coba lagi.");
+
+    } finally {
+      setExporting(false);
     }
-
-    if (rows.length === 0) {
-      pdf.text("No monthly data available.", 15, y);
-      y += 12;
-    }
-
-    if (y > 230) {
-      pdf.addPage();
-      y = 20;
-    }
-
-    y += 8;
-    pdf.setFont("helvetica", "bold");
-    pdf.text("Data Quality Notes", 15, y);
-    y += 8;
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(9);
-
-    const notes = [
-      `Unallocated transactions (entire dataset): ${fmt(unallocatedTransactions)}`,
-      `Unallocated revenue (entire dataset): ${currency(unallocatedRevenue)}`,
-      "Unallocated records are excluded from monthly/yearly reports.",
-      "Some recorded month values are based on inferred dates.",
-      "This is not a final financial statement or live database report.",
-    ];
-    for (const note of notes) {
-      pdf.text(note, 15, y);
-      y += 7;
-    }
-
-    if (y > 230) {
-      pdf.addPage();
-      y = 25;
-    }
-
-    y += 18;
-    pdf.setTextColor(...brown);
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(10);
-    pdf.text("Prepared / Acknowledged by,", 140, y);
-    y += 32;
-    pdf.setFont("helvetica", "bold");
-    pdf.text("Asya Rinjani", 140, y);
-    pdf.setLineWidth(0.3);
-    pdf.line(140, y + 2, 185, y + 2);
-
-    pdf.save(`${filename}.pdf`);
   };
+
+  const downloadExcel = () => void runExport("excel");
+  const downloadPDF = () => void runExport("pdf");
 
   return (
     <section className="space-y-6">
@@ -260,39 +176,41 @@ export function SalesReports() {
               <img
                 src={logo}
                 alt="KALEROSE Florist"
-                className="h-12 w-auto object-contain"
+                className="w-40 max-w-full rounded bg-white p-2 object-contain"
               />
             </div>
-            <h2 className="text-xl font-semibold">Revenue Report Generator</h2>
+            <h2 className="text-xl font-semibold">Buat Laporan Penjualan</h2>
             <p className="mt-1 text-sm opacity-70">
-              Download monthly and annual sales performance reports.
+              Unduh laporan penjualan bulanan, tahunan, atau seluruh data historis dalam format Excel dan PDF.
             </p>
           </div>
           <span
             className="rounded-full px-3 py-1 text-xs font-semibold"
             style={{ background: "#F5E3E5", color: "#814956" }}
           >
-            Provisional Data
+            Data Sementara
           </span>
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          <label className="flex flex-col gap-2 text-sm">
-            <span className="font-medium">Report Period</span>
+          <div className="flex min-w-0 flex-col gap-2 text-sm">
+            <label htmlFor="laporan-periode" className="font-medium">Periode Laporan</label>
             <ReportSelect
+              id="laporan-periode"
               value={period}
               onChange={(value) =>
                 setPeriod(value as "monthly" | "yearly")
               }
             >
-              <option value="monthly">Monthly</option>
-              <option value="yearly">Yearly</option>
+              <option value="monthly">Bulanan</option>
+              <option value="yearly">Tahunan</option>
             </ReportSelect>
-          </label>
+          </div>
 
-          <label className="flex flex-col gap-2 text-sm">
-            <span className="font-medium">Year</span>
+          <div className="flex min-w-0 flex-col gap-2 text-sm">
+            <label htmlFor="laporan-tahun" className="font-medium">Tahun</label>
             <ReportSelect
+              id="laporan-tahun"
               value={year}
               onChange={(next) => {
                 setYear(next);
@@ -305,12 +223,13 @@ export function SalesReports() {
                 <option key={y} value={y}>{y}</option>
               ))}
             </ReportSelect>
-          </label>
+          </div>
 
           {period === "monthly" && (
-            <label className="flex flex-col gap-2 text-sm">
-              <span className="font-medium">Month</span>
+            <div className="flex min-w-0 flex-col gap-2 text-sm">
+              <label htmlFor="laporan-bulan" className="font-medium">Bulan</label>
               <ReportSelect
+                id="laporan-bulan"
                 value={month}
                 onChange={setMonth}
               >
@@ -320,16 +239,16 @@ export function SalesReports() {
                   </option>
                 ))}
               </ReportSelect>
-            </label>
+            </div>
           )}
         </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
         {[
-          ["Total Revenue", currency(revenue)],
-          ["Total Transactions", fmt(transactions)],
-          ["Average Order Value", currency(aov)],
+          ["Total Nilai Pesanan", currency(revenue)],
+          ["Jumlah Transaksi", fmt(transactions)],
+          ["Rata-rata Nilai Pesanan", currency(aov)],
         ].map(([label, value]) => (
           <article key={label} className="rounded-2xl border p-5">
             <p className="text-sm opacity-65">{label}</p>
@@ -339,48 +258,100 @@ export function SalesReports() {
       </div>
 
       <div className="rounded-2xl border p-6">
-        <h3 className="text-lg font-semibold">Download Report</h3>
+        <h3 className="text-lg font-semibold">Unduh Laporan Periode</h3>
         <p className="mt-1 text-sm opacity-70">
-          Selected period: {periodLabel}
+          Periode dipilih: {periodLabel}
         </p>
 
         <div className="mt-5 flex flex-wrap gap-3">
           <button
             type="button"
             onClick={downloadExcel}
-            disabled={!rows.length}
+            disabled={!rows.length || !biData || biLoading || exporting}
             className="flex items-center gap-2 rounded-xl px-5 py-3 font-medium text-white disabled:opacity-40"
             style={{ background: "#617B69" }}
           >
             <FileSpreadsheet size={18} />
             <Download size={16} />
-            Download Excel
+            Unduh Excel
           </button>
 
           <button
             type="button"
             onClick={downloadPDF}
-            disabled={!rows.length}
+            disabled={!rows.length || !biData || biLoading || exporting}
             className="flex items-center gap-2 rounded-xl px-5 py-3 font-medium text-white disabled:opacity-40"
             style={{ background: "#986573" }}
           >
             <FileText size={18} />
             <Download size={16} />
-            Download PDF
+            Unduh PDF
           </button>
         </div>
       </div>
 
+
       <div className="rounded-2xl border p-6">
-        <h3 className="mb-4 text-lg font-semibold">Monthly Breakdown</h3>
+        <h3 className="text-lg font-semibold">
+          Seluruh Data Historis
+        </h3>
+
+        <p className="mt-2 text-sm opacity-70">
+          Laporan ini mencakup semua transaksi historis, termasuk transaksi tanpa tanggal. Pilihan periode di atas hanya berlaku untuk laporan bulanan dan tahunan.
+        </p>
+
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <button
+            type="button"
+            disabled={!biData || biLoading || exporting}
+            onClick={() => void runExport("excel", true)}
+            className="flex items-center justify-center gap-2 rounded-xl bg-[#617B69] px-5 py-3 font-medium text-white disabled:opacity-40"
+          >
+            <FileSpreadsheet size={18} />
+            Unduh Excel Historis
+          </button>
+
+          <button
+            type="button"
+            disabled={!biData || biLoading || exporting}
+            onClick={() => void runExport("pdf", true)}
+            className="flex items-center justify-center gap-2 rounded-xl bg-[#986573] px-5 py-3 font-medium text-white disabled:opacity-40"
+          >
+            <FileText size={18} />
+            Unduh PDF Historis
+          </button>
+        </div>
+
+        <p className="mt-4 text-xs opacity-70">
+          Laporan internal untuk pengelola Kalerose.
+        </p>
+      </div>
+
+      {biError && <p role="alert" className="text-sm">{biError}</p>}
+      {!rows.length && <p role="status" className="text-sm">Belum ada transaksi untuk periode yang dipilih.</p>}
+
+      {exporting && (
+        <p role="status" className="text-sm opacity-70">
+          Menyiapkan laporan…
+        </p>
+      )}
+
+      {exportError && (
+        <div role="alert" className="rounded-xl border border-red-400 p-4 text-sm">
+          {exportError}
+        </div>
+      )}
+
+      <div className="rounded-2xl border p-6">
+        <h3 className="mb-4 text-lg font-semibold">Rincian Bulanan</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b">
-                <th className="py-3 pr-4">Month</th>
-                <th className="py-3 pr-4">Transactions</th>
-                <th className="py-3 pr-4">Revenue</th>
-                <th className="py-3">AOV</th>
+                <th className="py-3 pr-4">Bulan</th>
+                <th className="py-3 pr-4">Jumlah Transaksi</th>
+                <th className="py-3 pr-4">Total Nilai Pesanan</th>
+                <th className="py-3">Rata-rata Nilai Pesanan</th>
               </tr>
             </thead>
             <tbody>
@@ -402,11 +373,7 @@ export function SalesReports() {
       <div className="flex items-start gap-3 rounded-xl border p-4 text-sm">
         <Info size={19} className="mt-0.5 shrink-0" />
         <p className="opacity-75">
-          Data quality: {fmt(unallocatedTransactions)} transactions
-          ({currency(unallocatedRevenue)}) are not allocated to a month
-          and are excluded from period reports. Some monthly dates were
-          inferred from source documents. The reports are provisional,
-          not final financial statements.
+          Kualitas data. {fmt(unallocatedTransactions)} transaksi ({currency(unallocatedRevenue)}) hanya masuk ke laporan historis karena tanggalnya belum tersedia. Sebagian tanggal diperkirakan dari dokumen sumber. Laporan ini masih bersifat sementara.
         </p>
       </div>
     </section>

@@ -1,0 +1,157 @@
+import type { Plugin } from "vite";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
+import {
+  validateBusinessIntelligence
+} from "../services/business-intelligence.validator";
+
+export function kaleroseBILocal(): Plugin {
+
+  return {
+    name: "kalerose-bi-local",
+    apply: "serve",
+
+    configureServer(server) {
+
+      const source = resolve(
+        server.config.root,
+        "../../data/processed/analytics",
+        "business_intelligence_v1.json"
+      );
+
+      server.middlewares.use(
+        "/__kalerose/bi",
+        async (req, res) => {
+
+          res.setHeader(
+            "Content-Type",
+            "application/json; charset=utf-8"
+          );
+
+          res.setHeader(
+            "Cache-Control",
+            "no-store"
+          );
+
+          res.setHeader(
+            "X-Content-Type-Options",
+            "nosniff"
+          );
+
+          const reply = (
+            status: number,
+            body: unknown
+          ) => {
+            res.statusCode = status;
+            res.end(JSON.stringify(body));
+          };
+
+          const remote =
+            req.socket.remoteAddress;
+
+          const loopback = new Set([
+            "127.0.0.1",
+            "::1",
+            "::ffff:127.0.0.1"
+          ]);
+
+          const host = req.headers.host || "";
+
+          const localHost =
+            /^(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i
+              .test(host);
+
+          if (
+            !remote ||
+            !loopback.has(remote) ||
+            !localHost
+          ) {
+            reply(403, {
+              error: "Local access only"
+            });
+            return;
+          }
+
+          if (req.method !== "GET") {
+            res.setHeader("Allow", "GET");
+            reply(405, {
+              error: "Method not allowed"
+            });
+            return;
+          }
+
+          const origin = req.headers.origin;
+
+          if (
+            origin &&
+            origin !== `http://${host}` &&
+            origin !== `https://${host}`
+          ) {
+            reply(403, {
+              error: "Cross-origin access denied"
+            });
+            return;
+          }
+
+          if (
+            req.headers["sec-fetch-site"] ===
+            "cross-site"
+          ) {
+            reply(403, {
+              error: "Cross-site access denied"
+            });
+            return;
+          }
+
+          try {
+
+            const raw = await readFile(
+              source,
+              "utf-8"
+            );
+
+            const payload: unknown =
+              JSON.parse(raw);
+
+            const validation =
+              validateBusinessIntelligence(
+                payload
+              );
+
+            if (!validation.valid) {
+
+              console.error(
+                "[Kalerose BI]",
+                validation.errors
+              );
+
+              reply(422, {
+                error: "BI validation failed"
+              });
+
+              return;
+            }
+
+            reply(200, payload);
+
+          } catch (error) {
+
+            console.error(
+              "[Kalerose BI]",
+              error
+            );
+
+            reply(500, {
+              error: "Unable to load BI data"
+            });
+          }
+        }
+      );
+
+      console.log(
+        "[Kalerose BI] Local endpoint registered"
+      );
+    }
+  };
+}

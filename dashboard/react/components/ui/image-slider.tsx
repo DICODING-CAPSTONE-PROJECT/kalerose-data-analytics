@@ -23,7 +23,7 @@ export function ImageSlider({ images, interval = 4500 }: ImageSliderProps) {
         <motion.img
           key={current}
           src={images[current]}
-          alt={`KALEROSE floral collection ${current + 1}`}
+          alt={`Koleksi bunga KALEROSE ${current + 1}`}
           initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
@@ -36,13 +36,13 @@ export function ImageSlider({ images, interval = 4500 }: ImageSliderProps) {
 
       <div style={{ color: "#FFF5E9", textShadow: "0 2px 12px rgba(0,0,0,0.7)" }} className="absolute bottom-14 left-10 right-10 text-[#FFF5E9] [text-shadow:0_2px_12px_rgba(0,0,0,0.65)]">
         <p style={{ color: "#FFF5E9" }} className="mb-2 text-xs uppercase tracking-[0.35em]">
-          KALEROSE FLOWER STUDIO
+          STUDIO BUNGA KALEROSE
         </p>
         <h2 style={{ color: "#FFF5E9" }} className="font-serif text-4xl leading-tight">
-          Every bloom tells a story.
+          Setiap bunga punya cerita.
         </h2>
         <p style={{ color: "#FFF5E9" }} className="mt-3 text-sm">
-          Thoughtfully arranged, beautifully remembered.
+          Dirangkai dengan hati untuk dikenang.
         </p>
       </div>
 
@@ -52,7 +52,7 @@ export function ImageSlider({ images, interval = 4500 }: ImageSliderProps) {
             key={index}
             type="button"
             onClick={() => setCurrent(index)}
-            aria-label={`Go to flower image ${index + 1}`}
+            aria-label={`Lihat foto bunga ${index + 1}`}
             className={`h-2 rounded-full transition-all ${
               current === index ? "w-7 bg-white" : "w-2 bg-white/50"
             }`}

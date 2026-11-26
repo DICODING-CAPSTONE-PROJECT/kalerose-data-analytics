@@ -1,9 +1,83 @@
+import { decimal, money, shortMonth } from "@/lib/format-id";
+
+import {
+  lazy as kaleroseLazy,
+  Suspense as KaleroseSuspense
+} from "react";
+
+// KALEROSE_LAZY_MODULES_V1
+
+function KalerosePageLoading() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-[240px] flex-col items-center justify-center gap-4 rounded-2xl border border-[#986573]/20 p-8"
+    >
+      <div
+        aria-hidden="true"
+        className="h-8 w-8 animate-spin rounded-full border-2 border-[#986573]/20 border-t-[#986573] motion-reduce:animate-none"
+      />
+
+      <p className="text-sm opacity-70">
+        Memuat analisis…
+      </p>
+    </div>
+  );
+}
+
+const SalesAnalytics = kaleroseLazy(() =>
+  import("@/components/ui/sales-analytics").then(module => ({
+    default: module.SalesAnalytics
+  }))
+);
+
+const ProductAnalytics = kaleroseLazy(() =>
+  import("@/components/ui/product-analytics").then(module => ({
+    default: module.ProductAnalytics
+  }))
+);
+
+const OrderSegmentation = kaleroseLazy(() =>
+  import("@/components/ui/order-segmentation").then(module => ({
+    default: module.OrderSegmentation
+  }))
+);
+
+const ShippingAnalytics = kaleroseLazy(() =>
+  import("@/components/ui/shipping-analytics").then(module => ({
+    default: module.ShippingAnalytics
+  }))
+);
+
+const BusinessIntelligenceInsights = kaleroseLazy(() =>
+  import("@/components/ui/business-intelligence-insights").then(module => ({
+    default: module.BusinessIntelligenceInsights
+  }))
+);
+
+const SalesReports = kaleroseLazy(() =>
+  import("@/components/ui/sales-reports").then(module => ({
+    default: module.SalesReports
+  }))
+);
+
+
+
+
+
+import { BusinessIntelligenceProvider } from "@/hooks/useBusinessIntelligence";
+
+import { ExecutiveOverview } from "@/components/ui/executive-overview";
 
 "use client";
 
 import { useState } from "react";
 import {
   ArrowUpRight,
+  Layers,
+  Truck,
+  Lightbulb,
   BarChart3,
   BookOpen,
   ChevronLeft,
@@ -40,9 +114,10 @@ import {
 } from "recharts";
 
 import inventory from "@/data/baseline.json";
-import salesData from "@/data/sales_summary.json";
+import { useDashboardData } from "@/hooks/useDashboardData";
+import type { DashboardData } from "@/types/dashboard";
 import logo from "@/assets/kalerose-logo.png";
-import { SalesReports } from "@/components/ui/sales-reports";
+
 
 // ========================================
 // FORMATTERS
@@ -50,95 +125,129 @@ import { SalesReports } from "@/components/ui/sales-reports";
 
 const number = new Intl.NumberFormat("id-ID");
 
-const rupiah = new Intl.NumberFormat("id-ID", {
-  style: "currency",
-  currency: "IDR",
-  maximumFractionDigits: 0,
-});
+
 
 const compactRupiah = (value: number) => {
   if (value >= 1_000_000_000) {
-    return `Rp${(value / 1_000_000_000).toFixed(1)} M`;
+    return `Rp ${decimal(value / 1_000_000_000, 1)} M`;
   }
   if (value >= 1_000_000) {
-    return `Rp${(value / 1_000_000).toFixed(0)} jt`;
+    return `Rp ${decimal(value / 1_000_000, 0)} jt`;
   }
-  return `Rp${number.format(value)}`;
+  return `Rp ${number.format(value)}`;
 };
 
 const monthLabel = (month: string) => {
-  const names = [
-    "Jan", "Feb", "Mar", "Apr",
-    "Mei", "Jun", "Jul", "Agu",
-    "Sep", "Okt", "Nov", "Des",
-  ];
-
-  const index = Number(month.split("-")[1]) - 1;
-  return names[index] ?? month;
+  return shortMonth(month).split(" ")[0] ?? month;
 };
 
 // ========================================
 // DATA
 // ========================================
 
-const monthlySales = salesData.monthly_sales.map((item) => ({
-  ...item,
-  label: monthLabel(item.month),
-}));
+function createDashboardModel(salesData: DashboardData) {
+  const monthlySales = [...salesData.monthly_sales].sort((a, b) => a.month.localeCompare(b.month)).map((item) => ({
+    ...item,
+    label: monthLabel(item.month),
+  }));
 
-const hasSales = monthlySales.length > 0;
+  const hasSales = monthlySales.length > 0;
 
-const totalRevenue = salesData.summary.total_revenue;
-const totalTransactions = salesData.summary.total_transactions;
-const averageOrder = salesData.summary.average_order_value;
+  const totalRevenue = salesData.summary.total_revenue;
+  const totalTransactions = salesData.summary.total_transactions;
+  const averageOrder = salesData.summary.average_order_value;
 
-const peakMonth = hasSales
-  ? monthlySales.reduce((best, current) =>
-      current.revenue > best.revenue ? current : best
-    )
-  : null;
-
-const latestMonth = hasSales
-  ? monthlySales[monthlySales.length - 1]
-  : null;
-
-const previousMonth =
-  monthlySales.length >= 2
-    ? monthlySales[monthlySales.length - 2]
+  const peakMonth = hasSales
+    ? monthlySales.reduce((best, current) =>
+        current.revenue > best.revenue ? current : best
+      )
     : null;
 
-const monthlyGrowth =
-  latestMonth && previousMonth && previousMonth.revenue > 0
-    ? ((latestMonth.revenue - previousMonth.revenue) /
-        previousMonth.revenue) *
-      100
+  const latestMonth = hasSales
+    ? monthlySales[monthlySales.length - 1]
     : null;
+
+  const previousMonth =
+    monthlySales.length >= 2
+      ? monthlySales[monthlySales.length - 2]
+      : null;
+
+  const monthlyGrowth =
+    latestMonth && previousMonth && previousMonth.revenue > 0
+      ? ((latestMonth.revenue - previousMonth.revenue) /
+          previousMonth.revenue) *
+        100
+      : null;
+
+  return {
+    monthlySales,
+    hasSales,
+    totalRevenue,
+    totalTransactions,
+    averageOrder,
+    peakMonth,
+    latestMonth,
+    previousMonth,
+    monthlyGrowth,
+  };
+}
+
+type DashboardModel = ReturnType<typeof createDashboardModel>;
 
 const navigation = [
   {
     id: "overview",
-    label: "Dashboard",
+    label: "Ringkasan Bisnis",
     icon: LayoutDashboard,
+    group: "Ruang Kerja",
   },
   {
     id: "sales",
-    label: "Penjualan",
-    icon: ShoppingBag,
+    label: "Analisis Penjualan",
+    icon: BarChart3,
+    group: "Analisis Bisnis",
+  },
+  {
+    id: "products",
+    label: "Analisis Produk",
+    icon: Flower2,
+    group: "Analisis Bisnis",
+  },
+  {
+    id: "segments",
+    label: "Kelompok Nilai Pesanan",
+    icon: Layers,
+    group: "Analisis Bisnis",
+  },
+  {
+    id: "shipping",
+    label: "Analisis Ongkir",
+    icon: Truck,
+    group: "Analisis Bisnis",
+  },
+  {
+    id: "insights",
+    label: "Evaluasi & Saran Bisnis",
+    icon: Lightbulb,
+    group: "Analisis Bisnis",
   },
   {
     id: "reports",
-    label: "Sales Reports",
+    label: "Laporan Penjualan",
     icon: FileText,
+    group: "Pengelolaan",
   },
   {
     id: "catalog",
-    label: "Katalog",
+    label: "Katalog Produk",
     icon: Package,
+    group: "Pengelolaan",
   },
   {
     id: "quality",
-    label: "Kualitas data",
+    label: "Kualitas Data",
     icon: ClipboardCheck,
+    group: "Pengelolaan",
   },
 ] as const;
 
@@ -174,38 +283,13 @@ const catalogCards = [
 const status: Record<string, string> = {
   candidate: "Kandidat",
   audited_reference: "Referensi audit",
-  pending_mapping: "Menunggu review",
+  pending_mapping: "Menunggu pemeriksaan",
   section_content: "Konten bagian",
-  audited_baseline: "Baseline audit",
+  audited_baseline: "Acuan audit",
   awaiting_input: "Belum tersedia",
 };
 
-const kpis = [
-  {
-    title: "Total Pendapatan",
-    value: rupiah.format(totalRevenue),
-    note: "Akumulasi transaksi provisional",
-    icon: Wallet,
-  },
-  {
-    title: "Total Transaksi",
-    value: number.format(totalTransactions),
-    note: "Transaksi lolos validasi awal",
-    icon: ShoppingBag,
-  },
-  {
-    title: "Average Order Value",
-    value: rupiah.format(averageOrder),
-    note: "Rata-rata nilai per transaksi",
-    icon: BarChart3,
-  },
-  {
-    title: "Periode Data",
-    value: `${monthlySales.length} bulan`,
-    note: "Cakupan data tahun 2026",
-    icon: CalendarDays,
-  },
-];
+
 
 // ========================================
 // CHART TOOLTIP
@@ -249,7 +333,7 @@ function SalesTooltip({
           {item.name}:{" "}
           <strong>
             {item.dataKey === "revenue"
-              ? rupiah.format(Number(item.value ?? 0))
+              ? money(Number(item.value ?? 0))
               : number.format(Number(item.value ?? 0))}
           </strong>
         </p>
@@ -262,7 +346,40 @@ function SalesTooltip({
 // REUSABLE COMPONENTS
 // ========================================
 
-function KPIGrid() {
+function KPIGrid({ model }: { model: DashboardModel }) {
+  const {
+    totalRevenue,
+    totalTransactions,
+    averageOrder,
+    monthlySales,
+  } = model;
+
+  const kpis = [
+    {
+      title: "Total Nilai Pesanan",
+      value: money(totalRevenue),
+      note: "Akumulasi transaksi historis",
+      icon: Wallet,
+    },
+    {
+      title: "Jumlah Transaksi",
+      value: number.format(totalTransactions),
+      note: "Transaksi lolos validasi awal",
+      icon: ShoppingBag,
+    },
+    {
+      title: "Rata-rata Nilai Pesanan",
+      value: money(averageOrder),
+      note: "Rata-rata nilai per transaksi",
+      icon: BarChart3,
+    },
+    {
+      title: "Periode Data",
+      value: `${monthlySales.length} bulan`,
+      note: "Cakupan data tahun 2026",
+      icon: CalendarDays,
+    },
+  ];
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {kpis.map(({ title, value, note, icon: Icon }) => (
@@ -297,7 +414,8 @@ function EmptyData() {
   );
 }
 
-function RevenueChart() {
+function RevenueChart({ model }: { model: DashboardModel }) {
+  const { hasSales, monthlySales } = model;
   if (!hasSales) return <EmptyData />;
 
   return (
@@ -359,7 +477,7 @@ function RevenueChart() {
           <Area
             type="monotone"
             dataKey="revenue"
-            name="Pendapatan"
+            name="Total Nilai Pesanan"
             stroke="#A36D59"
             strokeWidth={3}
             fill="url(#kaleroseRevenue)"
@@ -372,7 +490,8 @@ function RevenueChart() {
   );
 }
 
-function TransactionChart() {
+function TransactionChart({ model }: { model: DashboardModel }) {
+  const { hasSales, monthlySales } = model;
   if (!hasSales) return <EmptyData />;
 
   return (
@@ -422,7 +541,13 @@ function TransactionChart() {
   );
 }
 
-function BusinessInsights() {
+function BusinessInsights({ model }: { model: DashboardModel }) {
+  const {
+    hasSales,
+    peakMonth,
+    latestMonth,
+    monthlyGrowth,
+  } = model;
   if (!hasSales) return <EmptyData />;
 
   return (
@@ -433,11 +558,11 @@ function BusinessInsights() {
             <TrendingUp size={18} />
             <div>
               <h3 className="font-semibold">
-                Pendapatan bulanan tertinggi
+                Bulan dengan Nilai Pesanan Tertinggi
               </h3>
               <p className="mt-1 text-sm opacity-70">
-                {peakMonth.label} 2026 mencatat{" "}
-                {rupiah.format(peakMonth.revenue)}
+                {peakMonth.label} {peakMonth.month.slice(0, 4)} mencatat{" "}
+                {money(peakMonth.revenue)}
                 {" "}dari{" "}
                 {number.format(peakMonth.transactions)}
                 {" "}transaksi.
@@ -456,8 +581,8 @@ function BusinessInsights() {
                 Periode data terakhir
               </h3>
               <p className="mt-1 text-sm opacity-70">
-                {latestMonth.label} 2026:{" "}
-                {rupiah.format(latestMonth.revenue)}
+                {latestMonth.label} {latestMonth.month.slice(0, 4)}:{" "}
+                {money(latestMonth.revenue)}
                 {" "}dari{" "}
                 {number.format(latestMonth.transactions)}
                 {" "}transaksi.
@@ -473,11 +598,11 @@ function BusinessInsights() {
             <BarChart3 size={18} />
             <div>
               <h3 className="font-semibold">
-                Perubahan pendapatan bulanan
+                Perubahan Bulanan
               </h3>
               <p className="mt-1 text-sm opacity-70">
                 {monthlyGrowth >= 0 ? "Naik" : "Turun"}{" "}
-                {Math.abs(monthlyGrowth).toFixed(1)}%
+                {decimal(Math.abs(monthlyGrowth), 1)}%
                 {" "}dibanding periode sebelumnya.
               </p>
             </div>
@@ -486,9 +611,7 @@ function BusinessInsights() {
       )}
 
       <p className="text-xs opacity-70">
-        Insight bersifat deskriptif berdasarkan
-        transaksi provisional, bukan prediksi
-        penjualan atau laporan keuangan final.
+        Temuan ini merangkum transaksi historis yang masih dalam pemeriksaan.
       </p>
     </div>
   );
@@ -528,7 +651,83 @@ function CatalogRows() {
 // MAIN DASHBOARD
 // ========================================
 
-export function Example() {
+function DashboardWithData() {
+  const {
+    data,
+    loading,
+    error,
+    refresh,
+  } = useDashboardData();
+
+  if (error) {
+    return (
+      <div className="shell flex min-h-dvh items-center justify-center p-6">
+        <section className="panel max-w-md text-center">
+          <AlertTriangle
+            size={32}
+            className="mx-auto mb-4"
+          />
+          <h2 className="font-semibold">
+            Data dashboard gagal dimuat
+          </h2>
+          <p className="mt-3 text-sm opacity-70">
+            {error}
+          </p>
+          <button
+            type="button"
+            className="text-button mx-auto mt-5"
+            onClick={refresh}
+          >
+            Coba lagi
+          </button>
+        </section>
+      </div>
+    );
+  }
+
+  if (!data) {
+    return (
+      <div
+        role="status"
+        className="shell flex min-h-dvh items-center justify-center"
+      >
+        <div className="panel text-center">
+          <Flower2
+            size={32}
+            className="mx-auto mb-4 animate-pulse"
+          />
+          <p>Memuat data Kalerose...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <DashboardContent
+      salesData={data}
+      loading={loading}
+      refresh={refresh}
+    />
+  );
+}
+
+function DashboardContent({
+  salesData,
+  loading,
+  refresh,
+}: {
+  salesData: DashboardData;
+  loading: boolean;
+  refresh: () => void;
+}) {
+  const model = createDashboardModel(salesData);
+
+  const {
+    monthlySales,
+    hasSales,
+    totalTransactions,
+  } = model;
+
   const [open, setOpen] = useState(() =>
     window.matchMedia("(min-width: 768px)").matches
   );
@@ -576,24 +775,52 @@ export function Example() {
             aria-label="Navigasi dashboard"
             className="nav flex flex-col gap-1"
           >
+
             {navigation.map(
-              ({ id, label, icon: Icon }) => (
-                <button
-                  key={id}
-                  type="button"
-                  title={label}
-                  aria-label={label}
-                  aria-current={
-                    page === id ? "page" : undefined
-                  }
-                  onClick={() => setPage(id)}
-                  className={`nav-item ${
-                    page === id ? "selected" : ""
-                  }`}
-                >
-                  <Icon size={18} />
-                  {open && <span>{label}</span>}
-                </button>
+              ({ id, label, icon: Icon, group }, index) => (
+                <div key={id}>
+                  {navigation[index - 1]?.group !== group && (
+                    open ? (
+                      <div className="nav-group-label">
+                        {group}
+                      </div>
+                    ) : (
+                      <div
+                        className="nav-group-divider"
+                        aria-hidden="true"
+                      />
+                    )
+                  )}
+
+                  <button
+                    type="button"
+                    title={label}
+                    aria-label={label}
+                    aria-current={
+                      page === id ? "page" : undefined
+                    }
+                    onClick={() => {
+                      setPage(id);
+
+                      if (
+                        window.matchMedia("(max-width: 767px)").matches
+                      ) {
+                        setOpen(false);
+                      }
+
+                      window.scrollTo({
+                        top: 0,
+                        behavior: "instant"
+                      });
+                    }}
+                    className={`nav-item ${
+                      page === id ? "selected" : ""
+                    }`}
+                  >
+                    <Icon size={18} />
+                    {open && <span>{label}</span>}
+                  </button>
+                </div>
               )
             )}
           </nav>
@@ -604,8 +831,8 @@ export function Example() {
             onClick={() => setOpen(!open)}
             aria-controls="sidebar"
             aria-expanded={open}
-            title={open ? "Lipat sidebar" : "Buka sidebar"}
-            aria-label={open ? "Lipat sidebar" : "Buka sidebar"}
+            title={open ? "Ciutkan menu" : "Buka menu"}
+            aria-label={open ? "Ciutkan menu" : "Buka menu"}
           >
             {open ? (
               <ChevronLeft size={19} />
@@ -613,21 +840,30 @@ export function Example() {
               <ChevronRight size={19} />
             )}
 
-            {open && <span>Lipat sidebar</span>}
+            {open && <span>Ciutkan menu</span>}
           </button>
         </aside>
 
         {/* MAIN CONTENT */}
         <main className="min-w-0 flex-1">
           <header className="topbar flex items-center justify-between gap-3">
-            <span className="flex items-center gap-2">
-              <ActiveIcon size={16} />
+            <span className="min-w-0 flex items-center gap-2">
+              <ActiveIcon className="shrink-0" size={16} />
               {active.label}
             </span>
 
             <button
               type="button"
-              className="icon-button"
+              className="text-button ml-auto shrink-0"
+              onClick={refresh}
+              disabled={loading}
+            >
+              {loading ? "Memuat..." : "Perbarui Data"}
+            </button>
+
+            <button
+              type="button"
+              className="icon-button shrink-0"
               aria-label={
                 dark
                   ? "Aktifkan mode terang"
@@ -648,23 +884,18 @@ export function Example() {
             {/* PAGE TITLE */}
             <div className="page-title">
               <h1>
-                {page === "overview"
-                  ? "KALEROSE — Owner Dashboard"
-                  : active.label}
+                {active.label}
               </h1>
 
-              {page === "overview" && (
-                <p>
-                  Sales Performance & Business Insights · 2026
-                </p>
-              )}
+              {page === "overview" && <p>Pantau nilai pesanan, produk, dan kualitas catatan bisnis dalam satu halaman.</p>}
+              {page === "catalog" && <p>Lihat jenis data dan jumlah entri yang tersedia dalam katalog.</p>}
             </div>
 
             {/* DATA STATUS */}
-            {(page === "overview" || page === "sales") && (
+            {(["overview", "sales", "products", "segments", "shipping", "insights", "reports", "quality"].includes(page)) && (
               <div className="mb-5 flex flex-wrap items-center gap-2">
                 <span className="pill">
-                  Data provisional
+                  Data Sementara
                 </span>
                 <span className="text-xs opacity-70">
                   Angka belum merupakan laporan
@@ -679,14 +910,14 @@ export function Example() {
 
             {page === "overview" && (
               <>
-                <KPIGrid />
+                <ExecutiveOverview />
 
                 <section className="panel mt-6">
                   <div className="panel-heading">
                     <div>
-                      <h2>Sales Performance</h2>
+                      <h2>Kinerja Penjualan</h2>
                       <p className="mt-1 text-sm opacity-70">
-                        Tren pendapatan bulanan 2026
+                        Total Nilai Pesanan per Bulan
                       </p>
                     </div>
 
@@ -700,7 +931,7 @@ export function Example() {
                     </button>
                   </div>
 
-                  <RevenueChart />
+                  <RevenueChart model={model} />
                 </section>
 
                 <div className="mt-6 grid gap-5 xl:grid-cols-2">
@@ -708,20 +939,20 @@ export function Example() {
                   <section className="panel min-w-0">
                     <div className="panel-heading">
                       <div>
-                        <h2>Transaction Distribution</h2>
+                        <h2>Sebaran Transaksi</h2>
                         <p className="mt-1 text-sm opacity-70">
                           Jumlah transaksi per bulan
                         </p>
                       </div>
                     </div>
 
-                    <TransactionChart />
+                    <TransactionChart model={model} />
                   </section>
 
                   <section className="panel min-w-0">
                     <div className="panel-heading">
                       <div>
-                        <h2>Business Insights</h2>
+                        <h2>Evaluasi & Saran Bisnis</h2>
                         <p className="mt-1 text-sm opacity-70">
                           Temuan dari data penjualan
                         </p>
@@ -730,7 +961,7 @@ export function Example() {
                       <TrendingUp size={18} />
                     </div>
 
-                    <BusinessInsights />
+                    <BusinessInsights model={model} />
                   </section>
                 </div>
 
@@ -746,13 +977,7 @@ export function Example() {
                         Catatan kualitas data
                       </h2>
                       <p className="mt-2 text-sm opacity-70">
-                        Sebagian tanggal transaksi
-                        direkonstruksi dari dokumen
-                        sumber. Hanya transaksi yang
-                        lolos validasi awal yang
-                        masuk dalam perhitungan.
-                        Data yang masih perlu review
-                        belum dimasukkan.
+                        Sebagian tanggal diperkirakan dari dokumen sumber. Transaksi tanpa tanggal hanya masuk dalam total historis.
                       </p>
 
                       <button
@@ -775,99 +1000,60 @@ export function Example() {
 
             {page === "sales" && (
               <>
-                <KPIGrid />
+                <KaleroseSuspense fallback={<KalerosePageLoading />}>
+<SalesAnalytics />
+</KaleroseSuspense>
+
+
+
 
                 <section className="panel mt-6">
                   <div className="panel-heading">
-                    <h2>Tren Pendapatan</h2>
+                    <h2>Tren Total Nilai Pesanan</h2>
                     <span className="pill">
                       Bulanan
                     </span>
                   </div>
 
-                  <RevenueChart />
+                  <RevenueChart model={model} />
                 </section>
 
                 <section className="panel mt-6">
                   <div className="panel-heading">
-                    <h2>Volume Transaksi</h2>
+                    <h2>Jumlah Transaksi per Bulan</h2>
                   </div>
 
-                  <TransactionChart />
+                  <TransactionChart model={model} />
                 </section>
 
-                <section className="panel mt-6">
-                  <div className="panel-heading">
-                    <h2>Rincian Penjualan Bulanan</h2>
-                  </div>
 
-                  {hasSales ? (
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left text-sm">
-                        <thead>
-                          <tr className="border-b">
-                            <th className="py-3 pr-4">
-                              Bulan
-                            </th>
-                            <th className="py-3 pr-4">
-                              Transaksi
-                            </th>
-                            <th className="py-3">
-                              Pendapatan
-                            </th>
-                          </tr>
-                        </thead>
 
-                        <tbody>
-                          {monthlySales.map((item) => (
-                            <tr
-                              key={item.month}
-                              className="border-b"
-                            >
-                              <td className="py-3 pr-4">
-                                {item.label} 2026
-                              </td>
 
-                              <td className="py-3 pr-4">
-                                {number.format(
-                                  item.transactions
-                                )}
-                              </td>
-
-                              <td className="py-3 font-medium">
-                                {rupiah.format(item.revenue)}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  ) : (
-                    <EmptyData />
-                  )}
-                </section>
-
-                <section className="panel mt-6">
-                  <div className="panel-heading">
-                    <h2>Analisis Produk Terlaris</h2>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <AlertTriangle size={19} />
-                    <p className="text-sm opacity-70">
-                      Belum tersedia. Nama dan kategori
-                      produk perlu distandardisasi
-                      sebelum peringkat produk
-                      terlaris dapat dihitung.
-                    </p>
-                  </div>
-                </section>
               </>
             )}
 
             {/* ================================= */}
             {/* CATALOG */}
             {/* ================================= */}
+
+
+            {page === "products" && <KaleroseSuspense fallback={<KalerosePageLoading />}>
+<ProductAnalytics />
+</KaleroseSuspense>}
+
+            {page === "segments" && <KaleroseSuspense fallback={<KalerosePageLoading />}>
+<OrderSegmentation />
+</KaleroseSuspense>}
+
+            {page === "shipping" && <KaleroseSuspense fallback={<KalerosePageLoading />}>
+<ShippingAnalytics />
+</KaleroseSuspense>}
+
+            {page === "insights" && (
+              <KaleroseSuspense fallback={<KalerosePageLoading />}>
+<BusinessIntelligenceInsights view="insights" />
+</KaleroseSuspense>
+            )}
 
             {page === "catalog" && (
               <>
@@ -900,7 +1086,7 @@ export function Example() {
                                 )}
                           </strong>
 
-                          <p>Dataset katalog</p>
+                          <p>Data katalog</p>
                         </article>
                       );
                     }
@@ -909,9 +1095,9 @@ export function Example() {
 
                 <section className="panel mt-6">
                   <div className="panel-heading">
-                    <h2>Dataset Katalog</h2>
+                    <h2>Data Katalog</h2>
                     <span className="pill">
-                      Baseline Phase 2.3
+                      Acuan Audit Tahap 2.3
                     </span>
                   </div>
 
@@ -924,9 +1110,19 @@ export function Example() {
             {/* DATA QUALITY */}
             {/* ================================= */}
 
-            {page === "reports" && <SalesReports />}
+            {page === "reports" && <KaleroseSuspense fallback={<KalerosePageLoading />}>
+<SalesReports salesData={salesData} />
+</KaleroseSuspense>}
+
 
             {page === "quality" && (
+              <KaleroseSuspense fallback={<KalerosePageLoading />}>
+<BusinessIntelligenceInsights view="quality" />
+</KaleroseSuspense>
+            )}
+
+
+{page === "quality" && (
               <>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <article className="panel stat">
@@ -942,7 +1138,7 @@ export function Example() {
                       {number.format(totalTransactions)}
                     </strong>
 
-                    <p>Status provisional</p>
+                    <p>Data Sementara</p>
                   </article>
 
                   <article className="panel stat">
@@ -969,7 +1165,7 @@ export function Example() {
                   <div className="readiness">
                     <div>
                       <BookOpen size={16} />
-                      Baseline katalog
+                      Acuan katalog
                     </div>
 
                     <span className="pill ready">
@@ -984,7 +1180,7 @@ export function Example() {
                     </div>
 
                     <span className="pill">
-                      Provisional
+                      Sementara
                     </span>
                   </div>
 
@@ -1047,14 +1243,7 @@ export function Example() {
                       </h2>
 
                       <p className="mt-2 text-sm opacity-70">
-                        Data masih provisional.
-                        Sebagian tanggal merupakan
-                        hasil rekonstruksi, dan
-                        sejumlah transaksi masih
-                        memerlukan review.
-                        Angka pada dashboard tidak
-                        boleh dianggap sebagai
-                        total penjualan final.
+                        Data masih sementara. Sebagian tanggal adalah perkiraan dan sejumlah transaksi masih perlu diperiksa. Nilai pesanan tercatat perlu dicocokkan dengan bukti pembayaran.
                       </p>
                     </div>
                   </div>
@@ -1070,3 +1259,12 @@ export function Example() {
 }
 
 export default Example;
+
+
+export function Example() {
+  return (
+    <BusinessIntelligenceProvider>
+      <DashboardWithData />
+    </BusinessIntelligenceProvider>
+  );
+}

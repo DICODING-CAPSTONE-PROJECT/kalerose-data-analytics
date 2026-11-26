@@ -2,17 +2,21 @@
 
 **Fondasi proyek v0.3** · Proyek lokal untuk menelusuri sumber, mencatat proses data, dan menampilkan kesiapan analisis. Inventaris merujuk hasil Audit Fase 2.1 dan validasi Fase 2.3. Seluruh 342 entri katalog tetap kandidat. Pipeline katalog, transaksi, dan analisis penjualan akan ditambahkan sesuai tahap berikutnya.
 
-## Dashboard React dari VS Code
+## Dasbor React untuk pengelola Kalerose
 
-Ekstrak ZIP lalu buka folder `Kalerose-Data-Science`. Dengan Node.js 22.12+ terpasang:
+Repositori kolaborasi tim adalah [kalerose-data-analytics](https://github.com/DICODING-CAPSTONE-PROJECT/kalerose-data-analytics).
+
+Gunakan Node.js 22.12+ dan jalankan dari root proyek.
 
 ```bash
 cd dashboard/react
 npm ci
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
 
-Buka URL yang dicetak Vite. Lihat [panduan frontend](dashboard/react/README.md) untuk lokasi komponen dan token warna.
+Buka URL yang ditampilkan Vite. Untuk melihat analisis dan mengekspor laporan, anggota tim yang berwenang perlu menerima salinan BI agregat melalui jalur distribusi privat. Simpan berkas sebagai `data/processed/analytics/business_intelligence_v1.json` dari root proyek. Gunakan `npm run build` untuk memeriksa TypeScript dan Vite tanpa data internal.
+
+Panduan dasbor tersedia di [README frontend](dashboard/react/README.md) dan [Panduan Pengguna](dashboard/react/docs/03_User_Manual.md). ZIP v0.3 adalah snapshot sebelum penyempurnaan antarmuka. GitHub menjadi sumber kolaborasi kode.
 
 ## Jalankan pipeline Python dan prototipe Streamlit
 
@@ -44,6 +48,6 @@ Untuk Windows PowerShell, gunakan `.\.venv\Scripts\Activate.ps1` untuk aktivasi.
 
 Metadata mendaftarkan empat PDF katalog, dua ZIP katalog, dan rekap transaksi anonim yang masih ditunggu. Jumlah 342/389/46/46 berasal dari baseline audit. PDF, CSV transaksi, dan ZIP sumber tidak dibundel. Saat pipeline katalog dikemas, gunakan salinan kerja sumber yang berizin dan cocokkan hash terhadap baseline. Dataset transaksi aktual hanya diproses dari sumber anonim. Sampel sintetis untuk pengujian ditempatkan terpisah dan diberi label.
 
-Dashboard menampilkan hitungan inventaris yang tercatat. Metrik penjualan tetap **Belum tersedia** hingga ada data tervalidasi. Integrasi database tetap mengikuti mapping F01–F11 dan G1–G5. Fondasi ini berjalan lokal dan tidak terhubung ke database atau website produksi.
+Prototipe Streamlit menampilkan hitungan inventaris dari baseline. Dasbor React menampilkan nilai historis ketika data BI lokal lolos validasi. Integrasi database tetap mengikuti mapping F01–F11 dan G1–G5. Fondasi ini berjalan lokal dan tidak terhubung ke database atau website produksi.
 
-Rujukan baseline adalah [Audit Fase 2.1](https://chatgpt.com/library?file_id=libfile_0312d4c18ae48191af1460a5cfc48078&account_id=personal) dan [ZIP Fase 2.3](https://chatgpt.com/library?file_id=libfile_5d166eedd0d081918315e59216627d97&account_id=personal).
+Rujukan audit fase 2.1 dan 2.3 tersedia melalui jalur berbagi internal tim.

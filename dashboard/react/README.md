@@ -1,22 +1,30 @@
-# Dashboard React Kalerose
+# Dasbor React Kalerose
 
-Frontend lokal dengan React, Vite, TypeScript, Tailwind CSS 4 dan Lucide. Gunakan Node.js 22.12+ dan npm.
+Dasbor lokal dengan React, Vite, TypeScript, Tailwind CSS, Recharts, dan Lucide. Ekspor Excel menggunakan ExcelJS. Ekspor PDF menggunakan jsPDF dan AutoTable.
 
-Dari root Kalerose-Data-Science:
+## Menjalankan dasbor
+
+Gunakan Node.js 22.12+ dari root proyek.
 
 ```bash
 cd dashboard/react
 npm ci
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
 
-Buka URL yang dicetak Vite, biasanya http://localhost:5173. Gunakan `npm run build` untuk memeriksa tipe dan membuat build produksi lokal.
+Buka URL yang ditampilkan Vite. Gunakan `npm run build` untuk memeriksa tipe dan kompilasi. Build dapat dijalankan tanpa dataset internal.
 
-## Struktur dan integrasi
+## Menyiapkan data berizin
 
-- `components/ui/dashboard-with-collapsible-sidebar.tsx` mengekspor komponen `Example`. `demo.tsx` menjadi entry demo.
-- `styles.css` memuat Tailwind dan token tema terang/gelap. Alias `@/` menunjuk ke root frontend pada TypeScript dan Vite.
-- `components.json` mengarahkan CLI shadcn ke `@/components/ui` dan `styles.css`. Folder UI menyatukan lokasi komponen dan menjaga jalur impor demo serta keluaran CLI konsisten.
-- Untuk menambah komponen shadcn, jalankan misalnya `npx shadcn@latest add button` di folder frontend. Projek ini telah dikonfigurasi. Untuk proyek Vite baru, pilih template `react-ts`, instal `tailwindcss` dan `@tailwindcss/vite`, aktifkan plugin Vite dan `@import "tailwindcss"` pada CSS, atur alias, lalu jalankan `npx shadcn@latest init`. Gunakan [panduan Vite shadcn](https://ui.shadcn.com/docs/installation/vite) dan [panduan Tailwind Vite](https://tailwindcss.com/docs/installation/using-vite).
-- `data/baseline.json` adalah salinan metadata audit proyek saat paket ini dibuat. Dashboard hanya membacanya. Status kandidat tetap kandidat dan KPI penjualan belum tersedia.
-- Palet brand dari referensi pengguna memakai hitam #000000, putih #FFFFFF, marun #800000, dan hijau #1B4332. Mode gelap menggunakan turunan warna untuk keterbacaan. Logo asli tersedia di `assets/kalerose-logo.png`.
+1. Minta dataset agregat BI dari pengelola data melalui jalur distribusi privat yang disetujui tim.
+2. Simpan salinan lokal di `data/processed/analytics/business_intelligence_v1.json` dari root proyek.
+3. Gunakan sumber data `local`. Untuk meninjau konfigurasi, lihat `.env.example`.
+4. Buka Vite melalui `127.0.0.1` dan masuk dengan kredensial uji untuk demo lokal. Jika data gagal dimuat, periksa nama dan lokasi berkas, lalu klik **Coba lagi**.
+
+Vite menyediakan data melalui endpoint loopback selama pengembangan. File sumber internal dan data per transaksi tetap berada di luar build dan commit. Jika berbagi snapshot ZIP secara privat, perlakukan ZIP v0.3 sebagai versi sebelum penyempurnaan tampilan.
+
+## Aturan kolaborasi
+
+Periksa perubahan sebelum staging. Batas staging mencakup kode, aset merek, konfigurasi contoh, dan dokumentasi yang sudah diperiksa. Audit QA lokal berisi angka internal dan disimpan terpisah. Validasi fitur baru menggunakan data berizin atau fixture sintetis. Dataset demo `data/sales_summary.demo.json` merupakan fixture ringkasan lama dan memiliki struktur berbeda dari kontrak BI.
+
+Lihat [Panduan Pengguna](docs/03_User_Manual.md), [Arsitektur Proyek](docs/01_Project_Architecture.md), dan [Catatan Rilis](docs/08_Release_Notes.md).

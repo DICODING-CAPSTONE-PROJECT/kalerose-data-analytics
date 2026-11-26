@@ -46,3 +46,10 @@ reports/
 
 #dataset
 data/raw/sop/
+
+# Private executed notebooks and internal release packages
+/notebooks/advanced_eda/
+*.zip
+
+# Local QA record includes internal financial baselines
+/dashboard/react/docs/04_Quality_Assurance_Report.md
