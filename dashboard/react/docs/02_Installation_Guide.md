@@ -2,8 +2,8 @@
 
 ## Requirements
 
-- Python 3
-- Node.js compatible with dashboard package.json
+- Python 3.12
+- Node.js 20.19.x atau 22.12+ sesuai package.json (gunakan 22.12+ untuk onboarding)
 - npm
 - VS Code or equivalent editor
 
@@ -62,3 +62,16 @@ Do not expose the development server publicly.
 ## Authorized data distribution
 
 Team members obtain the aggregate BI file through an approved private channel. The file is required for local analytics and report generation. Source-only builds and type checks work without it. See the dashboard README for paths and startup instructions.
+
+## Katalog dan QA rilis
+
+Jalankan dari root proyek dengan virtual environment aktif. Dapatkan ZIP katalog, agregat BI dan baseline QA melalui kanal privat tim. Lihat panduan katalog untuk jalur snapshot dan cara memuat ulang dari dasbor.
+
+```sh
+python scripts/sync_catalog.py --source "/path/to/kalerose-catalog-extraction-main.zip"
+python scripts/validate_release.py --baseline reports/release/baseline.json --catalog-source "/path/to/kalerose-catalog-extraction-main.zip"
+```
+
+JSON baseline berisi `transaction_sha256`, `bi_sha256`, metrik `sales`, `catalog_revision`, `catalog_counts`, dan peta `missing_prices` dari audit privat. Suite menulis hasil JSON dan log ke `reports/release/`. Gunakan `KALEROSE_CATALOG_TEST_SOURCE` jika ZIP privat berada di luar Downloads.
+
+Notebook interaktif memakai kernel `.venv` dengan `ipykernel`. Jika antarmuka notebook yang dipakai memerlukan `nbformat` atau JupyterLab, instal sebagai alat kerja tambahan. Snapshot rilis dan pemeriksaan otomatis tidak menjalankan ulang notebook sumber.

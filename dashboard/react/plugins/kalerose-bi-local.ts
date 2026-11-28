@@ -1,5 +1,5 @@
 import type { Plugin } from "vite";
-import { readFile } from "node:fs/promises";
+import { readFile, realpath } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import {
@@ -29,6 +29,12 @@ export function kaleroseBILocal(): Plugin {
             "application/json; charset=utf-8"
           );
 
+          if (req.url?.split("?")[0] !== "/") {
+            res.statusCode = 404;
+            return res.end();
+          }
+
+          res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
           res.setHeader(
             "Cache-Control",
             "no-store"
@@ -94,10 +100,8 @@ export function kaleroseBILocal(): Plugin {
             return;
           }
 
-          if (
-            req.headers["sec-fetch-site"] ===
-            "cross-site"
-          ) {
+          const site = req.headers["sec-fetch-site"];
+          if (site && site !== "same-origin" && site !== "none") {
             reply(403, {
               error: "Cross-site access denied"
             });
@@ -105,6 +109,14 @@ export function kaleroseBILocal(): Plugin {
           }
 
           try {
+
+            const canonicalSource = resolve(
+              await realpath(server.config.root),
+              "../../data/processed/analytics/business_intelligence_v1.json"
+            );
+            if (await realpath(source) !== canonicalSource) {
+              return reply(403, { error: "BI source location denied" });
+            }
 
             const raw = await readFile(
               source,
@@ -135,12 +147,9 @@ export function kaleroseBILocal(): Plugin {
 
             reply(200, payload);
 
-          } catch (error) {
+          } catch {
 
-            console.error(
-              "[Kalerose BI]",
-              error
-            );
+            console.error("[Kalerose BI] Unable to read local dataset");
 
             reply(500, {
               error: "Unable to load BI data"

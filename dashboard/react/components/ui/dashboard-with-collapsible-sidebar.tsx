@@ -26,6 +26,8 @@ function KalerosePageLoading() {
   );
 }
 
+const ProductCatalog = kaleroseLazy(() => import("@/components/ui/product-catalog"));
+
 const SalesAnalytics = kaleroseLazy(() =>
   import("@/components/ui/sales-analytics").then(module => ({
     default: module.SalesAnalytics
@@ -90,10 +92,8 @@ import {
   LayoutDashboard,
   Moon,
   Package,
-  Receipt,
   ShoppingBag,
   Sun,
-  Tags,
   TrendingUp,
   Wallet,
   CalendarDays,
@@ -252,33 +252,6 @@ const navigation = [
 ] as const;
 
 type Page = (typeof navigation)[number]["id"];
-
-const catalogCards = [
-  {
-    id: "product_master",
-    title: "Kandidat produk",
-    icon: Package,
-    tone: "rose",
-  },
-  {
-    id: "product_price_reference",
-    title: "Referensi harga",
-    icon: Receipt,
-    tone: "sage",
-  },
-  {
-    id: "product_mapping",
-    title: "Pemetaan produk",
-    icon: Tags,
-    tone: "neutral",
-  },
-  {
-    id: "product_descriptions",
-    title: "Konten katalog",
-    icon: FileText,
-    tone: "rose",
-  },
-] as const;
 
 const status: Record<string, string> = {
   candidate: "Kandidat",
@@ -617,36 +590,6 @@ function BusinessInsights({ model }: { model: DashboardModel }) {
   );
 }
 
-function CatalogRows() {
-  return (
-    <ul className="divide-rows">
-      {catalogCards.map(({ id, icon: Icon, tone }) => {
-        const row = inventory.datasets.find(
-          (item) => item.id === id
-        );
-
-        if (!row || row.records === null) return null;
-
-        return (
-          <li className="source-row" key={id}>
-            <span className={`tile-icon ${tone}`}>
-              <Icon size={17} />
-            </span>
-
-            <div className="min-w-0 flex-1">
-              <h3>{row.filename}</h3>
-              <p>
-                {number.format(row.records)} entri ·{" "}
-                {status[row.status]}
-              </p>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 // ========================================
 // MAIN DASHBOARD
 // ========================================
@@ -852,18 +795,20 @@ function DashboardContent({
               {active.label}
             </span>
 
-            <button
-              type="button"
-              className="text-button ml-auto shrink-0"
-              onClick={refresh}
-              disabled={loading}
-            >
-              {loading ? "Memuat..." : "Perbarui Data"}
-            </button>
+            {page !== "catalog" && (
+              <button
+                type="button"
+                className="text-button ml-auto shrink-0"
+                onClick={refresh}
+                disabled={loading}
+              >
+                {loading ? "Memuat..." : "Perbarui Data"}
+              </button>
+            )}
 
             <button
               type="button"
-              className="icon-button shrink-0"
+              className={`icon-button shrink-0 ${page === "catalog" ? "ml-auto" : ""}`}
               aria-label={
                 dark
                   ? "Aktifkan mode terang"
@@ -888,7 +833,7 @@ function DashboardContent({
               </h1>
 
               {page === "overview" && <p>Pantau nilai pesanan, produk, dan kualitas catatan bisnis dalam satu halaman.</p>}
-              {page === "catalog" && <p>Lihat jenis data dan jumlah entri yang tersedia dalam katalog.</p>}
+              {page === "catalog" && <p>Lihat informasi produk, harga katalog, foto, dan layanan tambahan Kalerose.</p>}
             </div>
 
             {/* DATA STATUS */}
@@ -1056,54 +1001,9 @@ function DashboardContent({
             )}
 
             {page === "catalog" && (
-              <>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                  {catalogCards.map(
-                    ({ id, title, icon: Icon, tone }) => {
-                      const dataset =
-                        inventory.datasets.find(
-                          (row) => row.id === id
-                        );
-
-                      return (
-                        <article
-                          className="panel stat"
-                          key={id}
-                        >
-                          <span
-                            className={`tile-icon ${tone}`}
-                          >
-                            <Icon size={19} />
-                          </span>
-
-                          <h2>{title}</h2>
-
-                          <strong>
-                            {dataset?.records == null
-                              ? "—"
-                              : number.format(
-                                  dataset.records
-                                )}
-                          </strong>
-
-                          <p>Data katalog</p>
-                        </article>
-                      );
-                    }
-                  )}
-                </div>
-
-                <section className="panel mt-6">
-                  <div className="panel-heading">
-                    <h2>Data Katalog</h2>
-                    <span className="pill">
-                      Acuan Audit Tahap 2.3
-                    </span>
-                  </div>
-
-                  <CatalogRows />
-                </section>
-              </>
+              <KaleroseSuspense fallback={<KalerosePageLoading />}>
+                <ProductCatalog />
+              </KaleroseSuspense>
             )}
 
             {/* ================================= */}

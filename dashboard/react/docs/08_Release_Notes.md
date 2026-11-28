@@ -1,6 +1,14 @@
-# KALEROSE — Release Notes
+# KALEROSE — Catatan Rilis
 
-Release: 1.0.0-local
+## v1.0.0-preintegration — 28 November 2026
+
+Rilis lokal untuk handover internal. Sembilan halaman menyediakan analitik historis, dokumentasi KPI, dan ekspor Excel/PDF historis, tahunan, serta bulanan. Katalog memakai data dan foto asli Naura dengan karusel, tampilan kartu dan tabel, pencarian, detail, kalkulator Buket Uang, serta ringkasan kualitas sumber. Snapshot katalog dapat dibangun dari ZIP atau direktori lokal dengan sinkronisasi tervalidasi.
+
+Data runtime dilayani oleh Vite di loopback. Artefak build dan salinan kode dapat dibagikan sesuai kebijakan repositori. Snapshot dan laporan terperinci dibagikan secara privat. Autentikasi produksi, kontrak API, migrasi database, dan publikasi katalog masih menunggu.
+
+Lihat [batasan rilis](07_Known_Limitations.md), [panduan katalog](CATALOG_INTEGRATION.md), [draft API](BACKEND_API_CONTRACT_DRAFT.md), dan [handover tim](TEAM_HANDOVER.md). Bagian di bawah merekam riwayat rilis sebelumnya.
+
+Baseline historis: 1.0.0-local
 Dashboard package version: 0.2.0
 Status: Local release candidate
 

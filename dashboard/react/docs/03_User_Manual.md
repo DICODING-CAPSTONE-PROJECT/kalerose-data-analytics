@@ -34,3 +34,7 @@ Buka alamat lokal dasbor dari panduan instalasi. Formulir masuk digunakan untuk 
 4. Untuk laporan yang mencakup transaksi tanpa tanggal, gunakan **Unduh Excel Historis** atau **Unduh PDF Historis** pada **Seluruh Data Historis**.
 
 Laporan memakai istilah bahasa Indonesia. Excel menyimpan nilai indikator sebagai angka agar bisa dihitung lagi. Gunakan hasil unduhan untuk kebutuhan administrasi internal.
+
+## Katalog Produk
+
+Buka **Katalog Produk** untuk melihat foto dan harga katalog. Gunakan **Lihat Semua**, pencarian nama atau ID, serta filter untuk membuka produk di luar pratinjau karusel. Gunakan **Lihat Detail** untuk memeriksa atribut dan sumber harga. **Perbarui Data** memuat ulang snapshot lokal yang aktif. Tab **Buket Uang** berisi galeri dan kalkulator, dan **Kelengkapan Data** berisi status harga, persetujuan, dan pengecualian sumber. Panduan sinkronisasi tersedia di [Integrasi Katalog](CATALOG_INTEGRATION.md).

@@ -69,3 +69,7 @@ remain pending.
 - `lib/format-id.ts` memusatkan format rupiah, angka, periode, dan label kategori. `lib/bi-labels.ts` menerjemahkan status, temuan, risiko, dan panduan indikator di lapisan tampilan.
 - Komponen grafik berbagi pengaturan legenda dan tooltip. Grafik bulanan dapat digeser di ruang sempit. Statistik lanjutan dibuka melalui kontrol bawaan HTML.
 - Ekspor lokal tetap memakai impor dinamis untuk pustaka laporan. Workbook menyimpan angka sebagai sel numerik. Logo untuk halaman laporan dan ekspor memakai salinan aset asli dengan ruang putih yang dipangkas.
+
+## Pipeline katalog produk
+
+Halaman katalog dimuat saat menu **Katalog Produk** dipilih. Sinkronisasi Python memvalidasi handover Naura dan menerbitkan snapshot lokal. Provider katalog membaca endpoint Vite dan memvalidasi skema secara terpisah dari provider BI. Lihat [Integrasi Katalog](CATALOG_INTEGRATION.md) untuk struktur, sinkronisasi, dan batas akses.

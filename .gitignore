@@ -53,3 +53,12 @@ data/raw/sop/
 
 # Local QA record includes internal financial baselines
 /dashboard/react/docs/04_Quality_Assurance_Report.md
+
+# Local source documents, report exports, and database dumps
+*.pdf
+*.xlsx
+*.xlsm
+*.dump
+*.sqlite
+*.sqlite3
+*.sql.gz

@@ -1,0 +1,32 @@
+import { useCallback, useEffect, useState } from "react";
+import { localCatalogProvider, type CatalogProvider } from "../services/catalog.service";
+import type { CatalogData } from "../types/catalog";
+
+export function useCatalogData(provider: CatalogProvider = localCatalogProvider) {
+  const [version, setVersion] = useState(0);
+  const [data, setData] = useState<CatalogData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    provider.load(controller.signal).then(payload => {
+      if (!controller.signal.aborted) setData(payload);
+    }).catch((problem: unknown) => {
+      if (!controller.signal.aborted) {
+        setError(problem instanceof Error ? problem.message : "Katalog gagal dimuat.");
+      }
+    }).finally(() => {
+      if (!controller.signal.aborted) setLoading(false);
+    });
+    return () => controller.abort();
+  }, [provider, version]);
+
+  const refresh = useCallback(() => {
+    setError(null);
+    setLoading(true);
+    setVersion(current => current + 1);
+  }, []);
+
+  return { data, error, loading, refresh };
+}
