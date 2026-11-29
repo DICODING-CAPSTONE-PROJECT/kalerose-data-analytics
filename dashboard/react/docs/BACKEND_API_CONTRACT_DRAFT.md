@@ -36,3 +36,55 @@ Kontrak katalog ada di `types/catalog.ts`. Pertahankan `product_id`, nama, jenis
 - Sepakati field ID katalog, harga nullable, status persetujuan, foto, kapasitas penyimpanan, tarif bertingkat, dan stok yang belum tercatat.
 - Minta tautan repo, branch/commit, petunjuk instalasi, nama variabel lingkungan, skema dan migrasi final, contoh respons sintetis, kontrak autentikasi, strategi media, konfigurasi CORS dan format error. Konfirmasi staging, pemilik rekonsiliasi, serta persetujuan impor historis dan katalog.
 - Jalankan integrasi end-to-end hanya setelah kontrak dan akses staging disetujui. Event registration dan analitik AI menunggu kesepakatan cakupan. Jika disetujui, gunakan data event/registrasi minimum dan agregat AI seperti jumlah sesi, intent, rekomendasi, dan pengalihan WhatsApp. Konten percakapan mentah tetap berada pada jalur penyimpanan yang berizin.
+
+## DRAFT · Harga bisnis dan varian
+
+`GET /api/v1/products` mengembalikan satu baris per produk kanonis, termasuk saat pencarian memakai ID lama. `GET /api/v1/products/:id` dapat menerima ID kanonis atau alias yang sudah disetujui dan mengembalikan ID kanonis beserta varian yang terkait dengan alias. Pagination menggunakan himpunan kanonis. Filter angka berlaku untuk harga numerik. Pengurutan nominal menempatkan null terakhir.
+
+Contoh sintetis respons detail:
+
+```json
+{
+  "product_id": "EXAMPLE-001",
+  "name": "Contoh produk",
+  "price_idr": null,
+  "source_price_status": "missing_in_source",
+  "business_pricing_status": "custom_price",
+  "pricing_note": "Harga menyesuaikan permintaan pelanggan. Hubungi admin.",
+  "requires_admin_contact": true,
+  "availability_status": "unknown",
+  "availability_note": null,
+  "business_validation_status": "confirmed",
+  "business_validation_reference": "EXAMPLE-VALIDATION",
+  "publication_status": "pending",
+  "images": [{"image_id": "EXAMPLE-PHOTO", "is_primary": true, "display_order": 0}],
+  "variants": [{"variant_id": "EXAMPLE-VARIANT", "variant_name": "Varian 1", "variant_attributes": {}, "image_id": "EXAMPLE-PHOTO", "price_override_idr": null, "availability_status": null}],
+  "legacy_product_ids": ["EXAMPLE-OLD"],
+  "legacy_id_mappings": [{"legacy_product_id": "EXAMPLE-OLD", "canonical_product_id": "EXAMPLE-001", "variant_id": "EXAMPLE-VARIANT"}]
+}
+```
+
+Provider API mengadaptasi `source_price_status` ke `price_status` lokal. Kirim URL foto sesuai izin dan metadata sumber untuk admin. Representasi database menunggu konfirmasi Fakhri mengenai nullability `products.price`, penyimpanan status harga bisnis, relasi foto dan varian, lookup alias beserta keunikannya, identitas kanonis pada rekomendasi, dan status publikasi. Dua draft SQL lokal mendefinisikan `products.price` sebagai `NOT NULL`. Fakhri perlu mengonfirmasi skema yang berlaku dan menyepakati representasi harga nullable sebelum integrasi. Perubahan skema database berstatus HOLD.
+
+### Handoff tim
+
+- **Naura** menyiapkan handover tervalidasi dengan referensi opaque untuk klarifikasi, status harga, pemetaan ID, atribut varian yang terverifikasi, serta foto dan provenance tiap sumber.
+- **Fakhri** menyepakati ID kanonis bersama Naura, memvalidasi relasi dan publikasi, serta mengekspos resolusi alias, harga nullable, foto dan varian melalui API.
+- **Rosma** menampilkan harga nominal atau status bisnis, menyediakan kontak admin dari konfigurasi terverifikasi, dan menampilkan produk kanonis dengan seluruh foto serta pilihan varian yang disetujui. Harga kosong tetap ditampilkan sebagai status.
+- **Nathan** memakai ID kanonis dengan resolusi alias. Untuk harga menyesuaikan atau by request, jelaskan status dan arahkan ke admin. Gunakan atribut varian yang tervalidasi dan catatan jumlah lazim sebagai informasi. Rekomendasi anggaran pasti membutuhkan harga nominal. Tampilkan alternatif yang perlu penawaran secara terpisah.
+
+## DRAFT · Harga dan ketersediaan manual
+
+Rosma mengelola editor produk. Fio mengonsumsi data melalui dasbor analitik. Fakhri dan Rosma menyepakati nama field, endpoint, otorisasi, format respons, dan perilaku persistensi sebelum mengaktifkan penyimpanan perubahan.
+
+| Opsi editor | Nilai | Perilaku field harga dan tampilan pelanggan |
+|---|---|---|
+| Harga tetap | `fixed_price` | Nominal wajib, tampilkan format Rupiah seperti Rp450.000. |
+| Harga menyesuaikan | `custom_price` | Sembunyikan atau nonaktifkan input nominal dan kirim null. Tampilkan “Harga menyesuaikan, tanya admin”. |
+| By Request | `by_request` | Sembunyikan atau nonaktifkan input nominal dan kirim null. Tampilkan “By Request — Hubungi admin”. |
+
+`unavailable` pada **status harga** berarti data belum terselesaikan dan hanya tersedia bagi konsumen internal. Kategori dan koleksi tetap memakai klasifikasi katalog. Kedua tipe penawaran memerlukan kontak admin. Tautan WhatsApp menggunakan kontak bisnis terverifikasi setelah konfigurasi tersedia. Produk dengan varian memakai ID kanonis, alias, foto dan atribut dari handover tervalidasi. Pisahkan persetujuan produk dari izin publikasi.
+
+Usulan field baca `availability_status` memakai `available`, `unavailable`, atau `unknown`. Status yang belum tercatat tetap unknown. Harga tetap, Harga menyesuaikan, dan By Request masing-masing bisa memiliki ketiga kondisi ketersediaan. Toggle Rosma mengirim pilihan eksplisit tersedia atau tidak tersedia dan memperbarui tampilan pelanggan melalui respons backend setelah penyimpanan berhasil. Kontrak mutasi masih menunggu verifikasi role, payload, respons, error, dan kontrol publikasi. Stok fisik otomatis berada di luar scope.
+
+Arsip backend revisi `340d42e0` menggunakan `price INT NOT NULL`, `stock INT NOT NULL DEFAULT 0`, serta `stock_status` dengan nilai `Available` dan `Sold Out Today`. GET produk mengembalikan field itu dan satu `image_url`. Route `PUT /api/v1/products/:id/stock` memperbarui `stock_status`. Arsip tersebut belum memiliki field `is_available` atau `availability_status` pada produk. Arti bisnis status lama perlu disepakati sebelum pemetaan. Dasbor membaca status manual eksplisit dan menampilkan unknown bila field belum tersedia. Kuantitas stok yang tidak diketahui tetap kosong, sementara nol eksplisit tetap nol. Aktivasi editor menunggu kontrak API dan staging Supabase yang disetujui.

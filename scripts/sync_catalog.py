@@ -15,6 +15,11 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path, PurePosixPath
 from zipfile import BadZipFile, ZipFile
 
+if __package__:
+    from .catalog_business import BUSINESS_COLUMNS, SCHEMA, VALIDATION_COLUMNS, apply_business, validation_register
+else:
+    from catalog_business import BUSINESS_COLUMNS, SCHEMA, VALIDATION_COLUMNS, apply_business, validation_register
+
 PROJECT = Path(__file__).resolve().parents[1]
 OUTPUT = PROJECT / "data/processed/catalog"
 HANDOVER = "outputs/handover/"
@@ -149,7 +154,7 @@ def verify_manifest(read):
         match = next((key for key, value in actual.items() if value == row["sha256"]), None)
         require(match, f"Isi berkas berbeda dari manifest: {name}")
         label = name.removesuffix(".csv")
-        table = rows(data, COLUMNS.get(label, ""), name)
+        table = rows(data, COLUMNS.get(label, BUSINESS_COLUMNS.get(label, VALIDATION_COLUMNS if label == "business_validations" else "")), name)
         require(len(table) == integer(row["rows"]), f"Jumlah baris berbeda dari manifest: {name}")
         hashes[name] = {**actual, "expected": row["sha256"], "match": match}
         tables[label] = table
@@ -220,6 +225,15 @@ def build_snapshot(read, revision, stage):
             "registry": registry[id_],
         })
 
+    revised = bool((BUSINESS_COLUMNS.keys() | {"business_validations"}) & tables.keys())
+    # Source exceptions apply to the extraction, including rows consolidated below.
+    source_missing = {p["product_id"] for p in products if p["price_idr"] is None}
+    source_count = len(products)
+    if revised:
+        require(BUSINESS_COLUMNS.keys() <= tables.keys(), "Tabel skema bisnis tidak lengkap")
+        products = apply_business(tables, products, lambda file, kind: image(file, CATEGORY[kind][2]),
+                                  require, index, integer)
+
     gallery_raw = read(GALLERY)
     gallery = rows(gallery_raw, "catalog source_page position_on_page image_file name_raw price_raw", GALLERY)
     for item in gallery:
@@ -252,14 +266,14 @@ def build_snapshot(read, revision, stage):
     require(rule and rule["verified"] == "True", "Aturan nominal Buket Uang BR11 belum terverifikasi")
     index(exceptions, "exception_id")
     missing_ids = {p["product_id"] for p in products if p["price_idr"] is None}
-    require(missing_ids <= {row["item_ref"] for row in exceptions if row["category"] == "price"},
+    require(source_missing <= {row["item_ref"] for row in exceptions if row["category"] == "price"},
             "Harga kosong belum tercatat dalam laporan pengecualian")
     for check in index(checks, "check_id").values():
         require(check["passed"] in {"True", "False"}, "Status QA tidak valid")
         check["rows_with_issue"] = integer(check["rows_with_issue"])
         check["passed"] = check["passed"] == "True"
 
-    product_paths = {p["image_path"] for p in products}
+    product_paths = {photo["image_path"] for p in products for photo in p.get("images", [p])}
     counts = {
         **dict.fromkeys(CATEGORY, 0), **Counter(p["product_type"] for p in products),
         "products": len(products), "product_images": len(product_paths), "gallery": len(gallery),
@@ -268,21 +282,34 @@ def build_snapshot(read, revision, stage):
         "qa_passed": sum(row["passed"] for row in checks), "qa_total": len(checks),
         "pending": sum(p["approval_status"] == "pending" for p in products),
     }
+    if revised:
+        counts.update(source_candidates=source_count, variants=sum(len(p.get("variants", [])) for p in products),
+                      **{status: sum(p.get("business_pricing_status", "unavailable" if p["price_idr"] is None
+                                          else "fixed_price") == status for p in products)
+                         for status in ("fixed_price", "custom_price", "by_request", "unavailable")})
     differences = {key: {"expected": expected, "actual": counts[key]}
                    for key, expected in BASELINE.items() if counts[key] != expected}
     source = {"manifest_sha256": manifest_hash, "files": hashes, "gallery_sha256": digest(gallery_raw), "images": images}
     payload = {"products": products, "collections": list(collections.values()), "money_rates": rates,
                "money_gallery": gallery, "addons": addons, "rules": rules, "exceptions": exceptions,
                "quality": {"counts": counts, "checks": checks}}
+    if "business_validations" in tables:
+        payload["business_validations"] = validation_register(tables["business_validations"], products, require, index)
     snapshot = digest(json.dumps([revision, source, payload], sort_keys=True).encode())
     for item in products + gallery:
         item["image_path"] = f"{snapshot}/{item['image_path']}"
-    payload["metadata"] = {"schema_version": 1, "snapshot": snapshot, "revision": revision,
+    for product in products:
+        for entry in product.get("images", []) + product.get("variants", []):
+            if entry["image_path"] is not None:
+                entry["image_path"] = f"{snapshot}/{entry['image_path']}"
+    payload["metadata"] = {"schema_version": SCHEMA if revised else 1, "snapshot": snapshot, "revision": revision,
                            "source": "Katalog Kalerose 2026 · Naura",
                            "synced_at": datetime.now(timezone.utc).isoformat(),
                            "manifest_sha256": manifest_hash}
     report = {"revision": revision, "snapshot": snapshot, "counts": counts,
               "baseline_differences": differences, "structural_validation": "pass"}
+    if revised:
+        report["schema_version"] = SCHEMA
     return payload, report, source
 
 
@@ -300,7 +327,7 @@ def synchronize(source, output, *, audit_only=False, accept_update=False):
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if audit_only:
             return
-        require(not report["baseline_differences"] or accept_update,
+        require((not report["baseline_differences"] and "schema_version" not in report) or accept_update,
                 "Metrik berubah. Tinjau hasil audit sebelum mengaktifkan dengan --accept-update.")
         require(revision in {None, BASELINE_REVISION} or accept_update,
                 "Revisi sumber berbeda. Tinjau hasil audit sebelum mengaktifkan dengan --accept-update.")

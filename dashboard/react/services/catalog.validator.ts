@@ -16,10 +16,79 @@ const items = (value: unknown, key: string, check: (entry: Row) => boolean): val
   return new Set(value.map(entry => entry[key])).size === value.length;
 };
 
+const productId = (id: unknown) => text(id) && /^KR-(FRE|ART|SPC)-[0-9]{4,}$/.test(id);
+const variantId = (id: unknown) => text(id) && /^[A-Za-z0-9_-]+$/.test(id);
+const businessFields = "source_price_idr pricing_note requires_admin_contact explicitly_free business_validation_status business_validation_reference availability_note";
+
+function sourcePrice(status: unknown, amount: unknown) {
+  return status === "ok" ? int(amount, 1)
+    : amount === null && (status === "missing_in_source" || status === "zero_in_source");
+}
+
+function validPricing(product: Row, revised: boolean) {
+  const status = product.business_pricing_status;
+  if (status === undefined) return businessFields.split(" ").every(key => !Object.hasOwn(product, key))
+    && sourcePrice(product.price_status, product.price_idr);
+  const amount = product.price_idr;
+  const contact = product.requires_admin_contact;
+  return revised && price(amount) && sourcePrice(product.price_status, product.source_price_idr)
+    && product.explicitly_free === (amount === 0)
+    && product.business_validation_status === "confirmed" && required(product.business_validation_reference)
+    && strings(product, "pricing_note availability_note")
+    && (status === "fixed_price" && amount !== null && contact === false
+      || status === "custom_price" && amount === null && contact === true && required(product.pricing_note)
+      || status === "by_request" && amount === null && contact === true && required(product.pricing_note)
+      || status === "unavailable" && amount === null && contact === false);
+}
+
+function validBusinessRelationships(products: Row[], image: (path: unknown, category?: string) => boolean) {
+  const canonical = new Set(products.map(product => product.product_id));
+  const legacy = new Set<unknown>();
+  const variantIds = new Set<unknown>();
+  return products.every(product => {
+    const id = product.product_id;
+    const mappings = product.legacy_id_mappings === undefined ? [] : product.legacy_id_mappings;
+    const variants = product.variants === undefined ? [] : product.variants;
+    const photos = product.images;
+    if (!items(mappings, "legacy_product_id", mapping => productId(mapping.legacy_product_id)
+      && !canonical.has(mapping.legacy_product_id) && mapping.canonical_product_id === id
+      && variantId(mapping.variant_id) && mapping.mapping_status === "approved"
+      && required(mapping.mapping_reason) && required(mapping.business_validation_reference)
+      && required(mapping.source_key) && required(mapping.raw_id))) return false;
+    for (const mapping of mappings) {
+      if (legacy.has(mapping.legacy_product_id)) return false;
+      legacy.add(mapping.legacy_product_id);
+    }
+    const linked = (source: unknown) => source === id || mappings.some(mapping => mapping.legacy_product_id === source);
+    if (!items(photos, "image_path", photo => linked(photo.source_product_id)
+      && image(photo.image_path, { FRE: "fresh", ART: "artificial", SPC: "special" }[String(photo.source_product_id).split("-")[1]])
+      && required(photo.source_catalog) && required(photo.source_file) && int(photo.source_page, 1)
+      && required(photo.source_image_file))) return false;
+    if (!photos.some(photo => photo.image_path === product.image_path && photo.source_product_id === id
+      && photo.source_file === product.source_file && photo.source_page === product.source_page
+      && photo.source_catalog === product.source_catalog)) return false;
+    if (!items(variants, "variant_id", variant => variantId(variant.variant_id) && variant.product_id === id
+      && linked(variant.source_product_id) && required(variant.variant_name) && optionalText(variant.availability_status)
+      && (variant.price_override_idr === null || (product.price_idr !== null && int(variant.price_override_idr, 1)))
+      && row(variant.variant_attributes) && Object.entries(variant.variant_attributes).every(([key, value]) => required(key) && required(value))
+      && (variant.image_path === null || photos.some(photo => photo.image_path === variant.image_path
+        && photo.source_product_id === variant.source_product_id))
+      && (variant.source_product_id === id || (variant.image_path !== null && mappings.some(mapping =>
+        mapping.legacy_product_id === variant.source_product_id && mapping.variant_id === variant.variant_id))))) return false;
+    for (const variant of variants) {
+      if (variantIds.has(variant.variant_id)) return false;
+      variantIds.add(variant.variant_id);
+    }
+    return mappings.every(mapping => variants.some(variant => variant.variant_id === mapping.variant_id
+      && variant.source_product_id === mapping.legacy_product_id));
+  });
+}
+
 export function validateCatalog(value: unknown): value is CatalogData {
   if (!row(value) || !row(value.metadata)) return false;
   const meta = value.metadata;
-  if (meta.schema_version !== 1 || !text(meta.snapshot) || !snapshotId.test(meta.snapshot)
+  const revised = meta.schema_version === "1.1.0-draft";
+  if ((meta.schema_version !== 1 && !revised) || !text(meta.snapshot) || !snapshotId.test(meta.snapshot)
       || !(meta.revision === null || (text(meta.revision) && /^[a-f0-9]{40}$/.test(meta.revision)))
       || !required(meta.source) || !text(meta.synced_at) || !Number.isFinite(Date.parse(meta.synced_at))
       || !text(meta.manifest_sha256) || !snapshotId.test(meta.manifest_sha256)) return false;
@@ -36,14 +105,27 @@ export function validateCatalog(value: unknown): value is CatalogData {
     const [prefix, folder] = productKinds[product.product_type as keyof typeof productKinds];
     return text(product.product_id) && new RegExp(`^KR-${prefix}-[0-9]{4,}$`).test(product.product_id)
       && required(product.name) && optionalText(product.collection) && optionalText(product.description)
-      && (product.price_status === "ok" ? int(product.price_idr, 1)
-        : product.price_idr === null && (product.price_status === "missing_in_source" || product.price_status === "zero_in_source"))
+      && validPricing(product, revised)
+      && (revised || ["images", "variants", "legacy_id_mappings"].every(key => !Object.hasOwn(product, key)))
       && image(product.image_path, folder) && int(product.source_page, 1)
       && strings(product, "source_catalog source_file approval_status validation_status")
       && strings(product.attributes, "material material_status color_theme flower_type_collection arrangement_type product_line hint_color hint_flower hint_occasion hint_material hint_status")
       && strings(product.knowledge, "knowledge_text collection_key rag_status")
       && strings(product.price_validation, "validation_result action_needed");
   })) return false;
+
+  if (revised && !validBusinessRelationships(value.products, image)) return false;
+  if (Object.hasOwn(value, "business_validations")) {
+    if (!revised || !items(value.business_validations, "validation_id", entry =>
+      ["implemented", "pending", "unresolved"].some(status => status === entry.implementation_status))) return false;
+    const references = new Set(value.products.flatMap(product => {
+      const mappings = Array.isArray(product.legacy_id_mappings) ? product.legacy_id_mappings : [];
+      return [product.business_validation_reference, ...mappings.map(mapping => mapping.business_validation_reference)]
+        .filter(required);
+    }));
+    const implemented = value.business_validations.filter(entry => entry.implementation_status === "implemented");
+    if (references.size !== implemented.length || !implemented.every(entry => references.has(entry.validation_id))) return false;
+  }
 
   if (!items(value.money_rates, "rate_id", rate => int(rate.min_units, 1) && required(rate.tier_raw)
     && (rate.price_type === "fixed" ? int(rate.max_units, Number(rate.min_units)) && int(rate.price_idr)

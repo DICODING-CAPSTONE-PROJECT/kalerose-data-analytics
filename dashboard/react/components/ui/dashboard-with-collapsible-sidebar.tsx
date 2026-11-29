@@ -75,6 +75,8 @@ import { ExecutiveOverview } from "@/components/ui/executive-overview";
 "use client";
 
 import { useState } from "react";
+import { BackendDashboardPanel } from "./backend-dashboard-panel";
+import type { BackendSession } from "@/services/backend-api.service";
 import {
   ArrowUpRight,
   Layers,
@@ -658,18 +660,18 @@ function DashboardContent({
   salesData,
   loading,
   refresh,
+  apiSession,
+  onLogout,
 }: {
-  salesData: DashboardData;
+  salesData?: DashboardData;
   loading: boolean;
   refresh: () => void;
+  apiSession?: BackendSession;
+  onLogout?: () => void;
 }) {
-  const model = createDashboardModel(salesData);
-
-  const {
-    monthlySales,
-    hasSales,
-    totalTransactions,
-  } = model;
+  const model = salesData ? createDashboardModel(salesData) : null;
+  const { monthlySales = [], hasSales = false, totalTransactions = 0 } = model ?? {};
+  const [apiRefresh, setApiRefresh] = useState(0);
 
   const [open, setOpen] = useState(() =>
     window.matchMedia("(min-width: 768px)").matches
@@ -795,7 +797,11 @@ function DashboardContent({
               {active.label}
             </span>
 
-            {page !== "catalog" && (
+            {apiSession && <>
+              <button type="button" className="text-button ml-auto" onClick={() => setApiRefresh(value => value + 1)}>Perbarui Data API</button>
+              <button type="button" className="text-button" onClick={onLogout}>Keluar</button>
+            </>}
+            {!apiSession && page !== "catalog" && (
               <button
                 type="button"
                 className="text-button ml-auto shrink-0"
@@ -832,10 +838,12 @@ function DashboardContent({
                 {active.label}
               </h1>
 
-              {page === "overview" && <p>Pantau nilai pesanan, produk, dan kualitas catatan bisnis dalam satu halaman.</p>}
-              {page === "catalog" && <p>Lihat informasi produk, harga katalog, foto, dan layanan tambahan Kalerose.</p>}
+              {!apiSession && page === "overview" && <p>Pantau nilai pesanan, produk, dan kualitas catatan bisnis dalam satu halaman.</p>}
+              {!apiSession && page === "catalog" && <p>Lihat informasi produk, harga katalog, foto, dan layanan tambahan Kalerose.</p>}
             </div>
 
+            {apiSession && <BackendDashboardPanel key={page} page={page} token={apiSession.token} refresh={apiRefresh} />}
+            {model && salesData && <>
             {/* DATA STATUS */}
             {(["overview", "sales", "products", "segments", "shipping", "insights", "reports", "quality"].includes(page)) && (
               <div className="mb-5 flex flex-wrap items-center gap-2">
@@ -1151,6 +1159,7 @@ function DashboardContent({
               </>
             )}
 
+            </>}
           </div>
         </main>
       </div>
@@ -1161,7 +1170,8 @@ function DashboardContent({
 export default Example;
 
 
-export function Example() {
+export function Example({ apiSession, onLogout }: { apiSession?: BackendSession; onLogout?: () => void } = {}) {
+  if (apiSession) return <DashboardContent loading={false} refresh={() => {}} apiSession={apiSession} onLogout={onLogout} />;
   return (
     <BusinessIntelligenceProvider>
       <DashboardWithData />

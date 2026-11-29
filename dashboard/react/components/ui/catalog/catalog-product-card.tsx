@@ -1,7 +1,8 @@
 import { Eye, ImageOff } from "lucide-react";
 import { useState } from "react";
 import { catalogImageUrl } from "@/services/catalog.service";
-import { catalogCategories, type CatalogProduct } from "@/types/catalog";
+import { pricingStatus } from "@/services/catalog-business";
+import { businessPricingLabels, catalogCategories, type CatalogProduct } from "@/types/catalog";
 
 const currency = new Intl.NumberFormat("id-ID", {
   style: "currency", currency: "IDR", maximumFractionDigits: 0,
@@ -9,6 +10,10 @@ const currency = new Intl.NumberFormat("id-ID", {
 
 export function catalogPrice(price: number | null) {
   return price === null ? "Harga belum tersedia" : currency.format(price).replace(/\s/g, "");
+}
+
+export function productPrice(product: CatalogProduct) {
+  return pricingStatus(product) === "fixed_price" ? catalogPrice(product.price_idr) : businessPricingLabels[pricingStatus(product)];
 }
 
 export function priceStatus(status: CatalogProduct["price_status"]) {
@@ -45,6 +50,13 @@ export function CatalogImage({ path, name, eager = false }: { path: string; name
 }
 
 export function CatalogProductCard({ product, open }: { product: CatalogProduct; open: () => void }) {
+  const status = pricingStatus(product);
+  const supportingLabel = {
+    fixed_price: null,
+    custom_price: "Konfirmasi ke admin",
+    by_request: "Tersedia berdasarkan permintaan",
+    unavailable: null,
+  }[status];
   return (
     <article className="catalog-card group flex h-full min-w-0 flex-col">
       <button type="button" className="block w-full cursor-pointer" aria-label={`Buka foto ${product.name} (${product.product_id})`} onClick={open}>
@@ -53,8 +65,8 @@ export function CatalogProductCard({ product, open }: { product: CatalogProduct;
       <div className="flex flex-1 flex-col gap-1 px-3 py-3 sm:px-4">
         <p className="text-xs">{product.collection || catalogCategories[product.product_type].label}</p>
         <h3 className="min-h-10 text-base leading-tight font-semibold">{product.name}</h3>
-        <strong className="text-sm text-[var(--catalog-ink)]">{catalogPrice(product.price_idr)}</strong>
-        {product.price_idr === null && <p className="text-xs">{priceStatus(product.price_status)}</p>}
+        <strong className="text-sm text-[var(--catalog-ink)]">{productPrice(product)}</strong>
+        {supportingLabel && <p className="text-xs">{supportingLabel}</p>}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-2">
           <span className="text-xs text-muted-foreground">{product.product_id}</span>
           <button type="button" className="text-button min-h-8" onClick={open} aria-label={`Lihat Detail ${product.name} (${product.product_id})`}>

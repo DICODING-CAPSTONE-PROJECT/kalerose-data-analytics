@@ -7,8 +7,48 @@ export const catalogCategories = {
 export type CatalogCategory = keyof typeof catalogCategories;
 export type CatalogPriceStatus = "ok" | "zero_in_source" | "missing_in_source";
 
+export const businessPricingLabels = {
+  fixed_price: "Harga tetap",
+  custom_price: "Harga menyesuaikan",
+  by_request: "By Request",
+  unavailable: "Harga belum tersedia",
+} as const;
+export type BusinessPricingStatus = keyof typeof businessPricingLabels;
+export type ManualAvailability = "available" | "unavailable" | "unknown";
+
+export interface CatalogProductImage {
+  image_path: string;
+  source_product_id: string;
+  source_catalog: string;
+  source_file: string;
+  source_page: number;
+  source_image_file: string;
+}
+
+export interface CatalogVariant {
+  variant_id: string;
+  product_id: string;
+  source_product_id: string;
+  variant_name: string;
+  variant_attributes: Record<string, string>;
+  image_path: string | null;
+  price_override_idr: number | null;
+  availability_status: string | null;
+}
+
+export interface CatalogIdMapping {
+  legacy_product_id: string;
+  canonical_product_id: string;
+  variant_id: string;
+  mapping_reason: string;
+  mapping_status: "approved";
+  source_key: string;
+  raw_id: string;
+  business_validation_reference: string;
+}
+
 export interface CatalogMetadata {
-  schema_version: 1;
+  schema_version: 1 | "1.1.0-draft";
   snapshot: string;
   revision: string | null;
   source: string;
@@ -37,6 +77,17 @@ export interface CatalogProduct {
   collection: string | null;
   price_idr: number | null;
   price_status: CatalogPriceStatus;
+  source_price_idr?: number | null;
+  business_pricing_status?: BusinessPricingStatus;
+  pricing_note?: string;
+  requires_admin_contact?: boolean;
+  explicitly_free?: boolean;
+  business_validation_status?: "confirmed";
+  business_validation_reference?: string;
+  availability_note?: string;
+  images?: CatalogProductImage[];
+  variants?: CatalogVariant[];
+  legacy_id_mappings?: CatalogIdMapping[];
   image_path: string;
   description: string | null;
   source_catalog: string;
@@ -105,6 +156,7 @@ export interface CatalogQualitySummary {
 
 export interface CatalogData {
   metadata: CatalogMetadata;
+  business_validations?: { validation_id: string; implementation_status: "implemented" | "pending" | "unresolved" }[];
   products: CatalogProduct[];
   collections: CatalogCollection[];
   money_rates: MoneyBouquetRate[];

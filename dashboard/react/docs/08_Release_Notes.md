@@ -60,3 +60,13 @@ technical handoff and local demonstration.
 Angka pengujian di atas adalah baseline historis. ZIP v0.3 merupakan snapshot sebelum revisi ini. Repositori GitHub menjadi sumber kolaborasi kode. Commit dan push menunggu persetujuan visual serta konfirmasi pengguna.
 
 Validasi revisi mencakup build dengan dan tanpa data internal, navigasi sembilan halaman pada empat lebar layar dan dua tema, serta enam unduhan Excel/PDF. Laporan QA dengan baseline keuangan disimpan lokal di luar Git.
+
+## v1.0.1-preintegration · handover kode
+
+Dashboard lokal mendukung status harga bisnis, catatan/kontak admin, pencarian ID lama dan atribut varian, rentang harga nominal, serta galeri foto yang mengikuti pilihan varian. Sinkronisasi menerima skema draft tambahan dan masih menerima handover lama. QA sumber dan klarifikasi bisnis dilaporkan terpisah.
+
+Snapshot aktif berisi 342 produk, 339 harga nominal, tiga harga belum tersedia, 342 foto produk dan 12 foto Buket Uang. Satu konsolidasi dua entri diproyeksikan menghasilkan 341 produk, 338 harga nominal, dua produk harga menyesuaikan dan satu produk by request, dengan total foto tetap 354. Dataset revisi dan persetujuan pemetaan masih menunggu.
+
+Validasi harga By Request mewajibkan nominal null. Footer katalog lokal menjelaskan sumber serta peran halaman manajemen produk admin dalam pengelolaan harga dan ketersediaan manual setelah integrasi backend.
+
+Aplikasi siap untuk pengujian lokal dengan batasan rilis. Kontrak backend masih DRAFT, integrasi editor produk dan Supabase staging masih PENDING, migrasi database tetap HOLD, dan publikasi katalog menunggu persetujuan.

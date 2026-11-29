@@ -9,12 +9,35 @@ const images = [
   "https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=1200&q=85",
 ];
 
-export function KaleroseLogin() {
+export function KaleroseLogin({ onLogin }: {
+  onLogin?: (email: string, password: string, signal: AbortSignal) => Promise<void>;
+} = {}) {
   const [showPassword, setShowPassword] = React.useState(false);
+  const [error, setError] = React.useState("");
+  const [loading, setLoading] = React.useState(false);
+  const request = React.useRef<AbortController | null>(null);
+  React.useEffect(() => () => request.current?.abort(), []);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    window.dispatchEvent(new Event("kalerose-demo-login"));
+    if (!onLogin) {
+      window.dispatchEvent(new Event("kalerose-demo-login"));
+      return;
+    }
+    if (request.current) return;
+    const form = new FormData(event.currentTarget);
+    const controller = new AbortController();
+    request.current = controller;
+    setLoading(true);
+    setError("");
+    try {
+      await onLogin(String(form.get("email")).trim(), String(form.get("password")), controller.signal);
+    } catch (cause) {
+      if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Login API gagal.");
+    } finally {
+      request.current = null;
+      if (!controller.signal.aborted) setLoading(false);
+    }
   }
 
   return (
@@ -62,6 +85,7 @@ export function KaleroseLogin() {
                   <Mail size={18} className="text-[#B59B93]" />
                   <input
                     id="email"
+                    name="email"
                     type="email"
                     autoComplete="email"
                     required
@@ -79,6 +103,7 @@ export function KaleroseLogin() {
                   <LockKeyhole size={18} className="text-[#B59B93]" />
                   <input
                     id="password"
+                    name="password"
                     type={showPassword ? "text" : "password"}
                     autoComplete="current-password"
                     required
@@ -96,11 +121,13 @@ export function KaleroseLogin() {
                 </div>
               </div>
 
+              {error && <p role="alert" className="text-sm text-[#702C3D]">{error}</p>}
               <button
+                disabled={loading}
                 type="submit"
                 className="mt-3 h-12 w-full rounded-xl bg-[#805A56] text-sm font-semibold text-white transition hover:bg-[#684641]"
               >
-                Masuk
+                {loading ? "Memeriksa sesi…" : "Masuk"}
               </button>
             </form>
 

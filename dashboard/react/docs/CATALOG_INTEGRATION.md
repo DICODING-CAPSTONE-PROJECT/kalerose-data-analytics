@@ -74,3 +74,24 @@ Kontrak dan autentikasi perlu disepakati sebelum provider API diaktifkan. ID pro
 - Integritas sumber transaksi dan BI diperiksa terhadap baseline QA privat.
 - Build produksi lulus. JavaScript utama berukuran 894,54 → 891,29 kB; ukuran gzip 269,23 → 269,21 kB. Chunk katalog yang dimuat saat dibutuhkan berukuran 27,86 kB JavaScript (8,33 kB gzip), dengan 2,73 kB CSS (1,04 kB gzip). Peringatan ukuran chunk Vite sudah ada pada build awal. Pengukuran ini adalah ukuran artefak build.
 - Revisi kerja berada di branch `feature/admin-dashboard-id-localization`. Snapshot, foto, backup lokal, dependensi terpasang dan build output masuk aturan ignore. Aktivasi API menunggu kontrak backend dan persetujuan publikasi tetap menunggu owner.
+
+## Skema bisnis 1.1.0-draft
+
+Snapshot versi `1` tetap didukung. Harga numerik positif dari sumber ditampilkan sebagai harga tetap. Harga null ditampilkan sebagai harga belum tersedia. `price_status` menyimpan kondisi ekstraksi dan `source_price_idr` menyimpan nominal sumber saat ada aturan harga bisnis. `approval_status` tetap merekam persetujuan produk secara terpisah.
+
+Handover versi baru mempertahankan semua baris ekstraksi beserta ID registri. Empat CSV tambahan berikut dideteksi dari manifest yang sudah ada. Semua harus terdaftar beserta jumlah baris dan SHA-256, termasuk tabel kosong yang hanya memuat header.
+
+| CSV | Kolom |
+|---|---|
+| `product_pricing.csv` | product_id, business_pricing_status, price_idr, pricing_note, requires_admin_contact, explicitly_free, business_validation_status, business_validation_reference, availability_note |
+| `product_variants.csv` | variant_id, product_id, source_product_id, variant_name, variant_attributes, image_file, price_override_idr, availability_status |
+| `product_images.csv` | product_id, image_file, source_product_id |
+| `product_id_mappings.csv` | legacy_product_id, canonical_product_id, variant_id, mapping_reason, mapping_status, business_validation_reference |
+
+`fixed_price` membutuhkan nominal. Nol membutuhkan `explicitly_free=True` dan referensi validasi. `custom_price` memakai nominal kosong, catatan, dan `requires_admin_contact=True`. `by_request` juga membutuhkan catatan dan kontak. Nominal wajib kosong. `unavailable` memakai nominal kosong. Baris harga bisnis membutuhkan status `confirmed` serta ID referensi. Gunakan nilai CSV `True` atau `False` untuk penanda.
+
+Gunakan ID kanonis yang sudah dipilih bersama pemilik kontrak. Setiap alias berstatus `approved` menunjuk langsung ke ID kanonis, dengan satu varian yang menunjuk ID ekstraksi alias. Seluruh foto asli tetap ikut. Cantumkan foto asli sebagai `image_file` varian alias dan daftarkan foto tambahan melalui `product_images.csv`. Nominal khusus varian hanya boleh dicatat pada produk dengan harga tetap dan jika didukung bukti harga. Atribut varian memakai objek JSON dengan pasangan teks. Nama kosong menerima label netral. Aset dilayani lewat jalur JPEG terdaftar di manifest snapshot. Urutan galeri memakai foto utama terlebih dahulu diikuti foto sumber dan lampiran dalam urutan handover.
+
+CSV opsional `business_validations.csv` memakai `validation_id,implementation_status` dan status `implemented`, `pending`, atau `unresolved`. Entri `implemented` harus cocok dengan referensi pada harga atau pemetaan. Gunakan ID referensi nonrahasia dan simpan bukti lengkap melalui distribusi privat. Rekap klarifikasi dan pemeriksaan QA ekstraksi tersedia terpisah.
+
+Jalankan `python scripts/sync_catalog.py --source <handover> --audit-only` untuk meninjau versi, perubahan hitungan, dan validitas struktur. Setelah perubahan dan pemetaan disetujui, gunakan `--accept-update` untuk aktivasi. Sinkronisasi menyiapkan snapshot baru sebelum mengganti penanda aktif secara atomik. Jalur foto dan provenance tetap tersedia pada snapshot lama.

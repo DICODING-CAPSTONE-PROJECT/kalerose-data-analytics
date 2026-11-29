@@ -15,9 +15,11 @@ export default function ProductCatalog() {
   const tabButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const metrics = data ? catalogMetrics(data) : null;
   const cards = metrics && data ? [
-    { title: "Total Produk", value: metrics.total, Icon: Package },
+    { title: "Produk Kanonis", value: metrics.total, Icon: Package },
     { title: "Harga Tercatat", value: metrics.priced, Icon: Banknote },
     { title: "Harga Belum Tersedia", value: metrics.missing.length, Icon: ClipboardList },
+    { title: "Harga Menyesuaikan", value: metrics.custom, Icon: Banknote },
+    { title: "By Request", value: metrics.byRequest, Icon: ClipboardList },
     { title: "Foto Katalog", value: metrics.images + data.money_gallery.length, Icon: Image },
   ] : [];
 
@@ -41,7 +43,7 @@ export default function ProductCatalog() {
       </section>}
       {data && (
         <>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
             {cards.map(({ title, value, Icon }) => <article key={title} className="panel stat">
               <span className="tile-icon rose"><Icon size={18} aria-hidden="true" /></span>
               <h2>{title}</h2><strong>{value.toLocaleString("id-ID")}</strong>
@@ -68,7 +70,7 @@ export default function ProductCatalog() {
             {tab === 2 && <CatalogAddons addons={data.addons} />}
             {tab === 3 && <CatalogDataQuality data={data} />}
           </div>
-          <p>Data bersumber dari katalog Kalerose 2026. Perubahan harga dan stok akan tersedia setelah integrasi sistem pengelolaan produk.</p>
+          <p>Data katalog bersumber dari katalog resmi Kalerose Florist dan hasil validasi tim Data Science. Pengelolaan harga dan ketersediaan produk dilakukan melalui halaman manajemen produk admin setelah integrasi backend.</p>
         </>
       )}
     </div>

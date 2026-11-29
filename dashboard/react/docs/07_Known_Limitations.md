@@ -56,3 +56,9 @@ are not authorized by this local release.
 |---|---|---|
 | ExcelJS 4.4.0 → uuid 8.3.2 | Audit npm melaporkan tingkat moderat pada rantai ini. [GHSA-w5hq-g745-h8pq](https://github.com/advisories/GHSA-w5hq-g745-h8pq) mencatat perbaikan pada uuid 11.1.1. | Jalur aktif membuat workbook dari data tervalidasi. Perubahan lintas major pada rantai ini menunggu review kompatibilitas dan regresi ekspor. |
 | Pillow 11.3.0 | Audit Python melaporkan 59 ID advisori unik setelah deduplikasi, antara lain PYSEC-2026-2249 dan PYSEC-2026-2250. Tingkat keparahan keseluruhan tidak ditetapkan oleh keluaran pip-audit yang dipakai. | Prototipe Python dibatasi pada fixture dan berkas internal yang disetujui. Audit mencatat perbaikan sebagian entri pada seri 12 dan 13. Pemilihan versi dan pengujian ulang perlu persetujuan. |
+
+## v1.0.1-preintegration · katalog
+
+Versi handover lama masih aktif. Aktivasi skema draft menunggu dataset revisi, persetujuan identitas kanonis, pemetaan varian, dan validasi foto. Status publikasi, API, autentikasi produksi, dan migrasi mengikuti gate rilis masing-masing. Kontak admin yang terverifikasi dapat ditambahkan melalui pengaturan integrasi yang disepakati.
+
+- Ketersediaan manual menjadi bagian dari kontrak pengelolaan produk Rosma. Verifikasi mutasi dan sinkronisasi pelanggan menunggu kesepakatan dengan backend. Inventaris otomatis berada di luar scope.

@@ -1,26 +1,17 @@
 import { useId, useMemo, useState } from "react";
-import { catalogCategories, type CatalogCategory, type CatalogProduct } from "@/types/catalog";
+import { compareProducts, inCatalogPriceRange, matchesCatalogQuery, pricingStatus, resolveCatalogProduct } from "@/services/catalog-business";
+import { businessPricingLabels, catalogCategories, type CatalogCategory, type CatalogProduct } from "@/types/catalog";
 import { CarouselCards } from "../carousel-cards";
-import { CatalogImage, CatalogProductCard, catalogPrice, confirmation, priceStatus } from "./catalog-product-card";
+import { CatalogImage, CatalogProductCard, confirmation, productPrice } from "./catalog-product-card";
 import { CatalogProductDetail } from "./catalog-product-detail";
 
 const pageSize = 18;
 const previewSize = 12;
 const categories = Object.entries(catalogCategories) as [CatalogCategory, (typeof catalogCategories)[CatalogCategory]][];
-const defaultFilters = { query: "", category: "", collection: "", availability: "", sort: "" };
+const defaultFilters = { query: "", category: "", collection: "", pricing: "", sort: "", min: "", max: "" };
 type Filters = typeof defaultFilters;
 type View = "carousel" | "grid" | "table";
 const collator = new Intl.Collator("id-ID", { sensitivity: "base", numeric: true });
-
-function compareProducts(left: CatalogProduct, right: CatalogProduct, order: string) {
-  const name = collator.compare(left.name, right.name) || collator.compare(left.product_id, right.product_id);
-  if (order === "name-desc") return -name;
-  if (order === "name-asc") return name;
-  if (left.price_idr === null || right.price_idr === null) {
-    return Number(left.price_idr === null) - Number(right.price_idr === null) || name;
-  }
-  return (left.price_idr - right.price_idr) * (order === "price-desc" ? -1 : 1) || name;
-}
 
 function ProductTable({ products, open }: { products: CatalogProduct[]; open: (product: CatalogProduct) => void }) {
   return (
@@ -33,7 +24,7 @@ function ProductTable({ products, open }: { products: CatalogProduct[]; open: (p
           <td><div className="w-11 overflow-hidden rounded-md"><CatalogImage path={product.image_path} name={product.name} /></div></td>
           <td>{product.product_id}</td><th scope="row">{product.name}</th>
           <td>{catalogCategories[product.product_type].label}</td><td>{product.collection || "—"}</td>
-          <td>{catalogPrice(product.price_idr)}</td><td>{priceStatus(product.price_status)}</td>
+          <td>{productPrice(product)}</td><td>{businessPricingLabels[pricingStatus(product)]}</td>
           <td>{confirmation(product.approval_status)}</td>
           <td><button type="button" className="text-button" onClick={() => open(product)} aria-label={`Lihat Detail ${product.name} (${product.product_id})`}>Lihat Detail</button></td>
         </tr>)}</tbody>
@@ -51,15 +42,17 @@ export function CatalogProducts({ products }: { products: CatalogProduct[] }) {
   const collectionOptions = useMemo(() => [...new Set(products.flatMap(product =>
     product.collection && (!filters.category || product.product_type === filters.category) ? [product.collection] : [],
   ))].sort(collator.compare), [products, filters.category]);
-  const active = Boolean(filters.query.trim() || filters.category || filters.collection || filters.availability || filters.sort);
+  const active = Boolean(filters.query.trim() || filters.category || filters.collection || filters.pricing || filters.sort || filters.min || filters.max);
   const effectiveView = view === "carousel" && active ? "grid" : view;
   const results = useMemo(() => {
     const query = filters.query.trim().toLocaleLowerCase("id-ID");
+    const exactId = query ? resolveCatalogProduct(products, query.toUpperCase()) : undefined;
     const matching = products.filter(product =>
-      (!query || product.name.toLocaleLowerCase("id-ID").includes(query) || product.product_id.toLowerCase().includes(query))
+      (!query || (exactId ? product === exactId : matchesCatalogQuery(product, query)))
       && (!filters.category || product.product_type === filters.category)
       && (!filters.collection || product.collection === filters.collection)
-      && (!filters.availability || (filters.availability === "available") === (product.price_idr !== null)),
+      && (!filters.pricing || pricingStatus(product) === filters.pricing)
+      && inCatalogPriceRange(product, filters.min, filters.max),
     );
     return filters.sort ? matching.sort((left, right) => compareProducts(left, right, filters.sort)) : matching;
   }, [products, filters]);
@@ -99,9 +92,10 @@ export function CatalogProducts({ products }: { products: CatalogProduct[] }) {
               {collectionOptions.map(item => <option key={item}>{item}</option>)}
             </select>
           </label>
-          <label className="catalog-label"><span id={resultsId + "-availability"}>Ketersediaan harga</span>
-            <select className="catalog-control" aria-labelledby={resultsId + "-availability"} value={filters.availability} onChange={event => change("availability", event.target.value)}>
-              <option value="">Semua status</option><option value="available">Harga tercatat</option><option value="missing">Harga belum tersedia</option>
+          <label className="catalog-label"><span id={resultsId + "-pricing"}>Status harga</span>
+            <select className="catalog-control" aria-labelledby={resultsId + "-pricing"} value={filters.pricing} onChange={event => change("pricing", event.target.value)}>
+              <option value="">Semua status</option>
+              {Object.entries(businessPricingLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
             </select>
           </label>
           <label className="catalog-label"><span id={resultsId + "-sort"}>Urutkan</span>
@@ -111,6 +105,20 @@ export function CatalogProducts({ products }: { products: CatalogProduct[] }) {
             </select>
           </label>
         </div>
+        <details open={filters.min || filters.max ? true : undefined}>
+          <summary className="cursor-pointer">Rentang harga (Rp)</summary>
+          <div className="mt-2 flex flex-wrap gap-3">
+            <label className="catalog-label">Harga minimum
+              <input className="catalog-control" type="number" min={0} step={1} value={filters.min}
+                onChange={event => change("min", event.target.value)} />
+            </label>
+            <label className="catalog-label">Harga maksimum
+              <input className="catalog-control" type="number" min={0} step={1} value={filters.max}
+                onChange={event => change("max", event.target.value)} />
+            </label>
+          </div>
+          <p className="mt-2 text-sm">Rentang hanya mencakup produk dengan harga nominal.</p>
+        </details>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-3">
             <p id={resultsId} tabIndex={-1} aria-live="polite">{results.length} produk</p>
