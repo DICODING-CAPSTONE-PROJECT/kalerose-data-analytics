@@ -1,3 +1,4 @@
+import { calculateMoneyBouquet } from "@/services/catalog-business";
 import { useState } from "react";
 import { Gift } from "lucide-react";
 import type { CatalogData } from "@/types/catalog";
@@ -7,12 +8,7 @@ import { CatalogImage, catalogPrice, confirmation } from "./catalog-product-card
 export function MoneyBouquet({ data }: { data: CatalogData }) {
   const [units, setUnits] = useState("");
   const [denomination, setDenomination] = useState("");
-  const count = Number(units);
-  const value = Number(denomination);
-  const valid = /^[0-9]+$/.test(units) && /^[0-9]+$/.test(denomination)
-    && count > 0 && value > 0 && Number.isSafeInteger(count * value);
-  const rate = valid ? data.money_rates.find(item => count >= item.min_units && (item.max_units === null || count <= item.max_units)) : undefined;
-  const total = rate?.price_idr != null ? count * value + rate.price_idr : null;
+  const { valid, nominal, rate, total } = calculateMoneyBouquet(data.money_rates, units, denomination);
   const terms = data.rules.find(rule => rule.rule_id === "BR11");
   return (
     <div className="space-y-6">
@@ -57,7 +53,7 @@ export function MoneyBouquet({ data }: { data: CatalogData }) {
           </div>
           <div aria-live="polite">
             {valid && <dl className="catalog-facts">
-              <div><dt>Nominal uang</dt><dd>{catalogPrice(count * value)}</dd></div>
+              <div><dt>Nominal uang</dt><dd>{catalogPrice(nominal)}</dd></div>
               <div><dt>Tarif rangkaian</dt><dd>{rate?.price_idr == null ? "Hubungi admin" : catalogPrice(rate.price_idr)}</dd></div>
               <div><dt>Estimasi total</dt><dd>{total === null ? "Menunggu informasi tarif" : Number.isSafeInteger(total) ? catalogPrice(total) : "Nominal melampaui batas kalkulasi"}</dd></div>
             </dl>}

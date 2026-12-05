@@ -161,6 +161,11 @@ function createHandler(config) {
     if (path === api + "/session") return send(res, 200, JSON.stringify({ expiresAt: sessions.get(token) }));
     if (path === api + "/bi") return send(res, 200, config.bi);
     if (path === api + "/catalog") return send(res, 200, config.catalog);
+    if (path === api + "/operations/store-review") {
+      const enabled = process.env.KALEROSE_STORE_REVIEW === "1"
+        && ["localhost", "127.0.0.1"].includes(config.origin.hostname);
+      return send(res, enabled ? 204 : 404);
+    }
     if (path === api + "/operations/events" || path === api + "/operations/participants") {
       return send(res, 503, JSON.stringify({ code: "OPERATIONS_PROVIDER_UNAVAILABLE" }));
     }

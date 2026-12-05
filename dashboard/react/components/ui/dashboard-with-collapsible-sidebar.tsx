@@ -1,3 +1,4 @@
+import { fetchPrivateData } from "@/services/standalone.service";
 import AdminGuidance from "./guidance/admin-guidance";
 import { PageGuide, QuickActionPanel, ChartGuide } from "./guidance/context";
 import { decimal, money, shortMonth } from "@/lib/format-id";
@@ -28,6 +29,9 @@ function KalerosePageLoading() {
     </div>
   );
 }
+
+const StoreWorkspace = import.meta.env.MODE === "store-review"
+  ? kaleroseLazy(() => import("./store/workspace")) : null;
 
 const EventDirectory = kaleroseLazy(() => import("./event-directory"));
 
@@ -107,6 +111,8 @@ import {
   Info,
   Users,
   LogOut,
+  ReceiptText,
+  ShoppingCart,
   AlertTriangle,
 } from "lucide-react";
 
@@ -208,7 +214,37 @@ const navigation = [
     id: "overview",
     label: "Ringkasan Bisnis",
     icon: LayoutDashboard,
-    group: "Ruang Kerja",
+    group: "Ringkasan",
+  },
+  {
+    id: "pos",
+    label: "Kasir",
+    icon: ShoppingCart,
+    group: "Operasional Toko",
+  },
+  {
+    id: "transactions",
+    label: "Riwayat Transaksi",
+    icon: ReceiptText,
+    group: "Operasional Toko",
+  },
+  {
+    id: "catalog",
+    label: "Manajemen Produk",
+    icon: Package,
+    group: "Operasional Toko",
+  },
+  {
+    id: "events",
+    label: "Kelola Acara",
+    icon: CalendarDays,
+    group: "Operasional Toko",
+  },
+  {
+    id: "participants",
+    label: "Peserta Acara",
+    icon: Users,
+    group: "Operasional Toko",
   },
   {
     id: "sales",
@@ -239,24 +275,6 @@ const navigation = [
     label: "Evaluasi & Saran Bisnis",
     icon: Lightbulb,
     group: "Analisis Bisnis",
-  },
-  {
-    id: "catalog",
-    label: "Katalog Produk",
-    icon: Package,
-    group: "Pengelolaan",
-  },
-  {
-    id: "events",
-    label: "Kelola Acara",
-    icon: CalendarDays,
-    group: "Pengelolaan",
-  },
-  {
-    id: "participants",
-    label: "Peserta Acara",
-    icon: Users,
-    group: "Pengelolaan",
   },
   {
     id: "reports",
@@ -714,6 +732,16 @@ function DashboardContent({
   )!;
 
   const operational = page === "events" || page === "participants";
+  const storePage = page === "pos" || page === "transactions";
+  const [fixtureEnabled, setFixtureEnabled] = useState(false);
+  useEffect(() => {
+    if (!StoreWorkspace || apiSession) return;
+    const request = new AbortController();
+    fetchPrivateData("/__kalerose/operations/store-review", { signal: request.signal })
+      .then(response => { if (!request.signal.aborted) setFixtureEnabled(response.status === 204); })
+      .catch(() => {});
+    return () => request.abort();
+  }, [apiSession]);
 
   return (
     <div className={dark ? "dark" : ""}>
@@ -832,10 +860,10 @@ function DashboardContent({
               <p>KALEROSE Florist</p>
             </div>
 
-            {apiSession && !operational && (
+            {apiSession && !operational && !storePage && (
               <button type="button" className="text-button ml-auto" onClick={() => setApiRefresh(value => value + 1)}>Perbarui Data API</button>
             )}
-            {!apiSession && !operational && page !== "catalog" && (
+            {!apiSession && !operational && !storePage && page !== "catalog" && (
               <button
                 type="button"
                 className="text-button ml-auto shrink-0"
@@ -848,7 +876,7 @@ function DashboardContent({
 
             <button
               type="button"
-              className={`icon-button shrink-0 ${page === "catalog" || operational ? "ml-auto" : ""}`}
+              className={`icon-button shrink-0 ${page === "catalog" || operational || storePage ? "ml-auto" : ""}`}
               aria-label={
                 dark
                   ? "Aktifkan mode terang"
@@ -875,10 +903,18 @@ function DashboardContent({
             </div>
 
             <PageGuide page={page} />
+            {storePage && !fixtureEnabled && <section className="panel empty">
+              <h2>Operasional toko belum terhubung</h2>
+              <p>Kasir dan riwayat transaksi memerlukan koneksi backend dan otorisasi yang disetujui.</p>
+            </section>}
+            {page === "catalog" && !fixtureEnabled && <p className="mb-4">Katalog tersedia untuk dilihat. Perubahan produk dan foto memerlukan backend yang disetujui.</p>}
+            {StoreWorkspace && fixtureEnabled && <KaleroseSuspense fallback={<KalerosePageLoading />}>
+              <StoreWorkspace page={page} route={route} />
+            </KaleroseSuspense>}
             {operational && <KaleroseSuspense fallback={<KalerosePageLoading />}>
               <EventDirectory key={route} view={page} />
             </KaleroseSuspense>}
-            {apiSession && !operational && <BackendDashboardPanel key={page} page={page} token={apiSession.token} refresh={apiRefresh} />}
+            {apiSession && !operational && !storePage && <BackendDashboardPanel key={page} page={page} token={apiSession.token} refresh={apiRefresh} />}
             {model && salesData && <>
             {/* DATA STATUS */}
             {(["overview", "sales", "products", "segments", "shipping", "insights", "reports", "quality"].includes(page)) && (

@@ -17,7 +17,7 @@ const steps: { page: GuidePage; target: string; title: string; text: string }[] 
 const helpGroups = [
   ["Panduan Memulai", ["overview"]],
   ["Panduan Analisis Bisnis", ["sales", "products", "segments", "shipping", "insights"]],
-  ["Panduan Operasional", ["catalog", "events", "participants"]],
+  ["Panduan Operasional", ["pos", "transactions", "catalog", "events", "participants"]],
   ["Panduan Laporan", ["reports"]],
   ["Memahami Data", ["quality"]],
 ] as const;

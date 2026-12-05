@@ -34,6 +34,6 @@ export function ChartGuide({ chart, observation }: { chart: keyof typeof charts;
 export function QuickActionPanel() {
   return <details className="panel guide-details quick-actions">
     <summary>Apa yang ingin Anda lakukan hari ini?</summary>
-    <ul>{quickActions.map(([label, page]) => <li key={label}><a className="text-button" href={"#" + page}>{label}</a></li>)}</ul>
+    <ul><li><a className="text-button" href="#catalog?action=add">Tambah produk</a></li>{quickActions.map(([label, page]) => <li key={label}><a className="text-button" href={"#" + page}>{label}</a></li>)}</ul>
   </details>;
 }

@@ -1,3 +1,4 @@
+import type { MoneyBouquetRate } from "@/types/catalog";
 import type { CatalogProduct, ManualAvailability } from "../types/catalog";
 
 export function pricingStatus(product: CatalogProduct) {
@@ -43,4 +44,14 @@ export function inCatalogPriceRange(product: CatalogProduct, min: string, max: s
 /** Only an explicit manual status supplies availability. Legacy stock fields have separate semantics. */
 export function normalizeManualAvailability(status: unknown): ManualAvailability {
   return status === "available" || status === "unavailable" ? status : "unknown";
+}
+
+export function calculateMoneyBouquet(rates: MoneyBouquetRate[], units: string, denomination: string) {
+  const count = Number(units);
+  const value = Number(denomination);
+  const nominal = count * value;
+  const valid = /^[0-9]+$/.test(units) && /^[0-9]+$/.test(denomination)
+    && count > 0 && value > 0 && Number.isSafeInteger(nominal);
+  const rate = valid ? rates.find(item => count >= item.min_units && (item.max_units === null || count <= item.max_units)) : undefined;
+  return { valid, nominal, rate, total: rate?.price_idr != null ? nominal + rate.price_idr : null };
 }
