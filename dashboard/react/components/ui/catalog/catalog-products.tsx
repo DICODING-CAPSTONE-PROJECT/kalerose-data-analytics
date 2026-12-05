@@ -134,7 +134,9 @@ export function CatalogProducts({ products }: { products: CatalogProduct[] }) {
           </div>
         </div>
       </div>
-      {!results.length ? <div className="panel empty"><h2>{products.length ? "Tidak ada hasil pencarian" : "Belum ada produk dalam snapshot ini"}</h2></div>
+      {!results.length ? <div className="panel empty" role="status"><h2>{products.length ? "Tidak ada hasil pencarian" : "Belum ada produk dalam katalog yang dimuat"}</h2>
+        {active && <p>Ubah nama, kategori, atau harga. Pilih Atur ulang filter untuk melihat daftar lengkap.</p>}
+      </div>
         : effectiveView === "carousel" ? categories.map(([key, category]) => {
           const group = results.filter(product => product.product_type === key);
           return group.length ? (

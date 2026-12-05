@@ -54,16 +54,15 @@ function useBusinessIntelligenceState() {
         setData(result);
         setLastUpdated(new Date());
 
-      } catch (cause) {
+      } catch {
 
         if (!active) return;
 
-        console.warn("Kalerose BI:", cause);
         setData(null);
         setLastUpdated(null);
 
         setError(
-          "Data analisis gagal dimuat. Periksa berkas data lokal, lalu coba lagi."
+          "Data belum berhasil dimuat. Silakan coba lagi. Jika masalah berlanjut, hubungi pengelola sistem."
         );
 
       } finally {

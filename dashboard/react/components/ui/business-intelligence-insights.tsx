@@ -1,3 +1,4 @@
+import { glossary, insightContext, metricByKpiId, pageGuides } from "./guidance/content";
 import { biLabel } from "@/lib/bi-labels";
 import { money, number, percent } from "@/lib/format-id";
 import { useState } from "react";
@@ -83,6 +84,7 @@ export function BusinessIntelligenceInsights({
   const kpis = data.kpi_dictionary.filter(row =>
     [
       row.kpi_id,
+      metricByKpiId[row.kpi_id] ?? row.display_name,
       row.display_name,
       row.formula,
       row.population,
@@ -388,7 +390,7 @@ export function BusinessIntelligenceInsights({
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs opacity-60">
-                  {row.insight_id}
+                  {row.status === "proposed" ? "Temuan dari catatan historis" : "Perlu pemeriksaan lanjutan"}
                 </span>
 
                 <span className={
@@ -403,13 +405,19 @@ export function BusinessIntelligenceInsights({
                 {biLabel(row.dimension)}
               </h4>
 
-              <p className="mt-3 text-sm">
-                {biLabel(row.finding)}
-              </p>
+              <dl className="mt-3 space-y-2 text-sm">
+                <div><dt className="font-semibold">Temuan</dt><dd>{biLabel(row.finding)}</dd></div>
+                <div><dt className="font-semibold">Artinya bagi bisnis</dt><dd>{insightContext[row.dimension]?.meaning ?? "Periksa apakah temuan ini relevan untuk keputusan Anda."}</dd></div>
+                <div><dt className="font-semibold">Data pendukung</dt><dd>
+                  {insightContext[row.dimension] && <a className="text-button" href={"#" + insightContext[row.dimension].page}>{pageGuides[insightContext[row.dimension].page][0]}</a>}
+                  {" "}Catatan transaksi historis Kalerose.
+                </dd></div>
+                <div><dt className="font-semibold">Batasan analisis</dt><dd>Temuan mengikuti cakupan dan kelengkapan catatan. Perbandingan ini belum membuktikan penyebab atau status pembayaran.</dd></div>
+              </dl>
 
               <div className="mt-4 rounded-lg bg-[#986573]/10 p-3">
                 <p className="text-xs font-semibold">
-                  Tindakan yang Disarankan
+                  Tindakan yang dapat dipertimbangkan
                 </p>
 
                 <p className="mt-2 text-sm">
@@ -432,7 +440,7 @@ export function BusinessIntelligenceInsights({
 
           {recommendations.length === 0 && (
             <p className="py-4 text-sm opacity-70">
-              Belum ada saran untuk prioritas ini.
+              Belum ada saran untuk prioritas ini. Pilih Semua prioritas untuk melihat pilihan lain.
             </p>
           )}
         </div>
@@ -519,6 +527,8 @@ export function BusinessIntelligenceInsights({
           />
         </div>
 
+        {query && <button type="button" className="text-button mb-2" onClick={() => setQuery("")}>Hapus pencarian indikator</button>}
+        {!kpis.length && <p role="status">Tidak ada indikator yang cocok. Coba kata seperti transaksi, tanggal, atau ongkir.</p>}
         <p className="mb-3 text-xs opacity-70">
           Menampilkan {number(kpis.length)} dari
           {" "}{number(data.kpi_dictionary.length)} indikator
@@ -531,11 +541,12 @@ export function BusinessIntelligenceInsights({
               className="rounded-xl border border-[#986573]/20 p-4"
             >
               <summary className="cursor-pointer text-sm font-medium">
-                {biLabel(row.display_name)}
+                {metricByKpiId[row.kpi_id] ?? biLabel(row.display_name)}
                 {" "}({biLabel(row.unit)})
               </summary>
 
               <div className="mt-4 space-y-3 text-sm">
+                {metricByKpiId[row.kpi_id] && <p>{glossary[metricByKpiId[row.kpi_id]].join(" ")}</p>}
                 <p>
                   <strong>Kode indikator:</strong>
                   {" "}{row.kpi_id}

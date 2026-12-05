@@ -1,3 +1,4 @@
+import { ChartGuide } from "./guidance/context";
 import { chartTooltip, chartLegend, Explanation } from "./analytics-presentation";
 import { money, number, percent, monthName, shortMonth } from "@/lib/format-id";
 import {
@@ -206,6 +207,7 @@ export function SalesAnalytics() {
           <h3 className="font-semibold">
             Tren Rata-rata Nilai Pesanan
           </h3>
+          <ChartGuide chart="average" />
           <p className="mb-5 mt-1 text-xs opacity-70">
             Ribu rupiah per pesanan bertanggal
           </p>
@@ -240,6 +242,7 @@ export function SalesAnalytics() {
           <h3 className="font-semibold">
             Perbandingan Nilai Produk dan Ongkir
           </h3>
+          <ChartGuide chart="productShipping" />
           <p className="mb-5 mt-1 text-xs opacity-70">
             Juta rupiah per bulan
           </p>
@@ -280,6 +283,7 @@ export function SalesAnalytics() {
         <h3 className="font-semibold">
           Perubahan Bulanan
         </h3>
+          <ChartGuide chart="monthlyChange" />
 
         <p className="mb-5 mt-1 text-xs opacity-70">
           Perubahan dibandingkan bulan sebelumnya dalam data. Bagian kosong berarti pembanding yang valid belum tersedia.

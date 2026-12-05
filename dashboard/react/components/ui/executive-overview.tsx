@@ -1,3 +1,4 @@
+import { ChartGuide, MetricInfo } from "./guidance/context";
 import { money, number, percent, productLabel, segmentLabel, dateTime } from "@/lib/format-id";
 import {
   Wallet,
@@ -34,9 +35,10 @@ function MetricCard({
   return (
     <div className={cardClass}>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <span className="text-sm opacity-70">
-          {label}
-        </span>
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="text-sm opacity-70">{label}</span>
+          <MetricInfo label={label} />
+        </div>
 
         <div className="rounded-xl bg-[#986573]/15 p-2.5">
           <Icon className="h-5 w-5 text-[#986573]" />
@@ -267,7 +269,7 @@ export function ExecutiveOverview() {
 
       {/* Financial KPI cards */}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div id="tour-metrics" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {metrics.map(metric => (
           <MetricCard
             key={metric.label}
@@ -285,6 +287,7 @@ export function ExecutiveOverview() {
           <h3 className="font-semibold">
             Kontribusi Nilai Produk
           </h3>
+          <ChartGuide chart="productShare" />
 
           <p className="mb-5 mt-1 text-xs opacity-60">
             Lima jenis produk dengan nilai produk tertinggi
@@ -314,6 +317,7 @@ export function ExecutiveOverview() {
           <h3 className="font-semibold">
             Kelompok Nilai Pesanan
           </h3>
+          <ChartGuide chart="segmentVolume" />
 
           <p className="mb-5 mt-1 text-xs opacity-60">
             Jumlah transaksi menurut rentang nilai produk sebelum ongkir

@@ -1,3 +1,5 @@
+import AdminGuidance from "./guidance/admin-guidance";
+import { PageGuide, QuickActionPanel, ChartGuide } from "./guidance/context";
 import { decimal, money, shortMonth } from "@/lib/format-id";
 
 import {
@@ -26,6 +28,8 @@ function KalerosePageLoading() {
     </div>
   );
 }
+
+const EventDirectory = kaleroseLazy(() => import("./event-directory"));
 
 const ProductCatalog = kaleroseLazy(() => import("@/components/ui/product-catalog"));
 
@@ -101,6 +105,8 @@ import {
   Wallet,
   CalendarDays,
   Info,
+  Users,
+  LogOut,
   AlertTriangle,
 } from "lucide-react";
 
@@ -119,7 +125,7 @@ import {
 import inventory from "@/data/baseline.json";
 import { useDashboardData } from "@/hooks/useDashboardData";
 import type { DashboardData } from "@/types/dashboard";
-import logo from "@/assets/kalerose-logo.png";
+import logo from "@/assets/rosma-logo-white.png";
 
 
 // ========================================
@@ -235,22 +241,34 @@ const navigation = [
     group: "Analisis Bisnis",
   },
   {
-    id: "reports",
-    label: "Laporan Penjualan",
-    icon: FileText,
-    group: "Pengelolaan",
-  },
-  {
     id: "catalog",
     label: "Katalog Produk",
     icon: Package,
     group: "Pengelolaan",
   },
   {
+    id: "events",
+    label: "Kelola Acara",
+    icon: CalendarDays,
+    group: "Pengelolaan",
+  },
+  {
+    id: "participants",
+    label: "Peserta Acara",
+    icon: Users,
+    group: "Pengelolaan",
+  },
+  {
+    id: "reports",
+    label: "Laporan Penjualan",
+    icon: FileText,
+    group: "Pelaporan",
+  },
+  {
     id: "quality",
     label: "Kualitas Data",
     icon: ClipboardCheck,
-    group: "Pengelolaan",
+    group: "Pelaporan",
   },
 ] as const;
 
@@ -680,21 +698,22 @@ function DashboardContent({
     window.matchMedia("(min-width: 768px)").matches
   );
 
-  const readPage = (): Page => navigation.find(item => "#" + item.id === window.location.hash)?.id ?? "overview";
-  const [page, setActivePage] = useState<Page>(readPage);
+  const [route, setRoute] = useState(() => window.location.hash);
+  const page: Page = navigation.find(item => "#" + item.id === route.split("?")[0])?.id ?? "overview";
   const setPage = (next: Page) => { window.location.hash = next; };
   useEffect(() => {
-    const synchronize = () => setActivePage(readPage());
+    const synchronize = () => setRoute(window.location.hash);
     window.addEventListener("hashchange", synchronize);
     return () => window.removeEventListener("hashchange", synchronize);
   }, []);
+
   const [dark, setDark] = useState(false);
 
   const active = navigation.find(
     (item) => item.id === page
   )!;
 
-  const ActiveIcon = active.icon;
+  const operational = page === "events" || page === "participants";
 
   return (
     <div className={dark ? "dark" : ""}>
@@ -780,6 +799,12 @@ function DashboardContent({
             )}
           </nav>
 
+          {onLogout && <div className="sidebar-account">
+            {open && <div className="nav-group-label">Akun</div>}
+            <button type="button" className="nav-item logout" aria-label="Keluar" title="Keluar" onClick={onLogout}>
+              <LogOut size={18} />{open && <span>Keluar</span>}
+            </button>
+          </div>}
           <button
             type="button"
             className="nav-item sidebar-toggle mt-auto"
@@ -802,17 +827,15 @@ function DashboardContent({
         {/* MAIN CONTENT */}
         <main className="min-w-0 flex-1">
           <header className="topbar flex items-center justify-between gap-3">
-            <span className="min-w-0 flex items-center gap-2">
-              <ActiveIcon className="shrink-0" size={16} />
-              {active.label}
-            </span>
+            <div className="min-w-0">
+              <h1>{active.label}</h1>
+              <p>KALEROSE Florist</p>
+            </div>
 
-            {apiSession && <>
+            {apiSession && !operational && (
               <button type="button" className="text-button ml-auto" onClick={() => setApiRefresh(value => value + 1)}>Perbarui Data API</button>
-              <button type="button" className="text-button" onClick={onLogout}>Keluar</button>
-            </>}
-            {!apiSession && onLogout && <button type="button" className="text-button" onClick={onLogout}>Keluar</button>}
-            {!apiSession && page !== "catalog" && (
+            )}
+            {!apiSession && !operational && page !== "catalog" && (
               <button
                 type="button"
                 className="text-button ml-auto shrink-0"
@@ -825,7 +848,7 @@ function DashboardContent({
 
             <button
               type="button"
-              className={`icon-button shrink-0 ${page === "catalog" ? "ml-auto" : ""}`}
+              className={`icon-button shrink-0 ${page === "catalog" || operational ? "ml-auto" : ""}`}
               aria-label={
                 dark
                   ? "Aktifkan mode terang"
@@ -839,21 +862,23 @@ function DashboardContent({
                 <Moon size={18} />
               )}
             </button>
+            <AdminGuidance page={page} navigate={setPage} />
           </header>
 
           <div className="main-content mx-auto">
 
             {/* PAGE TITLE */}
-            <div className="page-title">
-              <h1>
-                {active.label}
-              </h1>
+            <div className="page-intro">
 
               {!apiSession && page === "overview" && <p>Pantau nilai pesanan, produk, dan kualitas catatan bisnis dalam satu halaman.</p>}
               {!apiSession && page === "catalog" && <p>Lihat informasi produk, harga katalog, foto, dan layanan tambahan Kalerose.</p>}
             </div>
 
-            {apiSession && <BackendDashboardPanel key={page} page={page} token={apiSession.token} refresh={apiRefresh} />}
+            <PageGuide page={page} />
+            {operational && <KaleroseSuspense fallback={<KalerosePageLoading />}>
+              <EventDirectory key={route} view={page} />
+            </KaleroseSuspense>}
+            {apiSession && !operational && <BackendDashboardPanel key={page} page={page} token={apiSession.token} refresh={apiRefresh} />}
             {model && salesData && <>
             {/* DATA STATUS */}
             {(["overview", "sales", "products", "segments", "shipping", "insights", "reports", "quality"].includes(page)) && (
@@ -875,6 +900,7 @@ function DashboardContent({
             {page === "overview" && (
               <>
                 <ExecutiveOverview />
+                <QuickActionPanel />
 
                 <section className="panel mt-6">
                   <div className="panel-heading">
@@ -895,6 +921,7 @@ function DashboardContent({
                     </button>
                   </div>
 
+                  <ChartGuide chart="monthlyValue" observation={model.peakMonth ? `Nilai tertinggi dalam catatan bulanan adalah ${money(model.peakMonth.revenue)} pada ${shortMonth(model.peakMonth.month)}.` : undefined} />
                   <RevenueChart model={model} />
                 </section>
 
@@ -910,6 +937,7 @@ function DashboardContent({
                       </div>
                     </div>
 
+                    <ChartGuide chart="monthlyOrders" />
                     <TransactionChart model={model} />
                   </section>
 
@@ -979,6 +1007,7 @@ function DashboardContent({
                     </span>
                   </div>
 
+                  <ChartGuide chart="monthlyValue" observation={model.peakMonth ? `Nilai tertinggi dalam catatan bulanan adalah ${money(model.peakMonth.revenue)} pada ${shortMonth(model.peakMonth.month)}.` : undefined} />
                   <RevenueChart model={model} />
                 </section>
 
@@ -987,7 +1016,8 @@ function DashboardContent({
                     <h2>Jumlah Transaksi per Bulan</h2>
                   </div>
 
-                  <TransactionChart model={model} />
+                  <ChartGuide chart="monthlyOrders" />
+                    <TransactionChart model={model} />
                 </section>
 
 

@@ -12,9 +12,9 @@ export function useCatalogData(provider: CatalogProvider = snapshotCatalogProvid
     const controller = new AbortController();
     provider.load(controller.signal).then(payload => {
       if (!controller.signal.aborted) setData(payload);
-    }).catch((problem: unknown) => {
+    }).catch(() => {
       if (!controller.signal.aborted) {
-        setError(problem instanceof Error ? problem.message : "Katalog gagal dimuat.");
+        setError("Katalog belum berhasil dimuat. Pilih Perbarui Data. Jika masalah berlanjut, hubungi pengelola sistem.");
       }
     }).finally(() => {
       if (!controller.signal.aborted) setLoading(false);

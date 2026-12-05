@@ -161,6 +161,9 @@ function createHandler(config) {
     if (path === api + "/session") return send(res, 200, JSON.stringify({ expiresAt: sessions.get(token) }));
     if (path === api + "/bi") return send(res, 200, config.bi);
     if (path === api + "/catalog") return send(res, 200, config.catalog);
+    if (path === api + "/operations/events" || path === api + "/operations/participants") {
+      return send(res, 503, JSON.stringify({ code: "OPERATIONS_PROVIDER_UNAVAILABLE" }));
+    }
     const photo = config.photos.get(path);
     if (photo) return send(res, 200, await checkedRead(config.data, photo), "image/jpeg");
     return send(res, 404);

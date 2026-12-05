@@ -1,3 +1,4 @@
+import { MetricInfo } from "./guidance/context";
 import { money as currency, monthName, number as fmt } from "@/lib/format-id";
 import { useBusinessIntelligence } from "@/hooks/useBusinessIntelligence";
 import type { ReportScope } from "@/services/report-export.service";
@@ -58,6 +59,7 @@ export function SalesReports({
 
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState("");
+  const [exportNotice, setExportNotice] = useState("");
 
   const sales = useMemo<Sale[]>(
     () => [...salesData.monthly_sales].sort(
@@ -122,6 +124,10 @@ export function SalesReports({
       ? (month ? monthName(month) : "Tidak ada periode")
       : `Tahun ${year}`;
 
+  const inferredCount = biData?.temporal.monthly_performance
+    .filter(row => period === "monthly" ? row.month === month : row.month.startsWith(year))
+    .reduce((sum, row) => sum + row.inferred_dates, 0);
+
   const runExport = async (
     format: "excel" | "pdf",
     historical = false
@@ -131,6 +137,7 @@ export function SalesReports({
 
     setExporting(true);
     setExportError("");
+    setExportNotice("");
 
     try {
 
@@ -153,8 +160,9 @@ export function SalesReports({
         await service.exportPDF(biData, scope);
       }
 
+    setExportNotice(`Unduhan ${format === "excel" ? "Excel" : "PDF"} dimulai. Periksa folder Unduhan atau petunjuk dari browser.`);
     } catch {
-      setExportError("Laporan gagal diunduh. Coba lagi.");
+      setExportError("Laporan belum berhasil dibuat. Coba pilih formatnya kembali. Jika masalah berlanjut, hubungi pengelola sistem.");
 
     } finally {
       setExporting(false);
@@ -192,7 +200,8 @@ export function SalesReports({
           </span>
         </div>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <h3 className="mt-6 font-semibold">1. Pilih periode laporan</h3>
+        <div className="mt-3 grid gap-4 md:grid-cols-3">
           <div className="flex min-w-0 flex-col gap-2 text-sm">
             <label htmlFor="laporan-periode" className="font-medium">Periode Laporan</label>
             <ReportSelect
@@ -244,6 +253,17 @@ export function SalesReports({
         </div>
       </div>
 
+      <div>
+        <h3 className="font-semibold">2. Periksa cakupan dan ringkasan</h3>
+        <p>{periodLabel} · {fmt(transactions)} transaksi dari catatan historis.
+          {inferredCount !== undefined && (inferredCount > 0 ? ` Termasuk ${fmt(inferredCount)} transaksi dengan tanggal perkiraan.` : " Seluruh transaksi pada periode ini memiliki tanggal asli.")}
+          {" "}Transaksi tanpa tanggal hanya masuk laporan historis.
+        </p>
+        <button type="button" className="text-button" onClick={() => {
+          setPeriod("monthly"); setYear(initialYear);
+          setMonth(sales.filter(row => row.month.startsWith(initialYear)).at(-1)?.month ?? "");
+        }}>Kembali ke bulan terakhir yang tercatat</button>
+      </div>
       <div className="grid gap-4 md:grid-cols-3">
         {[
           ["Total Nilai Pesanan", currency(revenue)],
@@ -251,14 +271,16 @@ export function SalesReports({
           ["Rata-rata Nilai Pesanan", currency(aov)],
         ].map(([label, value]) => (
           <article key={label} className="rounded-2xl border p-5">
-            <p className="text-sm opacity-65">{label}</p>
+            <div className="flex flex-wrap items-center gap-1"><p className="text-sm opacity-65">{label}</p><MetricInfo label={label} /></div>
             <p className="mt-3 text-2xl font-semibold">{value}</p>
           </article>
         ))}
       </div>
 
-      <div className="rounded-2xl border p-6">
-        <h3 className="text-lg font-semibold">Unduh Laporan Periode</h3>
+      <div id="tour-exports" className="rounded-2xl border p-6">
+        <h3 className="text-lg font-semibold">3. Pilih format laporan</h3>
+        <p>Excel cocok untuk mengolah dan memeriksa data lebih lanjut. PDF cocok untuk membaca, membagikan, atau mencetak laporan sesuai izin.</p>
+        <h3 className="mt-4 text-lg font-semibold">4. Unduh laporan periode</h3>
         <p className="mt-1 text-sm opacity-70">
           Periode dipilih: {periodLabel}
         </p>
@@ -328,13 +350,15 @@ export function SalesReports({
       </div>
 
       {biError && <p role="alert" className="text-sm">{biError}</p>}
-      {!rows.length && <p role="status" className="text-sm">Belum ada transaksi untuk periode yang dipilih.</p>}
+      {!rows.length && <p role="status" className="text-sm">Belum ada transaksi untuk periode yang dipilih. Pilih bulan atau tahun lain.</p>}
 
       {exporting && (
         <p role="status" className="text-sm opacity-70">
           Menyiapkan laporan…
         </p>
       )}
+
+      {exportNotice && <p role="status">{exportNotice}</p>}
 
       {exportError && (
         <div role="alert" className="rounded-xl border border-red-400 p-4 text-sm">

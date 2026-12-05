@@ -1,6 +1,7 @@
 import * as React from "react";
 import { motion } from "framer-motion";
-import { Eye, EyeOff, LockKeyhole, Mail, Flower2 } from "lucide-react";
+import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import logo from "@/assets/rosma-logo-burgundy.png";
 import { ImageSlider } from "./image-slider";
 
 const images = [
@@ -41,12 +42,12 @@ export function KaleroseLogin({ onLogin }: {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F6F0EB] p-4 md:p-8">
+    <main className="flex min-h-screen items-center justify-center bg-[var(--background)] p-4 md:p-8">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="grid min-h-[650px] w-full max-w-6xl overflow-hidden rounded-[28px] bg-[#FFFCF9] shadow-[0_24px_90px_rgba(83,51,47,0.12)] lg:grid-cols-2"
+        className="grid min-h-[650px] w-full max-w-6xl overflow-hidden rounded-[10px] bg-[var(--card)] shadow-[0_24px_90px_rgba(83,51,47,0.12)] lg:grid-cols-2"
       >
         <div className="hidden min-h-[650px] lg:block">
           <ImageSlider images={images} />
@@ -54,21 +55,7 @@ export function KaleroseLogin({ onLogin }: {
 
         <div className="flex items-center justify-center px-7 py-12 sm:px-14 lg:px-16">
           <div className="w-full max-w-sm">
-            <div className="mb-12 flex items-center gap-3 text-[#76524F]">
-              <Flower2 size={30} strokeWidth={1.5} />
-              <div>
-                <h1 className="font-serif text-2xl tracking-[0.12em]">
-                  KALEROSE
-                </h1>
-                <p className="text-[10px] tracking-[0.3em]">
-                  PORTAL ADMIN
-                </p>
-              </div>
-            </div>
-
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#76524F]">
-              Selamat datang di ruang kerja
-            </p>
+            <img src={logo} alt="KALEROSE Florist" className="mb-10 w-48" />
             <h2 className="font-serif text-4xl text-[#503832]">
               Selamat Datang
             </h2>
@@ -125,7 +112,7 @@ export function KaleroseLogin({ onLogin }: {
               <button
                 disabled={loading}
                 type="submit"
-                className="mt-3 h-12 w-full rounded-xl bg-[#805A56] text-sm font-semibold text-white transition hover:bg-[#684641]"
+                className="mt-3 h-12 w-full rounded-md bg-[var(--admin-burgundy)] text-sm font-semibold text-white transition hover:bg-[var(--admin-burgundy-hover)]"
               >
                 {loading ? "Memeriksa sesi…" : "Masuk"}
               </button>
@@ -138,7 +125,7 @@ export function KaleroseLogin({ onLogin }: {
             </p>
 
             <p className="mt-12 text-center text-[11px] text-[#76524F]">
-              © 2026 KALEROSE. Dirangkai dengan hati.
+              © 2026 KALEROSE Florist
             </p>
           </div>
         </div>

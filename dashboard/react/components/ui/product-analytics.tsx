@@ -1,3 +1,4 @@
+import { ChartGuide } from "./guidance/context";
 import { biLabel } from "@/lib/bi-labels";
 import { chartTooltip, Explanation } from "./analytics-presentation";
 import { money, number, percent, productLabel as label } from "@/lib/format-id";
@@ -256,6 +257,7 @@ export function ProductAnalytics() {
           <h3 className="font-semibold">
             Kontribusi Nilai Produk
           </h3>
+          <ChartGuide chart="productShare" />
 
           <p className="mt-1 text-xs opacity-70">
             Persentase nilai produk dari tiap jenis, di luar ongkir
@@ -347,6 +349,8 @@ export function ProductAnalytics() {
               ? " Nilai dalam juta rupiah."
               : " Jumlah transaksi tercatat."}
           </p>
+
+          <ChartGuide chart="productRank" observation={chartRanking[0] ? `Peringkat pertama pada pilihan ini adalah ${chartRanking[0].name} (${chartRanking[0].value.toLocaleString("id-ID", { maximumFractionDigits: 2 })} ${rankingMetric === "transactions" ? "transaksi" : "juta rupiah"}).` : undefined} />
 
           <div className="mt-4 h-[350px] min-w-0">
             <ResponsiveContainer width="100%" height="100%">
@@ -544,6 +548,8 @@ export function ProductAnalytics() {
           Menampilkan {number(filtered.length)} dari {number(products.length)} jenis produk
         </p>
 
+        {(query || sortMetric !== "recorded_product_amount") && <button type="button" className="text-button mb-3" onClick={() => { setQuery(""); setSortMetric("recorded_product_amount"); }}>Atur ulang rincian produk</button>}
+        {!filtered.length && <p role="status" className="mb-3">Tidak ada jenis produk yang cocok. Ubah kata pencarian atau atur ulang rincian.</p>}
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1000px] text-sm">
 

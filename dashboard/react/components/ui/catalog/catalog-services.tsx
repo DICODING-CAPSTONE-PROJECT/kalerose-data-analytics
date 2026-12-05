@@ -38,6 +38,15 @@ export function MoneyBouquet({ data }: { data: CatalogData }) {
         </section>
         <section className="panel space-y-3">
           <h2 className="catalog-heading">Kalkulator Buket Uang</h2>
+          <details className="guide-details">
+            <summary>Cara menghitung perkiraan biaya</summary>
+            <ol className="list-decimal space-y-1 pl-5 text-sm">
+              <li>Masukkan jumlah lembar uang yang ingin dirangkai.</li>
+              <li>Masukkan nilai satu lembar uang dalam rupiah.</li>
+              <li>Baca estimasi total, yaitu nominal seluruh uang ditambah tarif rangkaian sesuai jumlah lembar.</li>
+            </ol>
+            <p>Jika tarif perlu konfirmasi, estimasi total belum tersedia. Periksa ongkir dan tambahan sebelum memberi penawaran.</p>
+          </details>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="catalog-label">Jumlah lembar uang
               <input className="catalog-control" inputMode="numeric" value={units} onChange={event => setUnits(event.target.value)} placeholder="Contoh 20" />

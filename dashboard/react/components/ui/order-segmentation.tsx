@@ -1,3 +1,4 @@
+import { ChartGuide } from "./guidance/context";
 import { chartTooltip, chartLegend, Explanation } from "./analytics-presentation";
 import { money, number, percent, segmentLabel } from "@/lib/format-id";
 import {
@@ -209,6 +210,7 @@ export function OrderSegmentation() {
           <h3 className="font-semibold">
             Sebaran Transaksi
           </h3>
+          <ChartGuide chart="segmentVolume" />
 
           <p className="mb-5 mt-1 text-xs opacity-70">
             Bagian dari seluruh transaksi historis
@@ -246,6 +248,7 @@ export function OrderSegmentation() {
           <h3 className="font-semibold">
             Kontribusi Nilai Produk
           </h3>
+          <ChartGuide chart="segmentShare" />
 
           <p className="mb-5 mt-1 text-xs opacity-70">
             Bagian dari total nilai produk sebelum ongkir
@@ -290,6 +293,7 @@ export function OrderSegmentation() {
         <h3 className="font-semibold">
           Perbandingan Jumlah Transaksi dan Kontribusi Produk
         </h3>
+          <ChartGuide chart="segmentComparison" />
 
         <p className="mb-5 mt-1 text-xs opacity-70">
           Persentase dihitung terhadap total historis masing-masing ukuran.
@@ -330,6 +334,7 @@ export function OrderSegmentation() {
         <h3 className="font-semibold">
           Rata-rata dan Nilai Tengah Pesanan
         </h3>
+          <ChartGuide chart="segmentTypical" />
 
         <p className="mb-5 mt-1 text-xs opacity-70">
           Ribu rupiah per transaksi, termasuk ongkir

@@ -1,3 +1,4 @@
+import { ChartGuide } from "./guidance/context";
 import { biLabel } from "@/lib/bi-labels";
 import { chartTooltip, chartLegend, Explanation } from "./analytics-presentation";
 import { money, number, percent, decimal, pValue, segmentLabel } from "@/lib/format-id";
@@ -201,6 +202,7 @@ export function ShippingAnalytics() {
           <h3 className="font-semibold">
             Sebaran Transaksi menurut Ongkir
           </h3>
+          <ChartGuide chart="shippingDistribution" />
 
           <p className="mt-1 text-xs opacity-70">
             Transaksi dengan ongkir nol dan di atas nol
@@ -313,6 +315,7 @@ export function ShippingAnalytics() {
         <h3 className="font-semibold">
           Total Ongkir per Kelompok Pesanan
         </h3>
+          <ChartGuide chart="shippingTotal" />
 
         <p className="mb-5 mt-1 text-xs opacity-70">
           Juta rupiah per kelompok
@@ -348,6 +351,7 @@ export function ShippingAnalytics() {
         <h3 className="font-semibold">
           Perbandingan Nilai Ongkir
         </h3>
+          <ChartGuide chart="shippingTypical" />
 
         <p className="mb-5 mt-1 text-xs opacity-70">
           Ribu rupiah per transaksi
