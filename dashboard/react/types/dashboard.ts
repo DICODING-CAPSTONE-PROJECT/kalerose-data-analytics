@@ -1,4 +1,4 @@
-export type DataSource = "local" | "api" | "standalone";
+export type DataSource = "local" | "api" | "standalone" | "portfolio";
 
 export type DateQuality =
   | "original"

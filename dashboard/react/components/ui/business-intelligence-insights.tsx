@@ -1,3 +1,4 @@
+import { isPortfolio } from "@/lib/portfolio-mode";
 import { biLabel } from "@/lib/bi-labels";
 import { money, number, percent } from "@/lib/format-id";
 import { useState } from "react";
@@ -168,13 +169,13 @@ export function BusinessIntelligenceInsights({
         <p className="mt-1 text-sm opacity-70">
           {view === "quality"
             ? "Lihat seberapa lengkap tanggal, jenis produk, dan informasi pendukung dalam catatan transaksi."
-            : "Tinjau risiko dan tindakan yang dapat dipertimbangkan untuk Kalerose."}
+            : "Tinjau risiko dan tindakan yang dapat dipertimbangkan dari snapshot analisis."}
         </p>
       </div>
 
       <div className="rounded-xl border border-[#C8A577]/30 bg-[#C8A577]/10 p-4 text-sm">
         <p className="font-medium">
-          Data analisis internal
+          {isPortfolio ? "Contoh analisis sintetis" : "Data analisis internal"}
         </p>
         <p className="mt-2 opacity-80">
           Nilai pesanan tercatat belum tentu sudah dibayar. Saran bisnis dan target indikator perlu ditinjau oleh pemilik.

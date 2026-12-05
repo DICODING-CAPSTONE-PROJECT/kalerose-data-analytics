@@ -58,12 +58,12 @@ function useBusinessIntelligenceState() {
 
         if (!active) return;
 
-        console.warn("Kalerose BI:", cause);
+        console.warn("BI:", cause);
         setData(null);
         setLastUpdated(null);
 
         setError(
-          "Data analisis gagal dimuat. Periksa berkas data lokal, lalu coba lagi."
+          "Data analisis gagal dimuat. Silakan coba lagi."
         );
 
       } finally {

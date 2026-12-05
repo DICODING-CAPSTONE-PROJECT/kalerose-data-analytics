@@ -1,3 +1,4 @@
+import { isPortfolio } from "@/lib/portfolio-mode";
 import { Banknote, ClipboardList, Image, Package, RefreshCw } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { useCatalogData } from "@/hooks/useCatalogData";
@@ -70,7 +71,7 @@ export default function ProductCatalog() {
             {tab === 2 && <CatalogAddons addons={data.addons} />}
             {tab === 3 && <CatalogDataQuality data={data} />}
           </div>
-          <p>Data katalog bersumber dari katalog resmi Kalerose Florist dan hasil validasi tim Data Science. Pengelolaan harga dan ketersediaan produk dilakukan melalui halaman manajemen produk admin setelah integrasi backend.</p>
+          {isPortfolio ? <p>Produk, harga, dan ilustrasi katalog ini dibuat untuk demonstrasi.</p> : <p>Data katalog bersumber dari katalog resmi Kalerose Florist dan hasil validasi tim Data Science. Pengelolaan harga dan ketersediaan produk dilakukan melalui halaman manajemen produk admin setelah integrasi backend.</p>}
         </>
       )}
     </div>

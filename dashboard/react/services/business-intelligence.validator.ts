@@ -1581,7 +1581,8 @@ function inspect(
 }
 
 export function validateBusinessIntelligence(
-  input: unknown
+  input: unknown,
+  portfolio = false
 ): ValidationResult {
 
   const errors: string[] = [];
@@ -1639,13 +1640,13 @@ export function validateBusinessIntelligence(
   );
 
   check(
-    data.metadata.data_classification === "internal",
+    data.metadata.data_classification === (portfolio ? "public_demo" : "internal"),
     "Unexpected data classification"
   );
 
   check(
     data.metadata.financial_status ===
-      "recorded_not_payment_verified",
+      (portfolio ? "synthetic_demo" : "recorded_not_payment_verified"),
     "Unexpected financial status"
   );
 
@@ -1934,10 +1935,11 @@ export function validateBusinessIntelligence(
 }
 
 export function parseBusinessIntelligence(
-  input: unknown
+  input: unknown,
+  portfolio = false
 ): BusinessIntelligenceData {
 
-  const result = validateBusinessIntelligence(input);
+  const result = validateBusinessIntelligence(input, portfolio);
 
   if (!result.valid) {
     throw new Error(

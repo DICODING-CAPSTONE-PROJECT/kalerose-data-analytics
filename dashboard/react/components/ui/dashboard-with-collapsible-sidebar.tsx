@@ -1,3 +1,4 @@
+import { brandName, isPortfolio } from "@/lib/portfolio-mode";
 import { decimal, money, shortMonth } from "@/lib/format-id";
 
 import {
@@ -408,7 +409,7 @@ function RevenueChart({ model }: { model: DashboardModel }) {
         >
           <defs>
             <linearGradient
-              id="kaleroseRevenue"
+              id="orderValueGradient"
               x1="0"
               y1="0"
               x2="0"
@@ -456,7 +457,7 @@ function RevenueChart({ model }: { model: DashboardModel }) {
             name="Total Nilai Pesanan"
             stroke="#A36D59"
             strokeWidth={3}
-            fill="url(#kaleroseRevenue)"
+            fill="url(#orderValueGradient)"
             dot={{ r: 3, fill: "#A36D59" }}
             activeDot={{ r: 6 }}
           />
@@ -643,7 +644,7 @@ function DashboardWithData({ onLogout }: { onLogout?: () => void }) {
             size={32}
             className="mx-auto mb-4 animate-pulse"
           />
-          <p>Memuat data Kalerose...</p>
+          <p>Memuat data analisis…</p>
         </div>
       </div>
     );
@@ -712,14 +713,14 @@ function DashboardContent({
               <div className="brand-logo">
                 <img
                   src={logo}
-                  alt="Kalerose Florist"
+                  alt={brandName}
                 />
               </div>
             ) : (
               <span
                 className="brand-mark"
                 role="img"
-                aria-label="Kalerose Florist"
+                aria-label={brandName}
               >
                 <Flower2 size={21} />
               </span>
@@ -807,12 +808,13 @@ function DashboardContent({
               {active.label}
             </span>
 
-            {apiSession && <>
+            {isPortfolio && <span className="pill shrink-0">Portfolio Demo</span>}
+            {!isPortfolio && apiSession && <>
               <button type="button" className="text-button ml-auto" onClick={() => setApiRefresh(value => value + 1)}>Perbarui Data API</button>
               <button type="button" className="text-button" onClick={onLogout}>Keluar</button>
             </>}
             {!apiSession && onLogout && <button type="button" className="text-button" onClick={onLogout}>Keluar</button>}
-            {!apiSession && page !== "catalog" && (
+            {!isPortfolio && !apiSession && page !== "catalog" && (
               <button
                 type="button"
                 className="text-button ml-auto shrink-0"
@@ -849,11 +851,12 @@ function DashboardContent({
                 {active.label}
               </h1>
 
-              {!apiSession && page === "overview" && <p>Pantau nilai pesanan, produk, dan kualitas catatan bisnis dalam satu halaman.</p>}
-              {!apiSession && page === "catalog" && <p>Lihat informasi produk, harga katalog, foto, dan layanan tambahan Kalerose.</p>}
+              {isPortfolio && page === "overview" && <p>Portfolio demonstration — built from a real-world client analytics project. Displayed data has been replaced with synthetic demonstration data to protect client confidentiality.</p>}
+              {!isPortfolio && !apiSession && page === "overview" && <p>Pantau nilai pesanan, produk, dan kualitas catatan bisnis dalam satu halaman.</p>}
+              {!apiSession && page === "catalog" && <p>Lihat informasi produk, harga katalog, ilustrasi, dan layanan tambahan.</p>}
             </div>
 
-            {apiSession && <BackendDashboardPanel key={page} page={page} token={apiSession.token} refresh={apiRefresh} />}
+            {!isPortfolio && apiSession && <BackendDashboardPanel key={page} page={page} token={apiSession.token} refresh={apiRefresh} />}
             {model && salesData && <>
             {/* DATA STATUS */}
             {(["overview", "sales", "products", "segments", "shipping", "insights", "reports", "quality"].includes(page)) && (
@@ -1071,7 +1074,7 @@ function DashboardContent({
                       {monthlySales.length} bulan
                     </strong>
 
-                    <p>Rekap penjualan 2026</p>
+                    <p>{isPortfolio ? "Periode simulasi historis" : "Rekap penjualan 2026"}</p>
                   </article>
                 </div>
 
@@ -1182,7 +1185,7 @@ export default Example;
 
 
 export function Example({ apiSession, onLogout }: { apiSession?: BackendSession; onLogout?: () => void } = {}) {
-  if (apiSession) return <DashboardContent loading={false} refresh={() => {}} apiSession={apiSession} onLogout={onLogout} />;
+  if (!isPortfolio && apiSession) return <DashboardContent loading={false} refresh={() => {}} apiSession={apiSession} onLogout={onLogout} />;
   return (
     <BusinessIntelligenceProvider>
       <DashboardWithData onLogout={onLogout} />

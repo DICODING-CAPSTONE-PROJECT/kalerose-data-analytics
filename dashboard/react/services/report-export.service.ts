@@ -1,3 +1,4 @@
+import { brandName, demoLabel, isPortfolio } from "@/lib/portfolio-mode";
 import { dateTime, decimal, money, monthName, number, pValue, percent, productLabel, segmentLabel, shortMonth } from "@/lib/format-id";
 import { biLabel } from "@/lib/bi-labels";
 import type {
@@ -188,6 +189,10 @@ function buildReport(
   scope: ReportScope
 ): Report {
 
+  if (isPortfolio && data.metadata.data_classification !== "public_demo") {
+    throw new Error("Ekspor portfolio memerlukan snapshot demonstrasi.");
+  }
+
   const f = data.financial_summary;
   const q = data.data_quality;
   const s = data.shipping;
@@ -196,7 +201,7 @@ function buildReport(
     .sort((a, b) => a.month.localeCompare(b.month));
 
   const commonNotes: Cell[][] = [
-    ["Klasifikasi", "Internal Kalerose"],
+    ["Klasifikasi", isPortfolio ? demoLabel : "Internal Kalerose"],
     ["Status Keuangan", "Nilai pesanan tercatat, pembayaran belum diverifikasi"],
     ["Kelengkapan Catatan", q.reporting_completeness],
     ["Kualitas Tanggal", "Tanggal perkiraan belum diperiksa secara independen"],
@@ -253,7 +258,7 @@ function buildReport(
     return {
       title: "Laporan Penjualan Periode",
       scope: `${period} - transaksi dengan tanggal tersedia`,
-      filename: `KALEROSE_Laporan_${periodCode}`,
+      filename: `${isPortfolio ? "PORTFOLIO_DEMO" : "KALEROSE"}_Laporan_${periodCode}`,
       sections: [
         section(
           "Ringkasan Bisnis",
@@ -300,7 +305,7 @@ function buildReport(
   return {
     title: "Laporan Penjualan Historis",
     scope: "Seluruh data historis, termasuk transaksi tanpa tanggal",
-    filename: "KALEROSE_Laporan_Historis",
+    filename: isPortfolio ? "PORTFOLIO_DEMO_Laporan_Historis" : "KALEROSE_Laporan_Historis",
     sections: [
       section(
         "Ringkasan Bisnis",
@@ -419,7 +424,7 @@ async function getLogo() {
   const response = await fetch(logo);
 
   if (!response.ok) {
-    throw new Error("Logo Kalerose gagal dimuat.");
+    throw new Error("Logo laporan gagal dimuat.");
   }
 
   const blob = await response.blob();
@@ -512,7 +517,7 @@ export async function exportExcel(
 
   const workbook = new ExcelJS.Workbook();
 
-  workbook.creator = "KALEROSE Florist";
+  workbook.creator = brandName;
   workbook.created = new Date();
 
   const logoId = workbook.addImage({
@@ -543,7 +548,7 @@ export async function exportExcel(
     });
 
     sheet.mergeCells(5, 1, 5, columnCount);
-    sheet.getCell("A5").value = "KALEROSE FLORIST";
+    sheet.getCell("A5").value = brandName.toUpperCase();
     sheet.getCell("A5").font = {
       bold: true,
       size: 18,
@@ -558,7 +563,7 @@ export async function exportExcel(
 
     sheet.mergeCells(8, 1, 8, columnCount);
     sheet.getCell("A8").value =
-      "INTERNAL | DATA SEMENTARA | PEMBAYARAN BELUM DIVERIFIKASI";
+      isPortfolio ? demoLabel : "INTERNAL | DATA SEMENTARA | PEMBAYARAN BELUM DIVERIFIKASI";
 
     let rowIndex = 10;
     let firstHeader = 0;
@@ -778,7 +783,7 @@ export async function exportPDF(
   const heading = (s: string) => { ensure(25); text(s, M, y, 15, true, burgundy); y += 8; };
   const logoAt = (x: number, yy: number, maxW: number, maxH: number) => {
     const w = Math.min(maxW, maxH * brand.ratio);
-    pdf.addImage(brand.base64, "PNG", x, yy, w, w / brand.ratio, "kalerose-brand");
+    pdf.addImage(brand.base64, "PNG", x, yy, w, w / brand.ratio, "report-brand");
   };
   const card = (x: number, yy: number, w: number, label: string, value: string) => {
     pdf.setFillColor(...pale); pdf.roundedRect(x, yy, w, 24, 2, 2, "F");
@@ -789,7 +794,7 @@ export async function exportPDF(
   pdf.setFillColor(255,249,245); pdf.rect(0,0,W,H,"F");
   pdf.setFillColor(...burgundy); pdf.rect(0,0,8,H,"F");
   logoAt(M, 12, 76, 32);
-  text("KALEROSE FLORIST / LAPORAN PENGELOLA", M, 57, 11, true, rose);
+  text(isPortfolio ? demoLabel : "KALEROSE FLORIST / LAPORAN PENGELOLA", M, 57, 11, true, rose);
   text(historical ? "Kinerja dan Saran Bisnis" : "Kinerja Penjualan Periode", M, 73, 25, true, burgundy);
   wrap(report.scope, M, 85, W - 2*M, 12);
   pdf.setFillColor(...burgundy); pdf.roundedRect(M, 98, W-2*M, 35, 3, 3, "F");
@@ -799,7 +804,7 @@ export async function exportPDF(
   card(M, 140, cw, "Jumlah Transaksi", num(count));
   card(M+cw+6, 140, cw, "Rata-rata Nilai Pesanan", aov);
   card(M+2*(cw+6), 140, cw, "Total Nilai Produk", money(product));
-  wrap("Untuk pengelola Kalerose. Status pembayaran dan kelengkapan catatan belum diverifikasi.", M, 176, W-2*M, 11);
+  wrap(isPortfolio ? "Simulasi historis dengan data sintetis untuk demonstrasi portofolio." : "Untuk pengelola Kalerose. Status pembayaran dan kelengkapan catatan belum diverifikasi.", M, 176, W-2*M, 11);
   // Executive summary: chart uses selected dated records only.
   next(); heading("Ringkasan Bisnis");
   card(M,y,cw,"Total Nilai Pesanan",money(amount));
@@ -900,11 +905,11 @@ export async function exportPDF(
       logoAt(M,7,48,18);
       text(report.title, M+55,13,14,true,burgundy);
       text(report.scope,M+55,20,9);
-      text("INTERNAL | DATA SEMENTARA | PEMBAYARAN BELUM DIVERIFIKASI",M+55,26,8,true,rose);
+      text(isPortfolio ? demoLabel : "INTERNAL | DATA SEMENTARA | PEMBAYARAN BELUM DIVERIFIKASI",M+55,26,8,true,rose);
       pdf.setDrawColor(...rose); pdf.line(M,30,W-M,30);
     }
     pdf.setDrawColor(...rose); pdf.line(M,H-12,W-M,H-12);
-    text("KALEROSE Florist - Laporan internal",M,H-6,8);
+    text(isPortfolio ? demoLabel : "KALEROSE Florist - Laporan internal",M,H-6,8);
     pdf.setFontSize(8); pdf.text(`${p} / ${pages}`,W-M,H-6,{align:"right"});
   }
   pdf.save(`${report.filename}.pdf`);

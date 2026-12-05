@@ -1,3 +1,4 @@
+import { isPortfolio } from "../lib/portfolio-mode";
 import { fetchPrivateData } from "./standalone.service";
 import type {
   BusinessIntelligenceData
@@ -27,6 +28,7 @@ export async function getBusinessIntelligence(
 export async function getSnapshotBusinessIntelligence():
   Promise<BusinessIntelligenceData> {
 
+  if (isPortfolio) return (await import("./portfolio-data.service")).loadPortfolioBI();
   return getBusinessIntelligence(async () => {
 
     const response = await fetchPrivateData(

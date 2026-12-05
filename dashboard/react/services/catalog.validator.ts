@@ -3,6 +3,8 @@ import { catalogCategories, type CatalogData } from "../types/catalog";
 export const snapshotId = /^[a-f0-9]{64}$/;
 export const catalogImagePath = /^([a-f0-9]{64})\/((?:fresh|artificial|special|money)\/[a-z0-9_]+\.jpg)$/;
 
+export const portfolioImagePath = /^([a-f0-9]{64})\/((?:fresh|artificial|special|money)\/[a-z0-9_]+\.png)$/;
+
 type Row = Record<string, unknown>;
 const row = (value: unknown): value is Row => typeof value === "object" && value !== null && !Array.isArray(value);
 const text = (value: unknown): value is string => typeof value === "string";
@@ -84,16 +86,17 @@ function validBusinessRelationships(products: Row[], image: (path: unknown, cate
   });
 }
 
-export function validateCatalog(value: unknown): value is CatalogData {
+export function validateCatalog(value: unknown, portfolio = false): value is CatalogData {
   if (!row(value) || !row(value.metadata)) return false;
   const meta = value.metadata;
+  if (portfolio ? meta.classification !== "public_demo" : Object.hasOwn(meta, "classification")) return false;
   const revised = meta.schema_version === "1.1.0-draft";
   if ((meta.schema_version !== 1 && !revised) || !text(meta.snapshot) || !snapshotId.test(meta.snapshot)
       || !(meta.revision === null || (text(meta.revision) && /^[a-f0-9]{40}$/.test(meta.revision)))
       || !required(meta.source) || !text(meta.synced_at) || !Number.isFinite(Date.parse(meta.synced_at))
       || !text(meta.manifest_sha256) || !snapshotId.test(meta.manifest_sha256)) return false;
 
-  const image = (path: unknown, category?: string) => text(path) && catalogImagePath.test(path)
+  const image = (path: unknown, category?: string) => text(path) && (portfolio ? portfolioImagePath : catalogImagePath).test(path)
     && path.startsWith(meta.snapshot + "/") && path.split("/")[1] === category;
   const productKinds = {
     fresh_flower: ["FRE", "fresh"],
@@ -103,7 +106,7 @@ export function validateCatalog(value: unknown): value is CatalogData {
   if (!items(value.products, "product_id", product => {
     if (!text(product.product_type) || !Object.hasOwn(catalogCategories, product.product_type)) return false;
     const [prefix, folder] = productKinds[product.product_type as keyof typeof productKinds];
-    return text(product.product_id) && new RegExp(`^KR-${prefix}-[0-9]{4,}$`).test(product.product_id)
+    return text(product.product_id) && new RegExp(`^${portfolio ? "DEMO" : "KR"}-${prefix}-[0-9]{4,}$`).test(product.product_id)
       && required(product.name) && optionalText(product.collection) && optionalText(product.description)
       && validPricing(product, revised)
       && (revised || ["images", "variants", "legacy_id_mappings"].every(key => !Object.hasOwn(product, key)))

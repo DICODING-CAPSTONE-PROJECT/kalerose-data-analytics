@@ -1,3 +1,4 @@
+import { brandName, isPortfolio } from "@/lib/portfolio-mode";
 import { money as currency, monthName, number as fmt } from "@/lib/format-id";
 import { useBusinessIntelligence } from "@/hooks/useBusinessIntelligence";
 import type { ReportScope } from "@/services/report-export.service";
@@ -175,7 +176,7 @@ export function SalesReports({
             <div className="mb-3 flex items-center gap-3">
               <img
                 src={logo}
-                alt="KALEROSE Florist"
+                alt={brandName}
                 className="w-40 max-w-full rounded bg-white p-2 object-contain"
               />
             </div>
@@ -323,7 +324,7 @@ export function SalesReports({
         </div>
 
         <p className="mt-4 text-xs opacity-70">
-          Laporan internal untuk pengelola Kalerose.
+          {isPortfolio ? "Laporan portfolio berisi data sintetis." : "Laporan internal untuk pengelola Kalerose."}
         </p>
       </div>
 

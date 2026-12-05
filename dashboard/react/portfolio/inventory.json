@@ -1,0 +1,6 @@
+{
+  "sources": [
+    {"id":"demo-bi","filename":"Synthetic analytics snapshot","status":"audited_baseline"},
+    {"id":"demo-catalog","filename":"Fictional catalog and original illustrations","status":"audited_baseline"}
+  ]
+}

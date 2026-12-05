@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0.0-draft",
+  "metadata": {
+    "project": "Florist Analytics Demo",
+    "data_scope": "Synthetic historical demonstration",
+    "currency": "IDR",
+    "source_sha256": "17e0fc2080ecb46e0be2fa053611a643a6e909b71410781ad047f194ebe34ae7",
+    "financial_status": "synthetic_demo",
+    "data_classification": "public_demo",
+    "publication_status": "synthetic_demo",
+    "database_status": "Static snapshot",
+    "api_contract_status": "Static snapshot",
+    "forecasting_status": "No forecasting",
+    "product_semantic_review": "Fictional product families",
+    "product_report_inventory": "Synthetic records"
+  },
+  "financial_summary": {
+    "total_transactions": 549,
+    "recorded_product_amount": 242630000,
+    "recorded_shipping_amount": 10486000,
+    "recorded_order_amount": 253116000,
+    "average_order_value": 461049.18032786885,
+    "median_order_value": 378000,
+    "minimum_order_value": 80000,
+    "maximum_order_value": 1580000,
+    "shipping_share_pct": 4.142764582246875,
+    "zero_shipping_records": 156,
+    "zero_shipping_rate_pct": 28.415300546448087,
+    "positive_shipping_records": 393,
+    "median_positive_shipping": 24000
+  },
+  "temporal": {
+    "observed_months": 12,
+    "dated_transactions": 481,
+    "dated_amount": 219184000,
+    "unallocated_amount": 33932000,
+    "monthly_performance": [
+      {
+        "month": "2023-01",
+        "transactions": 41,
+        "recorded_product_amount": 17420000,
+        "recorded_shipping_amount": 837000,
+        "recorded_order_amount": 18257000,
+        "average_order_value": 445292.68292682926,
+        "median_order_value": 358000,
+        "original_dates": 31,
+        "inferred_dates": 10,
+        "mom_growth_pct": null,
+        "reporting_completeness": "synthetic"
+      },
+      {
+        "month": "2023-02",
+        "transactions": 58,
+        "recorded_product_amount": 26300000,
+        "recorded_shipping_amount": 1090000,
+        "recorded_order_amount": 27390000,
+        "average_order_value": 472241.3793103448,
+        "median_order_value": 352500.0,
+        "original_dates": 34,
+        "inferred_dates": 24,
+        "mom_growth_pct": 50.02464808018842,
+        "reporting_completeness": "synthetic"
+      },
+      {
+        "month": "2023-03",
+        "transactions": 32,
+        "recorded_product_amount": 14300000,
+        "recorded_shipping_amount": 507000,
+        "recorded_order_amount": 14807000,
+        "average_order_value": 462718.75,
+        "median_order_value": 391500.0,
+        "original_dates": 24,
+        "inferred_dates": 8,
+        "mom_growth_pct": -45.940124132895214,
+        "reporting_completeness": "synthetic"
+      },
+      {
+        "month": "2023-04",
+        "transactions": 31,
+        "recorded_product_amount": 12490000,
+        "recorded_shipping_amount": 612000,
+        "recorded_order_amount": 13102000,
+        "average_order_value": 422645.1612903226,
+        "median_order_value": 383000,
+        "original_dates": 24,
+        "inferred_dates": 7,
+        "mom_growth_pct": -11.514824069696765,
+        "reporting_completeness": "synthetic"
+      },
+      {
+        "month": "2023-06",
+        "transactions": 29,
+        "recorded_product_amount": 11810000,
+        "recorded_shipping_amount": 527000,
+        "recorded_order_amount": 12337000,
+        "average_order_value": 425413.7931034483,
+        "median_order_value": 308000,
+        "original_dates": 22,
+        "inferred_dates": 7,
+        "mom_growth_pct": null,
+        "reporting_completeness": "synthetic"
+      },
+      {
+        "month": "2023-07",
+        "transactions": 37,
+        "recorded_product_amount": 16060000,
+        "recorded_shipping_amount": 827000,
+        "recorded_order_amount": 16887000,
+        "average_order_value": 456405.4054054054,
+        "median_order_value": 397000,
+        "original_dates": 29,
+        "inferred_dates": 8,
+        "mom_growth_pct": 36.880927291886195,
+        "reporting_completeness": "synthetic"
+      },
+      {
+        "month": "2024-01",
+        "transactions": 30,
+        "recorded_product_amount": 11500000,
+        "recorded_shipping_amount": 628000,
+        "recorded_order_amount": 12128000,
+        "average_order_value": 404266.6666666667,
+        "median_order_value": 319000.0,
+        "original_dates": 24,
+        "inferred_dates": 6,
+        "mom_growth_pct": null,
+        "reporting_completeness": "synthetic"
+      },
+      {
+        "month": "2024-02",
+        "transactions": 48,
+        "recorded_product_amount": 19970000,
+        "recorded_shipping_amount": 871000,
+        "recorded_order_amount": 20841000,
+        "average_order_value": 434187.5,
+        "median_order_value": 349000.0,
+        "original_dates": 32,
+        "inferred_dates": 16,
+        "mom_growth_pct": 71.84201846965699,
+        "reporting_completeness": "synthetic"
+      },
+      {
+        "month": "2024-03",
+        "transactions": 55,
+        "recorded_product_amount": 20610000,
+        "recorded_shipping_amount": 1056000,
+        "recorded_order_amount": 21666000,
+        "average_order_value": 393927.2727272727,
+        "median_order_value": 372000,
+        "original_dates": 35,
+        "inferred_dates": 20,
+        "mom_growth_pct": 3.9585432560817617,
+        "reporting_completeness": "synthetic"
+      },
+      {
+        "month": "2024-04",
+        "transactions": 44,
+        "recorded_product_amount": 22500000,
+        "recorded_shipping_amount": 912000,
+        "recorded_order_amount": 23412000,
+        "average_order_value": 532090.9090909091,
+        "median_order_value": 425000.0,
+        "original_dates": 33,
+        "inferred_dates": 11,
+        "mom_growth_pct": 8.058709498753808,
+        "reporting_completeness": "synthetic"
+      },
+      {
+        "month": "2024-06",
+        "transactions": 49,
+        "recorded_product_amount": 25480000,
+        "recorded_shipping_amount": 913000,
+        "recorded_order_amount": 26393000,
+        "average_order_value": 538632.6530612245,
+        "median_order_value": 504000,
+        "original_dates": 40,
+        "inferred_dates": 9,
+        "mom_growth_pct": null,
+        "reporting_completeness": "synthetic"
+      },
+      {
+        "month": "2024-07",
+        "transactions": 27,
+        "recorded_product_amount": 11430000,
+        "recorded_shipping_amount": 534000,
+        "recorded_order_amount": 11964000,
+        "average_order_value": 443111.1111111111,
+        "median_order_value": 347000,
+        "original_dates": 21,
+        "inferred_dates": 6,
+        "mom_growth_pct": -54.66979881029061,
+        "reporting_completeness": "synthetic"
+      }
+    ],
+    "reporting_completeness": "synthetic",
+    "peak_months": [
+      "2023-02",
+      "2024-06",
+      "2024-04"
+    ]
+  },
+  "product_performance": [
+    {
+      "business_product_label": "fresh",
+      "transactions": 180,
+      "recorded_product_amount": 70930000,
+      "recorded_shipping_amount": 3208000,
+      "recorded_order_amount": 74138000,
+      "average_order_value": 411877.77777777775,
+      "median_order_value": 345500.0,
+      "transaction_share_pct": 32.78688524590164,
+      "product_amount_share_pct": 29.233812801384826,
+      "order_amount_share_pct": 29.290127846520964
+    },
+    {
+      "business_product_label": "artificial",
+      "transactions": 165,
+      "recorded_product_amount": 74870000,
+      "recorded_shipping_amount": 3247000,
+      "recorded_order_amount": 78117000,
+      "average_order_value": 473436.36363636365,
+      "median_order_value": 394000,
+      "transaction_share_pct": 30.05464480874317,
+      "product_amount_share_pct": 30.857684540246467,
+      "order_amount_share_pct": 30.862134357369744
+    },
+    {
+      "business_product_label": "money bouquet",
+      "transactions": 72,
+      "recorded_product_amount": 35090000,
+      "recorded_shipping_amount": 1337000,
+      "recorded_order_amount": 36427000,
+      "average_order_value": 505930.55555555556,
+      "median_order_value": 368500.0,
+      "transaction_share_pct": 13.114754098360656,
+      "product_amount_share_pct": 14.462350080369287,
+      "order_amount_share_pct": 14.391425275367816
+    },
+    {
+      "business_product_label": "special arrangement",
+      "transactions": 118,
+      "recorded_product_amount": 57510000,
+      "recorded_shipping_amount": 2354000,
+      "recorded_order_amount": 59864000,
+      "average_order_value": 507322.0338983051,
+      "median_order_value": 442500.0,
+      "transaction_share_pct": 21.493624772313296,
+      "product_amount_share_pct": 23.702757284754565,
+      "order_amount_share_pct": 23.65081622655225
+    },
+    {
+      "business_product_label": "unknown",
+      "transactions": 14,
+      "recorded_product_amount": 4230000,
+      "recorded_shipping_amount": 340000,
+      "recorded_order_amount": 4570000,
+      "average_order_value": 326428.5714285714,
+      "median_order_value": 368000.0,
+      "transaction_share_pct": 2.5500910746812386,
+      "product_amount_share_pct": 1.7433952932448584,
+      "order_amount_share_pct": 1.8054962941892254
+    }
+  ],
+  "order_segments": [
+    {
+      "business_segment": "Budget",
+      "transactions": 143,
+      "recorded_product_amount": 22570000,
+      "recorded_shipping_amount": 2767000,
+      "recorded_order_amount": 25337000,
+      "average_order_value": 177181.81818181818,
+      "median_order_value": 180000,
+      "transaction_share_pct": 26.04735883424408,
+      "product_amount_share_pct": 9.302229732514528,
+      "order_amount_share_pct": 10.010034924698557
+    },
+    {
+      "business_segment": "Standard",
+      "transactions": 167,
+      "recorded_product_amount": 52930000,
+      "recorded_shipping_amount": 3090000,
+      "recorded_order_amount": 56020000,
+      "average_order_value": 335449.1017964072,
+      "median_order_value": 334000,
+      "transaction_share_pct": 30.418943533697632,
+      "product_amount_share_pct": 21.815109425874788,
+      "order_amount_share_pct": 22.132144945400526
+    },
+    {
+      "business_segment": "Premium",
+      "transactions": 152,
+      "recorded_product_amount": 83080000,
+      "recorded_shipping_amount": 2736000,
+      "recorded_order_amount": 85816000,
+      "average_order_value": 564578.947368421,
+      "median_order_value": 572000.0,
+      "transaction_share_pct": 27.686703096539162,
+      "product_amount_share_pct": 34.2414375798541,
+      "order_amount_share_pct": 33.90382275320407
+    },
+    {
+      "business_segment": "Luxury",
+      "transactions": 62,
+      "recorded_product_amount": 51380000,
+      "recorded_shipping_amount": 1407000,
+      "recorded_order_amount": 52787000,
+      "average_order_value": 851403.2258064516,
+      "median_order_value": 837000.0,
+      "transaction_share_pct": 11.293260473588342,
+      "product_amount_share_pct": 21.17627663520587,
+      "order_amount_share_pct": 20.854864963099924
+    },
+    {
+      "business_segment": "Exclusive",
+      "transactions": 25,
+      "recorded_product_amount": 32670000,
+      "recorded_shipping_amount": 486000,
+      "recorded_order_amount": 33156000,
+      "average_order_value": 1326240,
+      "median_order_value": 1310000,
+      "transaction_share_pct": 4.553734061930784,
+      "product_amount_share_pct": 13.464946626550715,
+      "order_amount_share_pct": 13.099132413596928
+    }
+  ],
+  "value_concentration": [
+    {
+      "top_percentage": 10,
+      "transactions": 55,
+      "recorded_order_amount": 61190000,
+      "amount_share_pct": 24.174686704910002
+    },
+    {
+      "top_percentage": 20,
+      "transactions": 110,
+      "recorded_order_amount": 101378000,
+      "amount_share_pct": 40.05199197206024
+    },
+    {
+      "top_percentage": 50,
+      "transactions": 275,
+      "recorded_order_amount": 186112000,
+      "amount_share_pct": 73.52834273613679
+    }
+  ],
+  "shipping": {
+    "recorded_shipping_amount": 10486000,
+    "shipping_share_pct": 4.142764582246875,
+    "mean_shipping_all": 19100.182149362478,
+    "median_shipping_all": 18000,
+    "zero_shipping_records": 156,
+    "positive_shipping_records": 393,
+    "zero_shipping_rate_pct": 28.415300546448087,
+    "mean_positive_shipping": 26681.933842239185,
+    "median_positive_shipping": 24000,
+    "review_candidates": 0,
+    "outlier_review_status": "No outlier study in synthetic demo",
+    "correlations": [],
+    "hypothesis_tests": [],
+    "sensitivity": [],
+    "by_segment": [
+      {
+        "business_segment": "Budget",
+        "transactions": 143,
+        "recorded_product_amount": 22570000,
+        "recorded_shipping_amount": 2767000,
+        "recorded_order_amount": 25337000,
+        "average_order_value": 177181.81818181818,
+        "zero_shipping_records": 44,
+        "positive_shipping_records": 99,
+        "zero_shipping_rate_pct": 30.76923076923077,
+        "mean_shipping": 19349.65034965035,
+        "median_shipping": 18000,
+        "mean_positive_shipping": 27949.49494949495,
+        "median_positive_shipping": 24000,
+        "transaction_share_pct": 26.04735883424408,
+        "shipping_share_of_order_pct": 10.92078778071595
+      },
+      {
+        "business_segment": "Standard",
+        "transactions": 167,
+        "recorded_product_amount": 52930000,
+        "recorded_shipping_amount": 3090000,
+        "recorded_order_amount": 56020000,
+        "average_order_value": 335449.1017964072,
+        "zero_shipping_records": 44,
+        "positive_shipping_records": 123,
+        "zero_shipping_rate_pct": 26.347305389221557,
+        "mean_shipping": 18502.994011976047,
+        "median_shipping": 18000,
+        "mean_positive_shipping": 25121.951219512193,
+        "median_positive_shipping": 24000,
+        "transaction_share_pct": 30.418943533697632,
+        "shipping_share_of_order_pct": 5.515887183148876
+      },
+      {
+        "business_segment": "Premium",
+        "transactions": 152,
+        "recorded_product_amount": 83080000,
+        "recorded_shipping_amount": 2736000,
+        "recorded_order_amount": 85816000,
+        "average_order_value": 564578.947368421,
+        "zero_shipping_records": 42,
+        "positive_shipping_records": 110,
+        "zero_shipping_rate_pct": 27.63157894736842,
+        "mean_shipping": 18000,
+        "median_shipping": 18000.0,
+        "mean_positive_shipping": 24872.727272727272,
+        "median_positive_shipping": 24000.0,
+        "transaction_share_pct": 27.686703096539162,
+        "shipping_share_of_order_pct": 3.188216649575837
+      },
+      {
+        "business_segment": "Luxury",
+        "transactions": 62,
+        "recorded_product_amount": 51380000,
+        "recorded_shipping_amount": 1407000,
+        "recorded_order_amount": 52787000,
+        "average_order_value": 851403.2258064516,
+        "zero_shipping_records": 16,
+        "positive_shipping_records": 46,
+        "zero_shipping_rate_pct": 25.806451612903224,
+        "mean_shipping": 22693.548387096773,
+        "median_shipping": 24000.0,
+        "mean_positive_shipping": 30586.956521739132,
+        "median_positive_shipping": 33000.0,
+        "transaction_share_pct": 11.293260473588342,
+        "shipping_share_of_order_pct": 2.665428988197852
+      },
+      {
+        "business_segment": "Exclusive",
+        "transactions": 25,
+        "recorded_product_amount": 32670000,
+        "recorded_shipping_amount": 486000,
+        "recorded_order_amount": 33156000,
+        "average_order_value": 1326240,
+        "zero_shipping_records": 10,
+        "positive_shipping_records": 15,
+        "zero_shipping_rate_pct": 40.0,
+        "mean_shipping": 19440,
+        "median_shipping": 18000,
+        "mean_positive_shipping": 32400,
+        "median_positive_shipping": 33000,
+        "transaction_share_pct": 4.553734061930784,
+        "shipping_share_of_order_pct": 1.4657980456026058
+      }
+    ],
+    "inference_status": "Descriptive only",
+    "shipping_price_estimator": "Unavailable for synthetic data"
+  },
+  "data_quality": {
+    "total_transactions": 549,
+    "original_dates": 349,
+    "inferred_dates": 132,
+    "missing_dates": 68,
+    "dated_transactions": 481,
+    "dated_transaction_coverage_pct": 87.61384335154827,
+    "original_date_coverage_pct": 63.57012750455373,
+    "period_allocatable_amount": 219184000,
+    "unallocated_amount": 33932000,
+    "unallocated_amount_share_pct": 13.405711215411117,
+    "missing_product_names": 14,
+    "missing_product_name_pct": 2.5500910746812386,
+    "shipping_review_candidates": 0,
+    "product_semantic_review": "Fictional product families",
+    "payment_verification": "Synthetic data",
+    "reporting_completeness": "Synthetic demonstration",
+    "date_quality_breakdown": [
+      {
+        "date_quality": "original",
+        "transactions": 349,
+        "recorded_order_amount": 158303000,
+        "transaction_share_pct": 63.57012750455373,
+        "amount_share_pct": 62.54168049431881
+      },
+      {
+        "date_quality": "inferred",
+        "transactions": 132,
+        "recorded_order_amount": 60881000,
+        "transaction_share_pct": 24.043715846994534,
+        "amount_share_pct": 24.052608290270072
+      },
+      {
+        "date_quality": "not_recorded",
+        "transactions": 68,
+        "recorded_order_amount": 33932000,
+        "transaction_share_pct": 12.386156648451731,
+        "amount_share_pct": 13.405711215411117
+      }
+    ]
+  },
+  "business_risks": [
+    {
+      "risk_id": "DEMO-R1",
+      "risk": "Cakupan tanggal tidak merata",
+      "evidence": "68 transaksi sintetis tanpa tanggal.",
+      "impact": "Perbandingan antarbulan hanya memakai transaksi bertanggal.",
+      "proposed_priority": "Medium"
+    }
+  ],
+  "recommendations": [
+    {
+      "insight_id": "DEMO-I1",
+      "dimension": "Temporal",
+      "finding": "Sebagian simulasi tidak memiliki tanggal.",
+      "recommended_action": "Tinjau kelengkapan tanggal sebelum membandingkan periode.",
+      "proposed_priority": "Medium",
+      "suggested_responsible_role": "Analis",
+      "status": "Synthetic example"
+    }
+  ],
+  "kpi_dictionary": [
+    {
+      "kpi_id": "DEMO-K1",
+      "display_name": "Total nilai pesanan",
+      "formula": "Produk + ongkir",
+      "unit": "IDR",
+      "population": "Seluruh transaksi sintetis",
+      "interpretation_limit": "Simulasi portofolio",
+      "target": null,
+      "target_status": "Not applicable"
+    }
+  ],
+  "unsupported_metrics": [
+    {
+      "metric": "Pendapatan terverifikasi",
+      "required_data": "Pembayaran aktual"
+    }
+  ]
+}

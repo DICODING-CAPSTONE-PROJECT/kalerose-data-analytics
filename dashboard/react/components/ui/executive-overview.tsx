@@ -1,3 +1,4 @@
+import { isPortfolio } from "@/lib/portfolio-mode";
 import { money, number, percent, productLabel, segmentLabel, dateTime } from "@/lib/format-id";
 import {
   Wallet,
@@ -228,7 +229,7 @@ export function ExecutiveOverview() {
           </h2>
 
           <p className="mt-1 text-sm opacity-60">
-            Ringkasan transaksi historis Kalerose
+            {isPortfolio ? "Ringkasan transaksi historis sintetis" : "Ringkasan transaksi historis Kalerose"}
           </p>
         </div>
 
@@ -517,7 +518,7 @@ export function ExecutiveOverview() {
 
       <div className="flex flex-wrap justify-between gap-2 text-xs opacity-50">
         <span>
-          Analisis historis internal · {data.schema_version}
+          {isPortfolio ? "Simulasi historis" : "Analisis historis internal"} · {data.schema_version}
         </span>
 
         <span>

@@ -1,8 +1,10 @@
+import { isPortfolio } from "../lib/portfolio-mode";
 import { getSnapshotBusinessIntelligence } from "./business-intelligence.service";
 import type { BusinessIntelligenceData } from "../types/business-intelligence";
 import type { DashboardData, DataSource } from "../types/dashboard";
 
 export function getDataSource(): DataSource {
+  if (isPortfolio) return "portfolio";
   const source = import.meta.env.VITE_DATA_SOURCE;
   if (import.meta.env.DEV && (source === undefined || source === "local")) return "local";
   if (source === undefined || source === "local" || source === "standalone") return "standalone";

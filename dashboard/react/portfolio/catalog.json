@@ -1,0 +1,1272 @@
+{
+  "metadata": {
+    "schema_version": "1.1.0-draft",
+    "snapshot": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d",
+    "revision": null,
+    "source": "Katalog florist fiktif",
+    "synced_at": "2025-01-01T00:00:00Z",
+    "manifest_sha256": "1350d31392bc9736b89910025f989943f64bee253ed8c88ba3cbe6a9726ac844",
+    "classification": "public_demo"
+  },
+  "products": [
+    {
+      "product_id": "DEMO-FRE-0001",
+      "product_type": "fresh_flower",
+      "name": "Apricot Dawn",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": 175000,
+      "price_status": "ok",
+      "source_price_idr": 175000,
+      "business_pricing_status": "fixed_price",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": false,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-FRE-0001-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_1.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 1,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_1.png",
+          "source_product_id": "DEMO-FRE-0001",
+          "source_image_file": "arrangement_1.png"
+        },
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 1,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_alt.png",
+          "source_product_id": "DEMO-FRE-0001",
+          "source_image_file": "arrangement_alt.png"
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "DEMO-FRE-0001-Studio",
+          "product_id": "DEMO-FRE-0001",
+          "source_product_id": "DEMO-FRE-0001",
+          "variant_name": "Studio",
+          "availability_status": "Fictional sample",
+          "price_override_idr": null,
+          "variant_attributes": {
+            "Style": "Studio"
+          },
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_1.png"
+        },
+        {
+          "variant_id": "DEMO-FRE-0001-Celebration",
+          "product_id": "DEMO-FRE-0001",
+          "source_product_id": "DEMO-FRE-0001",
+          "variant_name": "Celebration",
+          "availability_status": "Fictional sample",
+          "price_override_idr": null,
+          "variant_attributes": {
+            "Style": "Celebration"
+          },
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_alt.png"
+        }
+      ],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 1,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-FRE-0002",
+      "product_type": "fresh_flower",
+      "name": "Lilac Meadow",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": null,
+      "price_status": "missing_in_source",
+      "source_price_idr": null,
+      "business_pricing_status": "custom_price",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": true,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-FRE-0002-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_2.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 2,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_2.png",
+          "source_product_id": "DEMO-FRE-0002",
+          "source_image_file": "arrangement_2.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 2,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-FRE-0003",
+      "product_type": "fresh_flower",
+      "name": "Petal Mist",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": null,
+      "price_status": "missing_in_source",
+      "source_price_idr": null,
+      "business_pricing_status": "by_request",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": true,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-FRE-0003-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_3.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 3,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_3.png",
+          "source_product_id": "DEMO-FRE-0003",
+          "source_image_file": "arrangement_3.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 3,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-FRE-0004",
+      "product_type": "fresh_flower",
+      "name": "Morning Orchard",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": 259000,
+      "price_status": "ok",
+      "source_price_idr": 259000,
+      "business_pricing_status": "fixed_price",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": false,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-FRE-0004-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_4.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 4,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_4.png",
+          "source_product_id": "DEMO-FRE-0004",
+          "source_image_file": "arrangement_4.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 4,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-FRE-0005",
+      "product_type": "fresh_flower",
+      "name": "Coral Skies",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": null,
+      "price_status": "missing_in_source",
+      "source_price_idr": null,
+      "business_pricing_status": "custom_price",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": true,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-FRE-0005-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_5.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 5,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_5.png",
+          "source_product_id": "DEMO-FRE-0005",
+          "source_image_file": "arrangement_5.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 5,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-FRE-0006",
+      "product_type": "fresh_flower",
+      "name": "Blush Grove",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": null,
+      "price_status": "missing_in_source",
+      "source_price_idr": null,
+      "business_pricing_status": "by_request",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": true,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-FRE-0006-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_6.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 6,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/fresh/arrangement_6.png",
+          "source_product_id": "DEMO-FRE-0006",
+          "source_image_file": "arrangement_6.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 6,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-ART-0001",
+      "product_type": "artificial_flower",
+      "name": "Paper Camellia",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": 230000,
+      "price_status": "ok",
+      "source_price_idr": 230000,
+      "business_pricing_status": "fixed_price",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": false,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-ART-0001-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_1.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 1,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_1.png",
+          "source_product_id": "DEMO-ART-0001",
+          "source_image_file": "arrangement_1.png"
+        },
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 1,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_alt.png",
+          "source_product_id": "DEMO-ART-0001",
+          "source_image_file": "arrangement_alt.png"
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "DEMO-ART-0001-Studio",
+          "product_id": "DEMO-ART-0001",
+          "source_product_id": "DEMO-ART-0001",
+          "variant_name": "Studio",
+          "availability_status": "Fictional sample",
+          "price_override_idr": null,
+          "variant_attributes": {
+            "Style": "Studio"
+          },
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_1.png"
+        },
+        {
+          "variant_id": "DEMO-ART-0001-Celebration",
+          "product_id": "DEMO-ART-0001",
+          "source_product_id": "DEMO-ART-0001",
+          "variant_name": "Celebration",
+          "availability_status": "Fictional sample",
+          "price_override_idr": null,
+          "variant_attributes": {
+            "Style": "Celebration"
+          },
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_alt.png"
+        }
+      ],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 1,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-ART-0002",
+      "product_type": "artificial_flower",
+      "name": "Velvet Fern",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": null,
+      "price_status": "missing_in_source",
+      "source_price_idr": null,
+      "business_pricing_status": "custom_price",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": true,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-ART-0002-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_2.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 2,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_2.png",
+          "source_product_id": "DEMO-ART-0002",
+          "source_image_file": "arrangement_2.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 2,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-ART-0003",
+      "product_type": "artificial_flower",
+      "name": "Woven Petals",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": null,
+      "price_status": "missing_in_source",
+      "source_price_idr": null,
+      "business_pricing_status": "by_request",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": true,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-ART-0003-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_3.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 3,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_3.png",
+          "source_product_id": "DEMO-ART-0003",
+          "source_image_file": "arrangement_3.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 3,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-ART-0004",
+      "product_type": "artificial_flower",
+      "name": "Quiet Magnolia",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": 314000,
+      "price_status": "ok",
+      "source_price_idr": 314000,
+      "business_pricing_status": "fixed_price",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": false,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-ART-0004-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_4.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 4,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_4.png",
+          "source_product_id": "DEMO-ART-0004",
+          "source_image_file": "arrangement_4.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 4,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-ART-0005",
+      "product_type": "artificial_flower",
+      "name": "Silk Aster",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": null,
+      "price_status": "missing_in_source",
+      "source_price_idr": null,
+      "business_pricing_status": "custom_price",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": true,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-ART-0005-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_5.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 5,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_5.png",
+          "source_product_id": "DEMO-ART-0005",
+          "source_image_file": "arrangement_5.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 5,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-ART-0006",
+      "product_type": "artificial_flower",
+      "name": "Rose Sculpture",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": null,
+      "price_status": "missing_in_source",
+      "source_price_idr": null,
+      "business_pricing_status": "by_request",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": true,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-ART-0006-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_6.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 6,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/artificial/arrangement_6.png",
+          "source_product_id": "DEMO-ART-0006",
+          "source_image_file": "arrangement_6.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 6,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-SPC-0001",
+      "product_type": "special_arrangement",
+      "name": "Evening Posy",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": 285000,
+      "price_status": "ok",
+      "source_price_idr": 285000,
+      "business_pricing_status": "fixed_price",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": false,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-SPC-0001-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_1.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 1,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_1.png",
+          "source_product_id": "DEMO-SPC-0001",
+          "source_image_file": "arrangement_1.png"
+        },
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 1,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_alt.png",
+          "source_product_id": "DEMO-SPC-0001",
+          "source_image_file": "arrangement_alt.png"
+        }
+      ],
+      "variants": [
+        {
+          "variant_id": "DEMO-SPC-0001-Studio",
+          "product_id": "DEMO-SPC-0001",
+          "source_product_id": "DEMO-SPC-0001",
+          "variant_name": "Studio",
+          "availability_status": "Fictional sample",
+          "price_override_idr": null,
+          "variant_attributes": {
+            "Style": "Studio"
+          },
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_1.png"
+        },
+        {
+          "variant_id": "DEMO-SPC-0001-Celebration",
+          "product_id": "DEMO-SPC-0001",
+          "source_product_id": "DEMO-SPC-0001",
+          "variant_name": "Celebration",
+          "availability_status": "Fictional sample",
+          "price_override_idr": null,
+          "variant_attributes": {
+            "Style": "Celebration"
+          },
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_alt.png"
+        }
+      ],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 1,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-SPC-0002",
+      "product_type": "special_arrangement",
+      "name": "Garden Study",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": null,
+      "price_status": "missing_in_source",
+      "source_price_idr": null,
+      "business_pricing_status": "custom_price",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": true,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-SPC-0002-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_2.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 2,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_2.png",
+          "source_product_id": "DEMO-SPC-0002",
+          "source_image_file": "arrangement_2.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 2,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-SPC-0003",
+      "product_type": "special_arrangement",
+      "name": "Amber Arch",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": null,
+      "price_status": "missing_in_source",
+      "source_price_idr": null,
+      "business_pricing_status": "by_request",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": true,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-SPC-0003-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_3.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 3,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_3.png",
+          "source_product_id": "DEMO-SPC-0003",
+          "source_image_file": "arrangement_3.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 3,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-SPC-0004",
+      "product_type": "special_arrangement",
+      "name": "Studio Wreath",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": 369000,
+      "price_status": "ok",
+      "source_price_idr": 369000,
+      "business_pricing_status": "fixed_price",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": false,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-SPC-0004-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_4.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 4,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_4.png",
+          "source_product_id": "DEMO-SPC-0004",
+          "source_image_file": "arrangement_4.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 4,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-SPC-0005",
+      "product_type": "special_arrangement",
+      "name": "Gentle Solstice",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": null,
+      "price_status": "missing_in_source",
+      "source_price_idr": null,
+      "business_pricing_status": "custom_price",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": true,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-SPC-0005-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_5.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 5,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_5.png",
+          "source_product_id": "DEMO-SPC-0005",
+          "source_image_file": "arrangement_5.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 5,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    },
+    {
+      "product_id": "DEMO-SPC-0006",
+      "product_type": "special_arrangement",
+      "name": "Sienna Table",
+      "collection": null,
+      "description": "Rangkaian fiktif untuk demonstrasi katalog.",
+      "price_idr": null,
+      "price_status": "missing_in_source",
+      "source_price_idr": null,
+      "business_pricing_status": "by_request",
+      "pricing_note": "Contoh status harga untuk demonstrasi.",
+      "requires_admin_contact": true,
+      "explicitly_free": false,
+      "business_validation_status": "confirmed",
+      "business_validation_reference": "DEMO-SPC-0006-pricing",
+      "availability_note": "Produk fiktif",
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_6.png",
+      "images": [
+        {
+          "source_catalog": "Fictional demonstration catalog",
+          "source_file": "Original generated artwork",
+          "source_page": 6,
+          "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/special/arrangement_6.png",
+          "source_product_id": "DEMO-SPC-0006",
+          "source_image_file": "arrangement_6.png"
+        }
+      ],
+      "variants": [],
+      "source_catalog": "Fictional demonstration catalog",
+      "source_file": "Original generated artwork",
+      "source_page": 6,
+      "approval_status": "approved",
+      "validation_status": "synthetic",
+      "attributes": {
+        "material": "Ilustrasi",
+        "material_status": "",
+        "color_theme": "Pastel",
+        "flower_type_collection": "",
+        "arrangement_type": "Rangkaian demo",
+        "product_line": "",
+        "hint_color": "",
+        "hint_flower": "",
+        "hint_occasion": "",
+        "hint_material": "",
+        "hint_status": ""
+      },
+      "knowledge": {
+        "knowledge_text": "Katalog sintetis",
+        "collection_key": "",
+        "rag_status": "demo"
+      },
+      "price_validation": {
+        "validation_result": "synthetic",
+        "action_needed": ""
+      }
+    }
+  ],
+  "money_rates": [
+    {
+      "rate_id": "DEMO-R1",
+      "min_units": 1,
+      "max_units": 12,
+      "tier_raw": "1–12",
+      "price_type": "fixed",
+      "price_idr": 43000
+    },
+    {
+      "rate_id": "DEMO-R2",
+      "min_units": 13,
+      "max_units": 30,
+      "tier_raw": "13–30",
+      "price_type": "fixed",
+      "price_idr": 79000
+    },
+    {
+      "rate_id": "DEMO-R3",
+      "min_units": 31,
+      "max_units": null,
+      "tier_raw": "31+",
+      "price_type": "contact_us",
+      "price_idr": null
+    }
+  ],
+  "money_gallery": [
+    {
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/money/gallery_1.png",
+      "name_raw": "Buket uang demo 1",
+      "source_page": 1
+    },
+    {
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/money/gallery_2.png",
+      "name_raw": "Buket uang demo 2",
+      "source_page": 2
+    },
+    {
+      "image_path": "831d0b7c0bf982ef1e89eec039a41746f2a86461d1f33357991ec5d35e5d2e1d/money/gallery_3.png",
+      "name_raw": "Buket uang demo 3",
+      "source_page": 3
+    }
+  ],
+  "collections": [],
+  "exceptions": [],
+  "business_validations": [
+    {
+      "validation_id": "DEMO-FRE-0001-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-FRE-0002-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-FRE-0003-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-FRE-0004-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-FRE-0005-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-FRE-0006-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-ART-0001-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-ART-0002-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-ART-0003-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-ART-0004-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-ART-0005-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-ART-0006-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-SPC-0001-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-SPC-0002-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-SPC-0003-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-SPC-0004-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-SPC-0005-pricing",
+      "implementation_status": "implemented"
+    },
+    {
+      "validation_id": "DEMO-SPC-0006-pricing",
+      "implementation_status": "implemented"
+    }
+  ],
+  "addons": [
+    {
+      "addon_id": "DEMO-A1",
+      "name_std": "Kartu ucapan demo",
+      "price_idr": 11000,
+      "price_type": "fixed",
+      "condition_note": "Contoh sintetis",
+      "validation_status": "synthetic"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR11",
+      "rule_summary": "Estimasi demo mencakup nominal uang dan tarif rangkaian.",
+      "verified": "True",
+      "status": "Demo"
+    }
+  ],
+  "quality": {
+    "counts": {
+      "products": 18,
+      "product_images": 21,
+      "gallery": 3
+    },
+    "checks": [
+      {
+        "check_id": "DEMO-Q1",
+        "description": "Ilustrasi asli dengan referensi lokal",
+        "passed": true,
+        "rows_with_issue": 0
+      }
+    ]
+  }
+}
