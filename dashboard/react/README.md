@@ -28,3 +28,5 @@ Vite menyediakan data melalui endpoint loopback selama pengembangan. File sumber
 Periksa perubahan sebelum staging. Batas staging mencakup kode, aset merek, konfigurasi contoh, dan dokumentasi yang sudah diperiksa. Audit QA lokal berisi angka internal dan disimpan terpisah. Validasi fitur baru menggunakan data berizin atau fixture sintetis. Dataset demo `data/sales_summary.demo.json` merupakan fixture ringkasan lama dan memiliki struktur berbeda dari kontrak BI.
 
 Lihat [Panduan Pengguna](docs/03_User_Manual.md), [Arsitektur Proyek](docs/01_Project_Architecture.md), dan [Catatan Rilis](docs/08_Release_Notes.md).
+
+Untuk build standalone, jalankan server Node dengan `npm start` dan ikuti [panduan deployment](docs/STANDALONE_DEPLOYMENT.md).

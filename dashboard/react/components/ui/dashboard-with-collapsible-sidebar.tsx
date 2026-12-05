@@ -1,6 +1,7 @@
 import { decimal, money, shortMonth } from "@/lib/format-id";
 
 import {
+  useEffect,
   lazy as kaleroseLazy,
   Suspense as KaleroseSuspense
 } from "react";
@@ -596,7 +597,7 @@ function BusinessInsights({ model }: { model: DashboardModel }) {
 // MAIN DASHBOARD
 // ========================================
 
-function DashboardWithData() {
+function DashboardWithData({ onLogout }: { onLogout?: () => void }) {
   const {
     data,
     loading,
@@ -625,6 +626,7 @@ function DashboardWithData() {
           >
             Coba lagi
           </button>
+          {onLogout && <button type="button" className="text-button" onClick={onLogout}>Keluar</button>}
         </section>
       </div>
     );
@@ -650,6 +652,7 @@ function DashboardWithData() {
   return (
     <DashboardContent
       salesData={data}
+      onLogout={onLogout}
       loading={loading}
       refresh={refresh}
     />
@@ -677,7 +680,14 @@ function DashboardContent({
     window.matchMedia("(min-width: 768px)").matches
   );
 
-  const [page, setPage] = useState<Page>("overview");
+  const readPage = (): Page => navigation.find(item => "#" + item.id === window.location.hash)?.id ?? "overview";
+  const [page, setActivePage] = useState<Page>(readPage);
+  const setPage = (next: Page) => { window.location.hash = next; };
+  useEffect(() => {
+    const synchronize = () => setActivePage(readPage());
+    window.addEventListener("hashchange", synchronize);
+    return () => window.removeEventListener("hashchange", synchronize);
+  }, []);
   const [dark, setDark] = useState(false);
 
   const active = navigation.find(
@@ -772,7 +782,7 @@ function DashboardContent({
 
           <button
             type="button"
-            className="nav-item collapse mt-auto"
+            className="nav-item sidebar-toggle mt-auto"
             onClick={() => setOpen(!open)}
             aria-controls="sidebar"
             aria-expanded={open}
@@ -801,6 +811,7 @@ function DashboardContent({
               <button type="button" className="text-button ml-auto" onClick={() => setApiRefresh(value => value + 1)}>Perbarui Data API</button>
               <button type="button" className="text-button" onClick={onLogout}>Keluar</button>
             </>}
+            {!apiSession && onLogout && <button type="button" className="text-button" onClick={onLogout}>Keluar</button>}
             {!apiSession && page !== "catalog" && (
               <button
                 type="button"
@@ -1174,7 +1185,7 @@ export function Example({ apiSession, onLogout }: { apiSession?: BackendSession;
   if (apiSession) return <DashboardContent loading={false} refresh={() => {}} apiSession={apiSession} onLogout={onLogout} />;
   return (
     <BusinessIntelligenceProvider>
-      <DashboardWithData />
+      <DashboardWithData onLogout={onLogout} />
     </BusinessIntelligenceProvider>
   );
 }

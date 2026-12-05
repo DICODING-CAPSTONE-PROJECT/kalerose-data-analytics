@@ -1,10 +1,11 @@
-import { getLocalBusinessIntelligence } from "./business-intelligence.service";
+import { getSnapshotBusinessIntelligence } from "./business-intelligence.service";
 import type { BusinessIntelligenceData } from "../types/business-intelligence";
 import type { DashboardData, DataSource } from "../types/dashboard";
 
 export function getDataSource(): DataSource {
   const source = import.meta.env.VITE_DATA_SOURCE;
-  if (source === undefined || source === "local") return "local";
+  if (import.meta.env.DEV && (source === undefined || source === "local")) return "local";
+  if (source === undefined || source === "local" || source === "standalone") return "standalone";
   if (source === "api") return "api";
   throw new Error("Konfigurasi sumber data dasbor tidak valid.");
 }
@@ -34,5 +35,5 @@ export async function getDashboardData(): Promise<DashboardData> {
   if (getDataSource() === "api") {
     throw new Error("Mode API masih menunggu kesepakatan integrasi dan autentikasi.");
   }
-  return toDashboardData(await getLocalBusinessIntelligence());
+  return toDashboardData(await getSnapshotBusinessIntelligence());
 }

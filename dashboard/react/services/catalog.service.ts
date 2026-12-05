@@ -1,3 +1,4 @@
+import { fetchPrivateData } from "./standalone.service";
 import type { CatalogData } from "../types/catalog";
 import { catalogImagePath, validateCatalog } from "./catalog.validator";
 
@@ -7,12 +8,11 @@ export interface CatalogProvider {
   load(signal: AbortSignal): Promise<CatalogData>;
 }
 
-export const localCatalogProvider: CatalogProvider = {
+export const snapshotCatalogProvider: CatalogProvider = {
   async load(signal) {
-    if (!import.meta.env.DEV) throw new Error("Katalog lokal tersedia di server pengembangan.");
-    const response = await fetch(endpoint, { signal, cache: "no-store" });
-    if (response.status === 404) throw new Error("Snapshot katalog lokal belum tersedia. Jalankan sinkronisasi katalog.");
-    if (!response.ok) throw new Error("Katalog gagal dimuat. Periksa snapshot lokal dan coba lagi.");
+    const response = await fetchPrivateData(endpoint, { signal, cache: "no-store" });
+    if (response.status === 404) throw new Error("Snapshot katalog belum tersedia. Hubungi pengelola data.");
+    if (!response.ok) throw new Error("Katalog gagal dimuat. Periksa snapshot dan coba lagi.");
     const data: unknown = await response.json();
     if (!validateCatalog(data)) throw new Error("Format data katalog tidak valid.");
     return data;

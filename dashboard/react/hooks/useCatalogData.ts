@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { localCatalogProvider, type CatalogProvider } from "../services/catalog.service";
+import { snapshotCatalogProvider, type CatalogProvider } from "../services/catalog.service";
 import type { CatalogData } from "../types/catalog";
 
-export function useCatalogData(provider: CatalogProvider = localCatalogProvider) {
+export function useCatalogData(provider: CatalogProvider = snapshotCatalogProvider) {
   const [version, setVersion] = useState(0);
   const [data, setData] = useState<CatalogData | null>(null);
   const [error, setError] = useState<string | null>(null);

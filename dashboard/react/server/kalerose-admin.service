@@ -1,0 +1,21 @@
+[Unit]
+Description=Kalerose standalone admin dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=kalerose
+Group=kalerose
+WorkingDirectory=/srv/kalerose/current
+EnvironmentFile=/etc/kalerose/admin.env
+ExecStart=/usr/bin/node server/standalone.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

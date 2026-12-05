@@ -11,7 +11,7 @@ import type {
 } from "../types/business-intelligence";
 
 import {
-  getLocalBusinessIntelligence
+  getSnapshotBusinessIntelligence
 } from "../services/business-intelligence.service";
 
 function useBusinessIntelligenceState() {
@@ -47,7 +47,7 @@ function useBusinessIntelligenceState() {
       try {
 
         const result =
-          await getLocalBusinessIntelligence();
+          await getSnapshotBusinessIntelligence();
 
         if (!active) return;
 

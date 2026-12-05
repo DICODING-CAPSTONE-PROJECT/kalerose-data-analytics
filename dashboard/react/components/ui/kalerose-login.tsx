@@ -66,13 +66,13 @@ export function KaleroseLogin({ onLogin }: {
               </div>
             </div>
 
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#B28781]">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#76524F]">
               Selamat datang di ruang kerja
             </p>
             <h2 className="font-serif text-4xl text-[#503832]">
               Selamat Datang
             </h2>
-            <p className="mb-9 mt-3 text-sm leading-6 text-[#927C75]">
+            <p className="mb-9 mt-3 text-sm leading-6 text-[#76524F]">
               Masuk untuk mengelola produk, penjualan, dan agenda Kalerose.
             </p>
 
@@ -90,7 +90,7 @@ export function KaleroseLogin({ onLogin }: {
                     autoComplete="email"
                     required
                     placeholder="Masukkan alamat email"
-                    className="h-12 w-full bg-transparent text-sm text-[#503832] outline-none placeholder:text-[#B7A7A0]"
+                    className="h-12 w-full bg-transparent text-sm text-[#503832] outline-none placeholder:text-[#76524F]"
                   />
                 </div>
               </div>
@@ -108,13 +108,13 @@ export function KaleroseLogin({ onLogin }: {
                     autoComplete="current-password"
                     required
                     placeholder="Masukkan kata sandi"
-                    className="h-12 w-full bg-transparent text-sm text-[#503832] outline-none placeholder:text-[#B7A7A0]"
+                    className="h-12 w-full bg-transparent text-sm text-[#503832] outline-none placeholder:text-[#76524F]"
                   />
                   <button
                     type="button"
                     aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
                     onClick={() => setShowPassword(!showPassword)}
-                    className="text-[#A48A83]"
+                    className="text-[#76524F]"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -131,13 +131,13 @@ export function KaleroseLogin({ onLogin }: {
               </button>
             </form>
 
-            <p className="mt-8 text-center text-xs leading-5 text-[#9A8982]">
+            <p className="mt-8 text-center text-xs leading-5 text-[#76524F]">
               Akses khusus staf Kalerose yang berwenang.
               <br />
               Hubungi pengelola akun untuk mendapatkan akses.
             </p>
 
-            <p className="mt-12 text-center text-[11px] text-[#B2A29B]">
+            <p className="mt-12 text-center text-[11px] text-[#76524F]">
               © 2026 KALEROSE. Dirangkai dengan hati.
             </p>
           </div>

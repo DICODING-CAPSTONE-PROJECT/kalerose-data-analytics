@@ -1,3 +1,4 @@
+import { fetchPrivateData } from "./standalone.service";
 import type {
   BusinessIntelligenceData
 } from "../types/business-intelligence";
@@ -22,32 +23,13 @@ export async function getBusinessIntelligence(
   return parseBusinessIntelligence(payload);
 }
 
-/**
- * Local development transport.
- * The protected local endpoint will be configured
- * after contract validation succeeds.
- */
-export async function getLocalBusinessIntelligence():
+/** Same-origin data transport for local middleware and the standalone server. */
+export async function getSnapshotBusinessIntelligence():
   Promise<BusinessIntelligenceData> {
-
-  if (!import.meta.env.DEV) {
-    throw new Error(
-      "Data internal hanya tersedia di server pengembangan lokal."
-    );
-  }
-
-  const mode =
-    import.meta.env.VITE_DATA_SOURCE || "local";
-
-  if (mode !== "local") {
-    throw new Error(
-      "Integrasi API untuk data analisis masih menunggu persetujuan."
-    );
-  }
 
   return getBusinessIntelligence(async () => {
 
-    const response = await fetch(
+    const response = await fetchPrivateData(
       "/__kalerose/bi",
       {
         cache: "no-store",
